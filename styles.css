@@ -1275,6 +1275,174 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   font-weight: 600;
 }
 
+/* ---------- Population Party Alignment Pie & IG Breakdown ---------- */
+.pop-alignment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 860px) {
+  .pop-alignment-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pop-chart-card {
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.pop-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.pop-chart-title {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+}
+
+.pop-chart-hint {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.pop-pie-layout {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.pop-pie-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  flex-shrink: 0;
+}
+
+.pop-pie-chart {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.pop-pie-center {
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  background: var(--surface, #FFFFFF);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.pop-pie-center-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.pop-pie-center-lbl {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.pop-pie-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-width: 170px;
+  display: grid;
+  gap: 6px;
+}
+
+.pop-pie-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color 0.12s ease, opacity 0.12s ease;
+}
+
+.pop-pie-legend-item:hover,
+.pop-pie-legend-item.is-selected {
+  background: #F2EFE9;
+  font-weight: 600;
+}
+
+.pop-pie-legend-item.is-dimmed {
+  opacity: 0.45;
+}
+
+.pop-pie-legend-pct {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.ig-alignment-list {
+  display: grid;
+  gap: 9px;
+}
+
+.ig-align-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  margin-bottom: 3px;
+}
+
+.ig-align-group-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.ig-align-stat {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ig-align-track {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #ECE8E0;
+}
+
+.ig-align-seg {
+  height: 100%;
+  transition: opacity 0.14s ease;
+}
+
+.ig-align-seg.is-dimmed {
+  opacity: 0.22;
+}
+
+.ig-align-seg.is-highlighted {
+  box-shadow: inset 0 0 0 1px #FFFFFF;
+}
+
 /* ---------- Comments ---------- */
 .comments-panel {
   display: flex; flex-direction: column; overflow: hidden;

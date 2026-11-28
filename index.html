@@ -172,6 +172,44 @@
             <ul id="overallIgLegend" class="overall-ig-legend"></ul>
           </div>
 
+          <div class="pop-alignment-grid">
+            <!-- Left: Population Party Alignment Pie Chart (incl. 80% Apolitical) -->
+            <div class="pop-chart-card">
+              <div class="pop-chart-head">
+                <div>
+                  <span class="eyebrow" data-i18n="popAlignmentEyebrow">Demographics & Alignment</span>
+                  <h3 class="pop-chart-title" data-i18n="popAlignmentHeading">Population Party Alignment</h3>
+                </div>
+                <span id="popAlignmentScopeTag" class="overall-ig-count"></span>
+              </div>
+
+              <div class="pop-pie-layout">
+                <div class="pop-pie-wrap">
+                  <div id="popAlignmentPie" class="pop-pie-chart" role="img" aria-label="Population party alignment pie chart"></div>
+                  <div class="pop-pie-center">
+                    <span id="popApoliticalPct" class="pop-pie-center-val">80%</span>
+                    <span class="pop-pie-center-lbl" data-i18n="apoliticalLabel">Apolitical</span>
+                  </div>
+                </div>
+                <ul id="popAlignmentLegend" class="pop-pie-legend"></ul>
+              </div>
+            </div>
+
+            <!-- Right: Interest Group Alignment & Apolitical Breakdown -->
+            <div class="pop-chart-card">
+              <div class="pop-chart-head">
+                <div>
+                  <span class="eyebrow" data-i18n="igAlignmentEyebrow">Social Strata Breakdown</span>
+                  <h3 class="pop-chart-title" id="igAlignmentTitle" data-i18n="igAlignmentHeading">Interest Groups by Party & Apolitical Share</h3>
+                </div>
+                <button type="button" id="clearAlignmentFilterBtn" class="btn-secondary pop-clear-btn" hidden data-i18n="showAllGroups">Show all</button>
+              </div>
+
+              <p class="pop-chart-hint" data-i18n="igAlignmentHint">Click or hover a slice on the party pie chart to see which interest groups are apolitical or back that party.</p>
+              <div id="igAlignmentBars" class="ig-alignment-list"></div>
+            </div>
+          </div>
+
           <div id="interestGroupsGrid" class="ig-grid"></div>
         </div>
       </section>

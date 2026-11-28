@@ -3,7 +3,7 @@
   "siteTitleRu": "Улуг Туркистон",
   "siteTitleUz": "Uluğ Turkiston",
   "telegramChannelUrl": "https://t.me/+vNRX4_hP69xlNjIy",
-"laws": {
+  "laws": {
     "governance_system": {
       "id": "governance_system",
       "name": "Governance System",
@@ -628,91 +628,90 @@
       }
     },
     "popularStances": {
-    "national_liberation_war": {
-      "id": "national_liberation_war",
-      "isPopularStance": true,
-      "name": "National Liberation War",
-      "nameRu": "Национально-освободительная война",
-      "nameUz": "Milliy ozodlik uruşi",
-      "options": {
-        "support_total_war": {
-          "id": "support_total_war",
-          "name": "Support Total War",
-          "nameRu": "Поддержка тотальной войны",
-          "nameUz": "Yalpi uruşni qöllab-quvvatlaş",
-          "requires": "Popular Stance (Cannot be enacted manually)",
-          "requiresRu": "Общественная позиция (не принимается как закон)",
-          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
-          "desc": "Demands full mobilization of all manpower, supplies, and territory for decisive military victory.",
-          "descRu": "Требует полной мобилизации всех сил, запасов и земель ради решающей военной победы.",
-          "descUz": "Hal qiluvçi harbiy ğalaba uçun barcha kuç, zaxira va hududlarni töliq safarbar etişni talab qiladi."
-        },
-        "basmachi_action": {
-          "id": "basmachi_action",
-          "name": "Basmachi Action",
-          "nameRu": "Басмаческое движение (партизанская борьба)",
-          "nameUz": "Bosmaçilik harakati (qörboşilar kuraşi)",
-          "requires": "Popular Stance (Cannot be enacted manually)",
-          "requiresRu": "Общественная позиция (не принимается как закон)",
-          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
-          "desc": "Armed guerrilla warfare led by local korbashis raiding garrisons, rail lines, and requisition detachments.",
-          "descRu": "Партизанская война отрядов курбаши против гарнизонов, железных дорог и продотрядов.",
-          "descUz": "Qörboşi dastalarining qal’alar, temiryöllar va musodara otryadlariga qarşi partizanlik kuraşi."
-        },
-        "local_insubordination": {
-          "id": "local_insubordination",
-          "name": "Local Insubordination",
-          "nameRu": "Неповиновение на местах",
-          "nameUz": "Mahalliy böysunmaslik",
-          "requires": "Popular Stance (Cannot be enacted manually)",
-          "requiresRu": "Общественная позиция (не принимается как закон)",
-          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
-          "desc": "Villages and bazaars quietly boycott drafts, hide grain stores, and ignore outside decrees.",
-          "descRu": "Кишлаки и базары саботируют призыв, прячут хлеб и игнорируют приказы центра.",
-          "descUz": "Qişloqlar va bozorlar safarbarlikni boykot qiladi, ğallani yaşiradi va markaz farmonlariga böysunmaydi."
-        },
-        "ignore_war": {
-          "id": "ignore_war",
-          "name": "Ignore / Non-Involvement",
-          "nameRu": "Уклонение и невмешательство",
-          "nameUz": "Aralaşmaslik va e’tiborsiz qoldiriş",
-          "requires": "Popular Stance (Cannot be enacted manually)",
-          "requiresRu": "Общественная позиция (не принимается как закон)",
-          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
-          "desc": "Refuses to take sides in the conflict, focusing solely on daily survival and local commerce.",
-          "descRu": "Отказ занимать чью-либо сторону в войне ради сохранения мирной жизни и торговли.",
-          "descUz": "Tinç hayot va kundalik savdoni saqlab qoliş uçun uruşda heç bir tomonni qöllab-quvvatlamaslik."
-        },
-        "suppress_activists": {
-          "id": "suppress_activists",
-          "name": "Suppress Anti-State Activists",
-          "nameRu": "Подавление антигосударственных агитаторов",
-          "nameUz": "Davlatga qarşi faollarni bostiriş",
-          "requires": "Popular Stance (Cannot be enacted manually)",
-          "requiresRu": "Общественная позиция (не принимается как закон)",
-          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
-          "desc": "Uses police surveillance, censorship, and preventive arrests to silence political agitators and rebels.",
-          "descRu": "Полицейский сыск, цензура и превентивные аресты против подрывных агитаторов и мятежников.",
-          "descUz": "Siyosiy tarğibotçilar va isyonçilarni töxtatiş uçun mirşab nazorati, senzura va hibsga olişlar."
-        },
-        "red_terror": {
-          "id": "red_terror",
-          "name": "Red Terror",
-          "nameRu": "Красный террор",
-          "nameUz": "Qizil terror",
-          "requires": "Popular Stance (Cannot be enacted manually)",
-          "requiresRu": "Общественная позиция (не принимается как закон)",
-          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
-          "desc": "Extrajudicial Cheka reprisals, hostage seizures, and merciless class purges against counter-revolutionaries.",
-          "descRu": "Внесудебные расправы ЧК, взятие заложников и беспощадные классовые чистки против врагов революции.",
-          "descUz": "İnqilob duşmanlariga qarşi favqulodda komissiya qatağonlari, garovga oliş va ayovsiz sinfiy tozalovlar."
+      "national_liberation_war": {
+        "id": "national_liberation_war",
+        "isPopularStance": true,
+        "name": "National Liberation War",
+        "nameRu": "Национально-освободительная война",
+        "nameUz": "Milliy ozodlik uruşi",
+        "options": {
+          "support_total_war": {
+            "id": "support_total_war",
+            "name": "Support Total War",
+            "nameRu": "Поддержка тотальной войны",
+            "nameUz": "Yalpi uruşni qöllab-quvvatlaş",
+            "requires": "Popular Stance (Cannot be enacted manually)",
+            "requiresRu": "Общественная позиция (не принимается как закон)",
+            "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+            "desc": "Demands full mobilization of all manpower, supplies, and territory for decisive military victory.",
+            "descRu": "Требует полной мобилизации всех сил, запасов и земель ради решающей военной победы.",
+            "descUz": "Hal qiluvçi harbiy ğalaba uçun barcha kuç, zaxira va hududlarni töliq safarbar etişni talab qiladi."
+          },
+          "basmachi_action": {
+            "id": "basmachi_action",
+            "name": "Basmachi Action",
+            "nameRu": "Басмаческое движение (партизанская борьба)",
+            "nameUz": "Bosmaçilik harakati (qörboşilar kuraşi)",
+            "requires": "Popular Stance (Cannot be enacted manually)",
+            "requiresRu": "Общественная позиция (не принимается как закон)",
+            "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+            "desc": "Armed guerrilla warfare led by local korbashis raiding garrisons, rail lines, and requisition detachments.",
+            "descRu": "Партизанская война отрядов курбаши против гарнизонов, железных дорог и продотрядов.",
+            "descUz": "Qörboşi dastalarining qal’alar, temiryöllar va musodara otryadlariga qarşi partizanlik kuraşi."
+          },
+          "local_insubordination": {
+            "id": "local_insubordination",
+            "name": "Local Insubordination",
+            "nameRu": "Неповиновение на местах",
+            "nameUz": "Mahalliy böysunmaslik",
+            "requires": "Popular Stance (Cannot be enacted manually)",
+            "requiresRu": "Общественная позиция (не принимается как закон)",
+            "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+            "desc": "Villages and bazaars quietly boycott drafts, hide grain stores, and ignore outside decrees.",
+            "descRu": "Кишлаки и базары саботируют призыв, прячут хлеб и игнорируют приказы центра.",
+            "descUz": "Qişloqlar va bozorlar safarbarlikni boykot qiladi, ğallani yaşiradi va markaz farmonlariga böysunmaydi."
+          },
+          "ignore_war": {
+            "id": "ignore_war",
+            "name": "Ignore / Non-Involvement",
+            "nameRu": "Уклонение и невмешательство",
+            "nameUz": "Aralaşmaslik va e’tiborsiz qoldiriş",
+            "requires": "Popular Stance (Cannot be enacted manually)",
+            "requiresRu": "Общественная позиция (не принимается как закон)",
+            "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+            "desc": "Refuses to take sides in the conflict, focusing solely on daily survival and local commerce.",
+            "descRu": "Отказ занимать чью-либо сторону в войне ради сохранения мирной жизни и торговли.",
+            "descUz": "Tinç hayot va kundalik savdoni saqlab qoliş uçun uruşda heç bir tomonni qöllab-quvvatlamaslik."
+          },
+          "suppress_activists": {
+            "id": "suppress_activists",
+            "name": "Suppress Anti-State Activists",
+            "nameRu": "Подавление антигосударственных агитаторов",
+            "nameUz": "Davlatga qarşi faollarni bostiriş",
+            "requires": "Popular Stance (Cannot be enacted manually)",
+            "requiresRu": "Общественная позиция (не принимается как закон)",
+            "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+            "desc": "Uses police surveillance, censorship, and preventive arrests to silence political agitators and rebels.",
+            "descRu": "Полицейский сыск, цензура и превентивные аресты против подрывных агитаторов и мятежников.",
+            "descUz": "Siyosiy tarğibotçilar va isyonçilarni töxtatiş uçun mirşab nazorati, senzura va hibsga olişlar."
+          },
+          "red_terror": {
+            "id": "red_terror",
+            "name": "Red Terror",
+            "nameRu": "Красный террор",
+            "nameUz": "Qizil terror",
+            "requires": "Popular Stance (Cannot be enacted manually)",
+            "requiresRu": "Общественная позиция (не принимается как закон)",
+            "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+            "desc": "Extrajudicial Cheka reprisals, hostage seizures, and merciless class purges against counter-revolutionaries.",
+            "descRu": "Внесудебные расправы ЧК, взятие заложников и беспощадные классовые чистки против врагов революции.",
+            "descUz": "İnqilob duşmanlariga qarşi favqulodda komissiya qatağonlari, garovga oliş va ayovsiz sinfiy tozalovlar."
+          }
         }
       }
     }
-  }
   },
-  
-"ideologies": {
+  "ideologies": {
     "sharia_jurisprudence": {
       "id": "sharia_jurisprudence",
       "icon": "☪",
@@ -725,24 +724,50 @@
       "stances": [
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["sharia_law"],
-          "neutral": ["adat_courts", "decentralized_courts"],
-          "oppose": ["secular_central_court"],
-          "stronglyOppose": ["revolutionary_tribunals", "military_tribunals"]
+          "stronglyEndorse": [
+            "sharia_law"
+          ],
+          "neutral": [
+            "adat_courts",
+            "decentralized_courts"
+          ],
+          "oppose": [
+            "secular_central_court"
+          ],
+          "stronglyOppose": [
+            "revolutionary_tribunals",
+            "military_tribunals"
+          ]
         },
         {
           "category": "representation",
-          "stronglyEndorse": ["muslims_only"],
-          "neutral": ["free_association"],
-          "oppose": ["muslim_quota"],
-          "stronglyOppose": ["no_muslim_representation"]
+          "stronglyEndorse": [
+            "muslims_only"
+          ],
+          "neutral": [
+            "free_association"
+          ],
+          "oppose": [
+            "muslim_quota"
+          ],
+          "stronglyOppose": [
+            "no_muslim_representation"
+          ]
         },
         {
           "category": "education",
-          "stronglyEndorse": ["religious_education"],
-          "neutral": ["private_education"],
-          "oppose": ["secular_education"],
-          "stronglyOppose": ["atheist_education"]
+          "stronglyEndorse": [
+            "religious_education"
+          ],
+          "neutral": [
+            "private_education"
+          ],
+          "oppose": [
+            "secular_education"
+          ],
+          "stronglyOppose": [
+            "atheist_education"
+          ]
         }
       ]
     },
@@ -758,23 +783,45 @@
       "stances": [
         {
           "category": "land_ownership",
-          "stronglyEndorse": ["tenant_farmers"],
-          "endorse": ["mamlaka"],
-          "neutral": ["privatized_land"],
-          "oppose": ["communalism"],
-          "stronglyOppose": ["kolkhoz_system"]
+          "stronglyEndorse": [
+            "tenant_farmers"
+          ],
+          "endorse": [
+            "mamlaka"
+          ],
+          "neutral": [
+            "privatized_land"
+          ],
+          "oppose": [
+            "communalism"
+          ],
+          "stronglyOppose": [
+            "kolkhoz_system"
+          ]
         },
         {
           "category": "education",
-          "stronglyEndorse": ["religious_education"],
-          "endorse": ["private_education"],
-          "stronglyOppose": ["atheist_education"]
+          "stronglyEndorse": [
+            "religious_education"
+          ],
+          "endorse": [
+            "private_education"
+          ],
+          "stronglyOppose": [
+            "atheist_education"
+          ]
         },
         {
           "category": "bolshevism_stance",
-          "stronglyEndorse": ["anti_communist"],
-          "oppose": ["tolerant_bolshevism"],
-          "stronglyOppose": ["socialist_bolshevism"]
+          "stronglyEndorse": [
+            "anti_communist"
+          ],
+          "oppose": [
+            "tolerant_bolshevism"
+          ],
+          "stronglyOppose": [
+            "socialist_bolshevism"
+          ]
         }
       ]
     },
@@ -790,24 +837,44 @@
       "stances": [
         {
           "category": "representation",
-          "stronglyEndorse": ["muslims_only"],
-          "oppose": ["free_association", "muslim_quota"],
-          "stronglyOppose": ["no_muslim_representation"]
+          "stronglyEndorse": [
+            "muslims_only"
+          ],
+          "oppose": [
+            "free_association",
+            "muslim_quota"
+          ],
+          "stronglyOppose": [
+            "no_muslim_representation"
+          ]
         },
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["sharia_law"],
-          "stronglyOppose": ["secular_central_court", "revolutionary_tribunals"]
+          "stronglyEndorse": [
+            "sharia_law"
+          ],
+          "stronglyOppose": [
+            "secular_central_court",
+            "revolutionary_tribunals"
+          ]
         },
         {
           "category": "education",
-          "stronglyEndorse": ["religious_education"],
-          "stronglyOppose": ["atheist_education"]
+          "stronglyEndorse": [
+            "religious_education"
+          ],
+          "stronglyOppose": [
+            "atheist_education"
+          ]
         },
         {
           "category": "bolshevism_stance",
-          "stronglyEndorse": ["anti_communist"],
-          "stronglyOppose": ["socialist_bolshevism"]
+          "stronglyEndorse": [
+            "anti_communist"
+          ],
+          "stronglyOppose": [
+            "socialist_bolshevism"
+          ]
         }
       ]
     },
@@ -823,32 +890,65 @@
       "stances": [
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["monarch_authority"],
-          "endorse": ["sharia_law"],
-          "stronglyOppose": ["revolutionary_tribunals", "lynching_popular_justice"]
+          "stronglyEndorse": [
+            "monarch_authority"
+          ],
+          "endorse": [
+            "sharia_law"
+          ],
+          "stronglyOppose": [
+            "revolutionary_tribunals",
+            "lynching_popular_justice"
+          ]
         },
         {
           "category": "representation",
-          "stronglyEndorse": ["hand_picked"],
-          "endorse": ["aristocratic_republic"],
-          "stronglyOppose": ["free_association", "no_muslim_representation"]
+          "stronglyEndorse": [
+            "hand_picked"
+          ],
+          "endorse": [
+            "aristocratic_republic"
+          ],
+          "stronglyOppose": [
+            "free_association",
+            "no_muslim_representation"
+          ]
         },
         {
           "category": "land_ownership",
-          "stronglyEndorse": ["mamlaka"],
-          "endorse": ["tenant_farmers"],
-          "stronglyOppose": ["communalism", "kolkhoz_system"]
+          "stronglyEndorse": [
+            "mamlaka"
+          ],
+          "endorse": [
+            "tenant_farmers"
+          ],
+          "stronglyOppose": [
+            "communalism",
+            "kolkhoz_system"
+          ]
         },
         {
           "category": "state_stance",
-          "endorse": ["recognize_russian_empire", "part_of_russian_empire"],
-          "stronglyOppose": ["recognizes_red_authority", "recognizes_tashkent_soviet"]
+          "endorse": [
+            "recognize_russian_empire",
+            "part_of_russian_empire"
+          ],
+          "stronglyOppose": [
+            "recognizes_red_authority",
+            "recognizes_tashkent_soviet"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "stronglyEndorse": ["suppress_activists"],
-          "oppose": ["local_insubordination"],
-          "stronglyOppose": ["red_terror"]
+          "stronglyEndorse": [
+            "suppress_activists"
+          ],
+          "oppose": [
+            "local_insubordination"
+          ],
+          "stronglyOppose": [
+            "red_terror"
+          ]
         }
       ]
     },
@@ -864,25 +964,48 @@
       "stances": [
         {
           "category": "representation",
-          "stronglyEndorse": ["aristocratic_republic"],
-          "endorse": ["free_association"],
-          "stronglyOppose": ["hand_picked", "no_muslim_representation"]
+          "stronglyEndorse": [
+            "aristocratic_republic"
+          ],
+          "endorse": [
+            "free_association"
+          ],
+          "stronglyOppose": [
+            "hand_picked",
+            "no_muslim_representation"
+          ]
         },
         {
           "category": "land_ownership",
-          "stronglyEndorse": ["privatized_land", "tenant_farmers"],
-          "oppose": ["mamlaka"],
-          "stronglyOppose": ["communalism", "kolkhoz_system"]
+          "stronglyEndorse": [
+            "privatized_land",
+            "tenant_farmers"
+          ],
+          "oppose": [
+            "mamlaka"
+          ],
+          "stronglyOppose": [
+            "communalism",
+            "kolkhoz_system"
+          ]
         },
         {
           "category": "governance_system",
-          "endorse": ["federative"],
-          "stronglyOppose": ["unitary"]
+          "endorse": [
+            "federative"
+          ],
+          "stronglyOppose": [
+            "unitary"
+          ]
         },
         {
           "category": "economy",
-          "stronglyEndorse": ["free_trade"],
-          "stronglyOppose": ["war_communism"]
+          "stronglyEndorse": [
+            "free_trade"
+          ],
+          "stronglyOppose": [
+            "war_communism"
+          ]
         }
       ]
     },
@@ -898,25 +1021,47 @@
       "stances": [
         {
           "category": "representation",
-          "stronglyEndorse": ["hand_picked"],
-          "oppose": ["free_association"],
-          "stronglyOppose": ["no_muslim_representation"]
+          "stronglyEndorse": [
+            "hand_picked"
+          ],
+          "oppose": [
+            "free_association"
+          ],
+          "stronglyOppose": [
+            "no_muslim_representation"
+          ]
         },
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["monarch_authority"],
-          "stronglyOppose": ["revolutionary_tribunals"]
+          "stronglyEndorse": [
+            "monarch_authority"
+          ],
+          "stronglyOppose": [
+            "revolutionary_tribunals"
+          ]
         },
         {
           "category": "land_ownership",
-          "stronglyEndorse": ["mamlaka"],
-          "endorse": ["tenant_farmers"],
-          "stronglyOppose": ["communalism", "kolkhoz_system"]
+          "stronglyEndorse": [
+            "mamlaka"
+          ],
+          "endorse": [
+            "tenant_farmers"
+          ],
+          "stronglyOppose": [
+            "communalism",
+            "kolkhoz_system"
+          ]
         },
         {
           "category": "state_stance",
-          "endorse": ["recognize_russian_empire", "neutral_state_stance"],
-          "stronglyOppose": ["recognizes_red_authority"]
+          "endorse": [
+            "recognize_russian_empire",
+            "neutral_state_stance"
+          ],
+          "stronglyOppose": [
+            "recognizes_red_authority"
+          ]
         }
       ]
     },
@@ -932,34 +1077,70 @@
       "stances": [
         {
           "category": "governance_system",
-          "stronglyEndorse": ["federative"],
-          "endorse": ["confederative"],
-          "oppose": ["unitary_special_districts"],
-          "stronglyOppose": ["unitary"]
+          "stronglyEndorse": [
+            "federative"
+          ],
+          "endorse": [
+            "confederative"
+          ],
+          "oppose": [
+            "unitary_special_districts"
+          ],
+          "stronglyOppose": [
+            "unitary"
+          ]
         },
         {
           "category": "representation",
-          "stronglyEndorse": ["free_association"],
-          "oppose": ["hand_picked", "muslims_only"],
-          "stronglyOppose": ["no_muslim_representation"]
+          "stronglyEndorse": [
+            "free_association"
+          ],
+          "oppose": [
+            "hand_picked",
+            "muslims_only"
+          ],
+          "stronglyOppose": [
+            "no_muslim_representation"
+          ]
         },
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["federative_court_system"],
-          "endorse": ["secular_central_court", "decentralized_courts"],
-          "stronglyOppose": ["revolutionary_tribunals"]
+          "stronglyEndorse": [
+            "federative_court_system"
+          ],
+          "endorse": [
+            "secular_central_court",
+            "decentralized_courts"
+          ],
+          "stronglyOppose": [
+            "revolutionary_tribunals"
+          ]
         },
         {
           "category": "education",
-          "stronglyEndorse": ["secular_education", "private_education"],
-          "oppose": ["religious_education"],
-          "stronglyOppose": ["atheist_education"]
+          "stronglyEndorse": [
+            "secular_education",
+            "private_education"
+          ],
+          "oppose": [
+            "religious_education"
+          ],
+          "stronglyOppose": [
+            "atheist_education"
+          ]
         },
         {
           "category": "state_stance",
-          "stronglyEndorse": ["part_of_russian_republic"],
-          "endorse": ["recognize_russian_republic"],
-          "stronglyOppose": ["part_of_russian_empire", "recognizes_red_authority"]
+          "stronglyEndorse": [
+            "part_of_russian_republic"
+          ],
+          "endorse": [
+            "recognize_russian_republic"
+          ],
+          "stronglyOppose": [
+            "part_of_russian_empire",
+            "recognizes_red_authority"
+          ]
         }
       ]
     },
@@ -975,26 +1156,50 @@
       "stances": [
         {
           "category": "state_stance",
-          "stronglyEndorse": ["recognize_russian_republic"],
-          "endorse": ["part_of_russian_republic"],
-          "stronglyOppose": ["part_of_russian_empire", "recognizes_red_authority"]
+          "stronglyEndorse": [
+            "recognize_russian_republic"
+          ],
+          "endorse": [
+            "part_of_russian_republic"
+          ],
+          "stronglyOppose": [
+            "part_of_russian_empire",
+            "recognizes_red_authority"
+          ]
         },
         {
           "category": "army_mobilization",
-          "stronglyEndorse": ["mass_mobilization"],
-          "endorse": ["volunteer_army"],
-          "stronglyOppose": ["imperial_mobilization"]
+          "stronglyEndorse": [
+            "mass_mobilization"
+          ],
+          "endorse": [
+            "volunteer_army"
+          ],
+          "stronglyOppose": [
+            "imperial_mobilization"
+          ]
         },
         {
           "category": "economy",
-          "endorse": ["total_mobilization", "free_trade"],
-          "stronglyOppose": ["war_communism"]
+          "endorse": [
+            "total_mobilization",
+            "free_trade"
+          ],
+          "stronglyOppose": [
+            "war_communism"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "stronglyEndorse": ["support_total_war"],
-          "endorse": ["basmachi_action"],
-          "stronglyOppose": ["red_terror"]
+          "stronglyEndorse": [
+            "support_total_war"
+          ],
+          "endorse": [
+            "basmachi_action"
+          ],
+          "stronglyOppose": [
+            "red_terror"
+          ]
         }
       ]
     },
@@ -1010,31 +1215,58 @@
       "stances": [
         {
           "category": "governance_system",
-          "stronglyEndorse": ["federative"],
-          "endorse": ["confederative"],
-          "stronglyOppose": ["unitary"]
+          "stronglyEndorse": [
+            "federative"
+          ],
+          "endorse": [
+            "confederative"
+          ],
+          "stronglyOppose": [
+            "unitary"
+          ]
         },
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["decentralized_courts"],
-          "endorse": ["adat_courts", "federative_court_system"],
-          "stronglyOppose": ["revolutionary_tribunals"]
+          "stronglyEndorse": [
+            "decentralized_courts"
+          ],
+          "endorse": [
+            "adat_courts",
+            "federative_court_system"
+          ],
+          "stronglyOppose": [
+            "revolutionary_tribunals"
+          ]
         },
         {
           "category": "representation",
-          "stronglyEndorse": ["free_association"],
-          "stronglyOppose": ["no_muslim_representation"]
+          "stronglyEndorse": [
+            "free_association"
+          ],
+          "stronglyOppose": [
+            "no_muslim_representation"
+          ]
         },
         {
           "category": "state_stance",
-          "stronglyEndorse": ["part_of_russian_republic"],
-          "endorse": ["neutral_state_stance"],
-          "stronglyOppose": ["recognizes_red_authority"]
+          "stronglyEndorse": [
+            "part_of_russian_republic"
+          ],
+          "endorse": [
+            "neutral_state_stance"
+          ],
+          "stronglyOppose": [
+            "recognizes_red_authority"
+          ]
         },
         {
           "category": "bolshevism_stance",
-          "endorse": ["cautious_bolshevism"],
-          "stronglyOppose": ["socialist_bolshevism"]
+          "endorse": [
+            "cautious_bolshevism"
+          ],
+          "stronglyOppose": [
+            "socialist_bolshevism"
+          ]
         }
       ]
     },
@@ -1050,24 +1282,46 @@
       "stances": [
         {
           "category": "economy",
-          "stronglyEndorse": ["free_trade"],
-          "oppose": ["partial_monopolization", "extraordinary_ukaz"],
-          "stronglyOppose": ["war_communism"]
+          "stronglyEndorse": [
+            "free_trade"
+          ],
+          "oppose": [
+            "partial_monopolization",
+            "extraordinary_ukaz"
+          ],
+          "stronglyOppose": [
+            "war_communism"
+          ]
         },
         {
           "category": "diplomatic_stance",
-          "stronglyEndorse": ["diplomatic_neutral"],
-          "neutral": ["pro_entente", "pro_triple_alliance"]
+          "stronglyEndorse": [
+            "diplomatic_neutral"
+          ],
+          "neutral": [
+            "pro_entente",
+            "pro_triple_alliance"
+          ]
         },
         {
           "category": "bolshevism_stance",
-          "endorse": ["cautious_bolshevism", "anti_communist"],
-          "stronglyOppose": ["socialist_bolshevism"]
+          "endorse": [
+            "cautious_bolshevism",
+            "anti_communist"
+          ],
+          "stronglyOppose": [
+            "socialist_bolshevism"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "endorse": ["ignore_war", "local_insubordination"],
-          "stronglyOppose": ["red_terror"]
+          "endorse": [
+            "ignore_war",
+            "local_insubordination"
+          ],
+          "stronglyOppose": [
+            "red_terror"
+          ]
         }
       ]
     },
@@ -1083,20 +1337,38 @@
       "stances": [
         {
           "category": "economy",
-          "stronglyEndorse": ["free_trade"],
-          "oppose": ["partial_monopolization"],
-          "stronglyOppose": ["war_communism"]
+          "stronglyEndorse": [
+            "free_trade"
+          ],
+          "oppose": [
+            "partial_monopolization"
+          ],
+          "stronglyOppose": [
+            "war_communism"
+          ]
         },
         {
           "category": "land_ownership",
-          "stronglyEndorse": ["privatized_land"],
-          "oppose": ["mamlaka", "communalism"],
-          "stronglyOppose": ["kolkhoz_system"]
+          "stronglyEndorse": [
+            "privatized_land"
+          ],
+          "oppose": [
+            "mamlaka",
+            "communalism"
+          ],
+          "stronglyOppose": [
+            "kolkhoz_system"
+          ]
         },
         {
           "category": "representation",
-          "endorse": ["aristocratic_republic", "free_association"],
-          "stronglyOppose": ["no_muslim_representation"]
+          "endorse": [
+            "aristocratic_republic",
+            "free_association"
+          ],
+          "stronglyOppose": [
+            "no_muslim_representation"
+          ]
         }
       ]
     },
@@ -1112,28 +1384,50 @@
       "stances": [
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["decentralized_courts"],
-          "endorse": ["sharia_law"],
-          "oppose": ["secular_central_court"]
+          "stronglyEndorse": [
+            "decentralized_courts"
+          ],
+          "endorse": [
+            "sharia_law"
+          ],
+          "oppose": [
+            "secular_central_court"
+          ]
         },
         {
           "category": "army_mobilization",
-          "endorse": ["militia"],
-          "stronglyOppose": ["imperial_mobilization"]
+          "endorse": [
+            "militia"
+          ],
+          "stronglyOppose": [
+            "imperial_mobilization"
+          ]
         },
         {
           "category": "education",
-          "endorse": ["religious_education"],
-          "stronglyOppose": ["atheist_education"]
+          "endorse": [
+            "religious_education"
+          ],
+          "stronglyOppose": [
+            "atheist_education"
+          ]
         },
         {
           "category": "bolshevism_stance",
-          "endorse": ["neutral_bolshevism", "cautious_bolshevism"]
+          "endorse": [
+            "neutral_bolshevism",
+            "cautious_bolshevism"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "stronglyEndorse": ["local_insubordination"],
-          "endorse": ["basmachi_action", "ignore_war"]
+          "stronglyEndorse": [
+            "local_insubordination"
+          ],
+          "endorse": [
+            "basmachi_action",
+            "ignore_war"
+          ]
         }
       ]
     },
@@ -1149,19 +1443,36 @@
       "stances": [
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["adat_courts"],
-          "endorse": ["decentralized_courts"],
-          "neutral": ["sharia_law"],
-          "stronglyOppose": ["revolutionary_tribunals", "military_tribunals"]
+          "stronglyEndorse": [
+            "adat_courts"
+          ],
+          "endorse": [
+            "decentralized_courts"
+          ],
+          "neutral": [
+            "sharia_law"
+          ],
+          "stronglyOppose": [
+            "revolutionary_tribunals",
+            "military_tribunals"
+          ]
         },
         {
           "category": "state_stance",
-          "endorse": ["neutral_state_stance", "part_of_russian_republic"],
-          "stronglyOppose": ["recognizes_red_authority"]
+          "endorse": [
+            "neutral_state_stance",
+            "part_of_russian_republic"
+          ],
+          "stronglyOppose": [
+            "recognizes_red_authority"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "endorse": ["local_insubordination", "ignore_war"]
+          "endorse": [
+            "local_insubordination",
+            "ignore_war"
+          ]
         }
       ]
     },
@@ -1177,17 +1488,30 @@
       "stances": [
         {
           "category": "state_stance",
-          "endorse": ["neutral_state_stance", "recognize_russian_republic"],
-          "stronglyOppose": ["part_of_russian_empire", "recognize_russian_empire"]
+          "endorse": [
+            "neutral_state_stance",
+            "recognize_russian_republic"
+          ],
+          "stronglyOppose": [
+            "part_of_russian_empire",
+            "recognize_russian_empire"
+          ]
         },
         {
           "category": "army_mobilization",
-          "endorse": ["militia"],
-          "stronglyOppose": ["imperial_mobilization"]
+          "endorse": [
+            "militia"
+          ],
+          "stronglyOppose": [
+            "imperial_mobilization"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "endorse": ["basmachi_action", "local_insubordination"]
+          "endorse": [
+            "basmachi_action",
+            "local_insubordination"
+          ]
         }
       ]
     },
@@ -1203,13 +1527,23 @@
       "stances": [
         {
           "category": "land_ownership",
-          "stronglyEndorse": ["privatized_land"],
-          "oppose": ["communalism"],
-          "stronglyOppose": ["kolkhoz_system", "mamlaka"]
+          "stronglyEndorse": [
+            "privatized_land"
+          ],
+          "oppose": [
+            "communalism"
+          ],
+          "stronglyOppose": [
+            "kolkhoz_system",
+            "mamlaka"
+          ]
         },
         {
           "category": "diplomatic_stance",
-          "endorse": ["pro_russia", "pro_entente"]
+          "endorse": [
+            "pro_russia",
+            "pro_entente"
+          ]
         }
       ]
     },
@@ -1225,20 +1559,37 @@
       "stances": [
         {
           "category": "governance_system",
-          "stronglyEndorse": ["unitary_special_districts"],
-          "endorse": ["unitary"],
-          "stronglyOppose": ["confederative"]
+          "stronglyEndorse": [
+            "unitary_special_districts"
+          ],
+          "endorse": [
+            "unitary"
+          ],
+          "stronglyOppose": [
+            "confederative"
+          ]
         },
         {
           "category": "army_mobilization",
-          "stronglyEndorse": ["imperial_mobilization"],
-          "endorse": ["militia"],
-          "stronglyOppose": ["mass_mobilization"]
+          "stronglyEndorse": [
+            "imperial_mobilization"
+          ],
+          "endorse": [
+            "militia"
+          ],
+          "stronglyOppose": [
+            "mass_mobilization"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "endorse": ["suppress_activists", "support_total_war"],
-          "stronglyOppose": ["basmachi_action"]
+          "endorse": [
+            "suppress_activists",
+            "support_total_war"
+          ],
+          "stronglyOppose": [
+            "basmachi_action"
+          ]
         }
       ]
     },
@@ -1254,30 +1605,59 @@
       "stances": [
         {
           "category": "army_mobilization",
-          "stronglyEndorse": ["militia"],
-          "endorse": ["volunteer_army"],
-          "stronglyOppose": ["imperial_mobilization", "mass_mobilization"]
+          "stronglyEndorse": [
+            "militia"
+          ],
+          "endorse": [
+            "volunteer_army"
+          ],
+          "stronglyOppose": [
+            "imperial_mobilization",
+            "mass_mobilization"
+          ]
         },
         {
           "category": "judicial_system",
-          "endorse": ["sharia_law", "decentralized_courts"],
-          "stronglyOppose": ["revolutionary_tribunals", "military_tribunals"]
+          "endorse": [
+            "sharia_law",
+            "decentralized_courts"
+          ],
+          "stronglyOppose": [
+            "revolutionary_tribunals",
+            "military_tribunals"
+          ]
         },
         {
           "category": "state_stance",
-          "stronglyEndorse": ["neutral_state_stance"],
-          "stronglyOppose": ["recognizes_red_authority", "recognizes_tashkent_soviet"]
+          "stronglyEndorse": [
+            "neutral_state_stance"
+          ],
+          "stronglyOppose": [
+            "recognizes_red_authority",
+            "recognizes_tashkent_soviet"
+          ]
         },
         {
           "category": "bolshevism_stance",
-          "stronglyEndorse": ["anti_communist"],
-          "stronglyOppose": ["socialist_bolshevism"]
+          "stronglyEndorse": [
+            "anti_communist"
+          ],
+          "stronglyOppose": [
+            "socialist_bolshevism"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "stronglyEndorse": ["basmachi_action"],
-          "endorse": ["local_insubordination", "support_total_war"],
-          "stronglyOppose": ["red_terror"]
+          "stronglyEndorse": [
+            "basmachi_action"
+          ],
+          "endorse": [
+            "local_insubordination",
+            "support_total_war"
+          ],
+          "stronglyOppose": [
+            "red_terror"
+          ]
         }
       ]
     },
@@ -1293,19 +1673,36 @@
       "stances": [
         {
           "category": "army_mobilization",
-          "stronglyEndorse": ["militia"],
-          "endorse": ["volunteer_army"],
-          "stronglyOppose": ["imperial_mobilization", "mass_mobilization"]
+          "stronglyEndorse": [
+            "militia"
+          ],
+          "endorse": [
+            "volunteer_army"
+          ],
+          "stronglyOppose": [
+            "imperial_mobilization",
+            "mass_mobilization"
+          ]
         },
         {
           "category": "economy",
-          "endorse": ["free_trade"],
-          "stronglyOppose": ["war_communism", "total_mobilization"]
+          "endorse": [
+            "free_trade"
+          ],
+          "stronglyOppose": [
+            "war_communism",
+            "total_mobilization"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "endorse": ["local_insubordination", "basmachi_action"],
-          "stronglyOppose": ["red_terror"]
+          "endorse": [
+            "local_insubordination",
+            "basmachi_action"
+          ],
+          "stronglyOppose": [
+            "red_terror"
+          ]
         }
       ]
     },
@@ -1321,29 +1718,57 @@
       "stances": [
         {
           "category": "land_ownership",
-          "stronglyEndorse": ["tenant_farmers"],
-          "endorse": ["mamlaka"],
-          "stronglyOppose": ["communalism", "kolkhoz_system"]
+          "stronglyEndorse": [
+            "tenant_farmers"
+          ],
+          "endorse": [
+            "mamlaka"
+          ],
+          "stronglyOppose": [
+            "communalism",
+            "kolkhoz_system"
+          ]
         },
         {
           "category": "judicial_system",
-          "endorse": ["monarch_authority", "sharia_law"],
-          "stronglyOppose": ["revolutionary_tribunals", "military_tribunals"]
+          "endorse": [
+            "monarch_authority",
+            "sharia_law"
+          ],
+          "stronglyOppose": [
+            "revolutionary_tribunals",
+            "military_tribunals"
+          ]
         },
         {
           "category": "bolshevism_stance",
-          "stronglyEndorse": ["anti_communist"],
-          "stronglyOppose": ["socialist_bolshevism", "tolerant_bolshevism"]
+          "stronglyEndorse": [
+            "anti_communist"
+          ],
+          "stronglyOppose": [
+            "socialist_bolshevism",
+            "tolerant_bolshevism"
+          ]
         },
         {
           "category": "army_mobilization",
-          "stronglyEndorse": ["militia"],
-          "endorse": ["total_mobilization"]
+          "stronglyEndorse": [
+            "militia"
+          ],
+          "endorse": [
+            "total_mobilization"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "stronglyEndorse": ["basmachi_action", "support_total_war"],
-          "stronglyOppose": ["red_terror", "ignore_war"]
+          "stronglyEndorse": [
+            "basmachi_action",
+            "support_total_war"
+          ],
+          "stronglyOppose": [
+            "red_terror",
+            "ignore_war"
+          ]
         }
       ]
     },
@@ -1359,42 +1784,82 @@
       "stances": [
         {
           "category": "governance_system",
-          "stronglyEndorse": ["unitary_special_districts"],
-          "endorse": ["unitary"],
-          "oppose": ["federative"],
-          "stronglyOppose": ["confederative"]
+          "stronglyEndorse": [
+            "unitary_special_districts"
+          ],
+          "endorse": [
+            "unitary"
+          ],
+          "oppose": [
+            "federative"
+          ],
+          "stronglyOppose": [
+            "confederative"
+          ]
         },
         {
           "category": "representation",
-          "endorse": ["muslim_quota"],
-          "stronglyOppose": ["muslims_only"]
+          "endorse": [
+            "muslim_quota"
+          ],
+          "stronglyOppose": [
+            "muslims_only"
+          ]
         },
         {
           "category": "army_mobilization",
-          "stronglyEndorse": ["imperial_mobilization"],
-          "endorse": ["volunteer_army"],
-          "stronglyOppose": ["mass_mobilization"]
+          "stronglyEndorse": [
+            "imperial_mobilization"
+          ],
+          "endorse": [
+            "volunteer_army"
+          ],
+          "stronglyOppose": [
+            "mass_mobilization"
+          ]
         },
         {
           "category": "state_stance",
-          "stronglyEndorse": ["part_of_russian_empire"],
-          "endorse": ["part_of_russian_republic"],
-          "stronglyOppose": ["recognizes_red_authority", "recognizes_tashkent_soviet"]
+          "stronglyEndorse": [
+            "part_of_russian_empire"
+          ],
+          "endorse": [
+            "part_of_russian_republic"
+          ],
+          "stronglyOppose": [
+            "recognizes_red_authority",
+            "recognizes_tashkent_soviet"
+          ]
         },
         {
           "category": "diplomatic_stance",
-          "stronglyEndorse": ["pro_entente", "pro_russia"],
-          "stronglyOppose": ["pro_soviet", "pro_triple_alliance"]
+          "stronglyEndorse": [
+            "pro_entente",
+            "pro_russia"
+          ],
+          "stronglyOppose": [
+            "pro_soviet",
+            "pro_triple_alliance"
+          ]
         },
         {
           "category": "bolshevism_stance",
-          "stronglyEndorse": ["anti_communist"],
-          "stronglyOppose": ["socialist_bolshevism"]
+          "stronglyEndorse": [
+            "anti_communist"
+          ],
+          "stronglyOppose": [
+            "socialist_bolshevism"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "stronglyEndorse": ["suppress_activists", "support_total_war"],
-          "stronglyOppose": ["basmachi_action"]
+          "stronglyEndorse": [
+            "suppress_activists",
+            "support_total_war"
+          ],
+          "stronglyOppose": [
+            "basmachi_action"
+          ]
         }
       ]
     },
@@ -1410,46 +1875,92 @@
       "stances": [
         {
           "category": "governance_system",
-          "stronglyEndorse": ["unitary"],
-          "neutral": ["federative"],
-          "stronglyOppose": ["confederative"]
+          "stronglyEndorse": [
+            "unitary"
+          ],
+          "neutral": [
+            "federative"
+          ],
+          "stronglyOppose": [
+            "confederative"
+          ]
         },
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["revolutionary_tribunals"],
-          "endorse": ["military_tribunals"],
-          "stronglyOppose": ["sharia_law", "adat_courts", "monarch_authority"]
+          "stronglyEndorse": [
+            "revolutionary_tribunals"
+          ],
+          "endorse": [
+            "military_tribunals"
+          ],
+          "stronglyOppose": [
+            "sharia_law",
+            "adat_courts",
+            "monarch_authority"
+          ]
         },
         {
           "category": "education",
-          "stronglyEndorse": ["atheist_education"],
-          "neutral": ["secular_education"],
-          "stronglyOppose": ["religious_education"]
+          "stronglyEndorse": [
+            "atheist_education"
+          ],
+          "neutral": [
+            "secular_education"
+          ],
+          "stronglyOppose": [
+            "religious_education"
+          ]
         },
         {
           "category": "army_mobilization",
-          "stronglyEndorse": ["mass_mobilization"],
-          "stronglyOppose": ["imperial_mobilization", "militia"]
+          "stronglyEndorse": [
+            "mass_mobilization"
+          ],
+          "stronglyOppose": [
+            "imperial_mobilization",
+            "militia"
+          ]
         },
         {
           "category": "state_stance",
-          "stronglyEndorse": ["recognizes_red_authority", "recognizes_tashkent_soviet"],
-          "stronglyOppose": ["part_of_russian_empire", "part_of_russian_republic"]
+          "stronglyEndorse": [
+            "recognizes_red_authority",
+            "recognizes_tashkent_soviet"
+          ],
+          "stronglyOppose": [
+            "part_of_russian_empire",
+            "part_of_russian_republic"
+          ]
         },
         {
           "category": "diplomatic_stance",
-          "stronglyEndorse": ["pro_soviet"],
-          "stronglyOppose": ["pro_entente", "pro_russia"]
+          "stronglyEndorse": [
+            "pro_soviet"
+          ],
+          "stronglyOppose": [
+            "pro_entente",
+            "pro_russia"
+          ]
         },
         {
           "category": "bolshevism_stance",
-          "stronglyEndorse": ["socialist_bolshevism"],
-          "stronglyOppose": ["anti_communist"]
+          "stronglyEndorse": [
+            "socialist_bolshevism"
+          ],
+          "stronglyOppose": [
+            "anti_communist"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "stronglyEndorse": ["red_terror", "support_total_war"],
-          "stronglyOppose": ["basmachi_action", "local_insubordination"]
+          "stronglyEndorse": [
+            "red_terror",
+            "support_total_war"
+          ],
+          "stronglyOppose": [
+            "basmachi_action",
+            "local_insubordination"
+          ]
         }
       ]
     },
@@ -1465,29 +1976,60 @@
       "stances": [
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["military_tribunals"],
-          "endorse": ["revolutionary_tribunals"],
-          "stronglyOppose": ["sharia_law", "adat_courts", "monarch_authority"]
+          "stronglyEndorse": [
+            "military_tribunals"
+          ],
+          "endorse": [
+            "revolutionary_tribunals"
+          ],
+          "stronglyOppose": [
+            "sharia_law",
+            "adat_courts",
+            "monarch_authority"
+          ]
         },
         {
           "category": "economy",
-          "stronglyEndorse": ["war_communism", "total_mobilization"],
-          "stronglyOppose": ["free_trade"]
+          "stronglyEndorse": [
+            "war_communism",
+            "total_mobilization"
+          ],
+          "stronglyOppose": [
+            "free_trade"
+          ]
         },
         {
           "category": "army_mobilization",
-          "stronglyEndorse": ["mass_mobilization"],
-          "stronglyOppose": ["militia", "volunteer_army"]
+          "stronglyEndorse": [
+            "mass_mobilization"
+          ],
+          "stronglyOppose": [
+            "militia",
+            "volunteer_army"
+          ]
         },
         {
           "category": "state_stance",
-          "stronglyEndorse": ["recognizes_red_authority", "recognizes_tashkent_soviet"],
-          "stronglyOppose": ["part_of_russian_empire", "part_of_russian_republic"]
+          "stronglyEndorse": [
+            "recognizes_red_authority",
+            "recognizes_tashkent_soviet"
+          ],
+          "stronglyOppose": [
+            "part_of_russian_empire",
+            "part_of_russian_republic"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "stronglyEndorse": ["red_terror", "support_total_war"],
-          "stronglyOppose": ["basmachi_action", "local_insubordination", "ignore_war"]
+          "stronglyEndorse": [
+            "red_terror",
+            "support_total_war"
+          ],
+          "stronglyOppose": [
+            "basmachi_action",
+            "local_insubordination",
+            "ignore_war"
+          ]
         }
       ]
     },
@@ -1503,23 +2045,44 @@
       "stances": [
         {
           "category": "economy",
-          "stronglyEndorse": ["partial_monopolization"],
-          "endorse": ["total_mobilization", "war_communism"],
-          "stronglyOppose": ["free_trade"]
+          "stronglyEndorse": [
+            "partial_monopolization"
+          ],
+          "endorse": [
+            "total_mobilization",
+            "war_communism"
+          ],
+          "stronglyOppose": [
+            "free_trade"
+          ]
         },
         {
           "category": "land_ownership",
-          "endorse": ["communalism", "kolkhoz_system"],
-          "stronglyOppose": ["privatized_land", "tenant_farmers", "mamlaka"]
+          "endorse": [
+            "communalism",
+            "kolkhoz_system"
+          ],
+          "stronglyOppose": [
+            "privatized_land",
+            "tenant_farmers",
+            "mamlaka"
+          ]
         },
         {
           "category": "representation",
-          "stronglyOppose": ["aristocratic_republic", "hand_picked"]
+          "stronglyOppose": [
+            "aristocratic_republic",
+            "hand_picked"
+          ]
         },
         {
           "category": "bolshevism_stance",
-          "stronglyEndorse": ["socialist_bolshevism"],
-          "stronglyOppose": ["anti_communist"]
+          "stronglyEndorse": [
+            "socialist_bolshevism"
+          ],
+          "stronglyOppose": [
+            "anti_communist"
+          ]
         }
       ]
     },
@@ -1535,19 +2098,33 @@
       "stances": [
         {
           "category": "representation",
-          "endorse": ["muslim_quota"],
-          "oppose": ["free_association"],
-          "stronglyOppose": ["muslims_only"]
+          "endorse": [
+            "muslim_quota"
+          ],
+          "oppose": [
+            "free_association"
+          ],
+          "stronglyOppose": [
+            "muslims_only"
+          ]
         },
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["military_tribunals"],
-          "endorse": ["revolutionary_tribunals"]
+          "stronglyEndorse": [
+            "military_tribunals"
+          ],
+          "endorse": [
+            "revolutionary_tribunals"
+          ]
         },
         {
           "category": "state_stance",
-          "stronglyEndorse": ["recognizes_tashkent_soviet"],
-          "endorse": ["recognizes_red_authority"]
+          "stronglyEndorse": [
+            "recognizes_tashkent_soviet"
+          ],
+          "endorse": [
+            "recognizes_red_authority"
+          ]
         }
       ]
     },
@@ -1563,19 +2140,34 @@
       "stances": [
         {
           "category": "governance_system",
-          "stronglyEndorse": ["confederative"],
-          "endorse": ["federative"],
-          "stronglyOppose": ["unitary"]
+          "stronglyEndorse": [
+            "confederative"
+          ],
+          "endorse": [
+            "federative"
+          ],
+          "stronglyOppose": [
+            "unitary"
+          ]
         },
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["decentralized_courts"],
-          "endorse": ["adat_courts"],
-          "stronglyOppose": ["secular_central_court", "revolutionary_tribunals"]
+          "stronglyEndorse": [
+            "decentralized_courts"
+          ],
+          "endorse": [
+            "adat_courts"
+          ],
+          "stronglyOppose": [
+            "secular_central_court",
+            "revolutionary_tribunals"
+          ]
         },
         {
           "category": "state_stance",
-          "endorse": ["neutral_state_stance"]
+          "endorse": [
+            "neutral_state_stance"
+          ]
         }
       ]
     },
@@ -1591,20 +2183,38 @@
       "stances": [
         {
           "category": "land_ownership",
-          "stronglyEndorse": ["communalism"],
-          "endorse": ["kolkhoz_system"],
-          "stronglyOppose": ["tenant_farmers", "mamlaka", "privatized_land"]
+          "stronglyEndorse": [
+            "communalism"
+          ],
+          "endorse": [
+            "kolkhoz_system"
+          ],
+          "stronglyOppose": [
+            "tenant_farmers",
+            "mamlaka",
+            "privatized_land"
+          ]
         },
         {
           "category": "economy",
-          "endorse": ["partial_monopolization"],
-          "stronglyOppose": ["free_trade"]
+          "endorse": [
+            "partial_monopolization"
+          ],
+          "stronglyOppose": [
+            "free_trade"
+          ]
         },
         {
           "category": "bolshevism_stance",
-          "stronglyEndorse": ["tolerant_bolshevism"],
-          "endorse": ["socialist_bolshevism"],
-          "stronglyOppose": ["anti_communist"]
+          "stronglyEndorse": [
+            "tolerant_bolshevism"
+          ],
+          "endorse": [
+            "socialist_bolshevism"
+          ],
+          "stronglyOppose": [
+            "anti_communist"
+          ]
         }
       ]
     },
@@ -1620,23 +2230,43 @@
       "stances": [
         {
           "category": "judicial_system",
-          "stronglyEndorse": ["lynching_popular_justice"],
-          "endorse": ["decentralized_courts"],
-          "stronglyOppose": ["monarch_authority", "military_tribunals", "revolutionary_tribunals"]
+          "stronglyEndorse": [
+            "lynching_popular_justice"
+          ],
+          "endorse": [
+            "decentralized_courts"
+          ],
+          "stronglyOppose": [
+            "monarch_authority",
+            "military_tribunals",
+            "revolutionary_tribunals"
+          ]
         },
         {
           "category": "army_mobilization",
-          "stronglyEndorse": ["militia"],
-          "stronglyOppose": ["imperial_mobilization"]
+          "stronglyEndorse": [
+            "militia"
+          ],
+          "stronglyOppose": [
+            "imperial_mobilization"
+          ]
         },
         {
           "category": "land_ownership",
-          "stronglyEndorse": ["communalism"],
-          "stronglyOppose": ["tenant_farmers", "mamlaka"]
+          "stronglyEndorse": [
+            "communalism"
+          ],
+          "stronglyOppose": [
+            "tenant_farmers",
+            "mamlaka"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "stronglyEndorse": ["local_insubordination", "basmachi_action"]
+          "stronglyEndorse": [
+            "local_insubordination",
+            "basmachi_action"
+          ]
         }
       ]
     },
@@ -1652,23 +2282,42 @@
       "stances": [
         {
           "category": "economy",
-          "stronglyEndorse": ["partial_monopolization"],
-          "oppose": ["free_trade"],
-          "stronglyOppose": ["war_communism"]
+          "stronglyEndorse": [
+            "partial_monopolization"
+          ],
+          "oppose": [
+            "free_trade"
+          ],
+          "stronglyOppose": [
+            "war_communism"
+          ]
         },
         {
           "category": "education",
-          "stronglyEndorse": ["secular_education"],
-          "stronglyOppose": ["religious_education", "atheist_education"]
+          "stronglyEndorse": [
+            "secular_education"
+          ],
+          "stronglyOppose": [
+            "religious_education",
+            "atheist_education"
+          ]
         },
         {
           "category": "state_stance",
-          "endorse": ["recognizes_tashkent_soviet", "part_of_russian_republic"]
+          "endorse": [
+            "recognizes_tashkent_soviet",
+            "part_of_russian_republic"
+          ]
         },
         {
           "category": "bolshevism_stance",
-          "endorse": ["tolerant_bolshevism", "cautious_bolshevism"],
-          "oppose": ["anti_communist"]
+          "endorse": [
+            "tolerant_bolshevism",
+            "cautious_bolshevism"
+          ],
+          "oppose": [
+            "anti_communist"
+          ]
         }
       ]
     },
@@ -1684,24 +2333,46 @@
       "stances": [
         {
           "category": "economy",
-          "stronglyEndorse": ["war_communism"],
-          "endorse": ["total_mobilization"],
-          "stronglyOppose": ["free_trade"]
+          "stronglyEndorse": [
+            "war_communism"
+          ],
+          "endorse": [
+            "total_mobilization"
+          ],
+          "stronglyOppose": [
+            "free_trade"
+          ]
         },
         {
           "category": "land_ownership",
-          "stronglyEndorse": ["kolkhoz_system"],
-          "stronglyOppose": ["privatized_land", "tenant_farmers", "mamlaka"]
+          "stronglyEndorse": [
+            "kolkhoz_system"
+          ],
+          "stronglyOppose": [
+            "privatized_land",
+            "tenant_farmers",
+            "mamlaka"
+          ]
         },
         {
           "category": "state_stance",
-          "stronglyEndorse": ["recognizes_red_authority"],
-          "stronglyOppose": ["part_of_russian_empire", "part_of_russian_republic"]
+          "stronglyEndorse": [
+            "recognizes_red_authority"
+          ],
+          "stronglyOppose": [
+            "part_of_russian_empire",
+            "part_of_russian_republic"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "stronglyEndorse": ["red_terror"],
-          "stronglyOppose": ["basmachi_action", "ignore_war"]
+          "stronglyEndorse": [
+            "red_terror"
+          ],
+          "stronglyOppose": [
+            "basmachi_action",
+            "ignore_war"
+          ]
         }
       ]
     },
@@ -1717,23 +2388,41 @@
       "stances": [
         {
           "category": "representation",
-          "stronglyEndorse": ["no_muslim_representation"],
-          "oppose": ["muslim_quota"],
-          "stronglyOppose": ["free_association", "muslims_only"]
+          "stronglyEndorse": [
+            "no_muslim_representation"
+          ],
+          "oppose": [
+            "muslim_quota"
+          ],
+          "stronglyOppose": [
+            "free_association",
+            "muslims_only"
+          ]
         },
         {
           "category": "state_stance",
-          "stronglyEndorse": ["part_of_russian_empire"],
-          "stronglyOppose": ["recognize_russian_republic", "recognizes_red_authority"]
+          "stronglyEndorse": [
+            "part_of_russian_empire"
+          ],
+          "stronglyOppose": [
+            "recognize_russian_republic",
+            "recognizes_red_authority"
+          ]
         },
         {
           "category": "army_mobilization",
-          "stronglyEndorse": ["imperial_mobilization"]
+          "stronglyEndorse": [
+            "imperial_mobilization"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "stronglyEndorse": ["suppress_activists"],
-          "stronglyOppose": ["basmachi_action"]
+          "stronglyEndorse": [
+            "suppress_activists"
+          ],
+          "stronglyOppose": [
+            "basmachi_action"
+          ]
         }
       ]
     },
@@ -1749,24 +2438,39 @@
       "stances": [
         {
           "category": "economy",
-          "stronglyEndorse": ["organic_state"],
-          "endorse": ["total_mobilization"],
-          "stronglyOppose": ["war_communism", "free_trade"]
+          "stronglyEndorse": [
+            "organic_state"
+          ],
+          "endorse": [
+            "total_mobilization"
+          ],
+          "stronglyOppose": [
+            "war_communism",
+            "free_trade"
+          ]
         },
         {
           "category": "diplomatic_stance",
-          "stronglyEndorse": ["pro_triple_alliance"],
-          "stronglyOppose": ["pro_soviet", "pro_russia"]
+          "stronglyEndorse": [
+            "pro_triple_alliance"
+          ],
+          "stronglyOppose": [
+            "pro_soviet",
+            "pro_russia"
+          ]
         },
         {
           "category": "national_liberation_war",
-          "stronglyEndorse": ["support_total_war"],
-          "endorse": ["basmachi_action"]
+          "stronglyEndorse": [
+            "support_total_war"
+          ],
+          "endorse": [
+            "basmachi_action"
+          ]
         }
       ]
     }
   },
-
   "interestGroups": [
     {
       "id": "ulema",
@@ -1777,7 +2481,11 @@
       "description": "Madrasah scholars, imams, qadis, and mosque elders defending Sharia courts, waqf endowments, and traditional Islamic law.",
       "descriptionRu": "Богословы медресе, имамы, кадии и старейшины мечетей, отстаивающие шариатские суды, вакуфные владения и традиционные устои.",
       "descriptionUz": "Madrasa mudarrislari, imomlar, qozilar va masjid oqsoqollari — şariat mahkamalari, vaqf mulklari va ota-bobo udumlarini himoya qiluvçilar.",
-      "ideologies": ["sharia_jurisprudence", "waqf_guardian", "ulemist_traditionalist"],
+      "ideologies": [
+        "sharia_jurisprudence",
+        "waqf_guardian",
+        "ulemist_traditionalist"
+      ],
       "support": {
         "unity": 65,
         "unrecognized": 18,
@@ -1794,7 +2502,11 @@
       "description": "Jadid teachers, journalists, doctors, students, and national-reformist thinkers pushing modern schooling and constitutional autonomy.",
       "descriptionRu": "Учителя-джадиды, журналисты, врачи, студенты и реформаторы, выступающие за новое образование и конституционную автономию.",
       "descriptionUz": "Jadid muallimlari, muharrirlar, tabiblar, talabalar hamda yangi usul maktablari va qonuniy muxtoriyat tarafdori bölgan islohotçilar.",
-      "ideologies": ["jadid_constitutionalist", "left_jadid_reformist", "national_awakener"],
+      "ideologies": [
+        "jadid_constitutionalist",
+        "left_jadid_reformist",
+        "national_awakener"
+      ],
       "support": {
         "liberty": 52,
         "alash": 22,
@@ -1812,7 +2524,11 @@
       "description": "Bazaar merchants, caravan brokers, and shopkeepers in Kokand, Tashkent, Samarkand, and Bukhara dependent on open trade routes.",
       "descriptionRu": "Базарные купцы, торговые посредники и лавочники Коканда, Ташкента, Самарканда и Бухары, зависящие от свободы торговли.",
       "descriptionUz": "Qöqon, Toşkent, Samarqand va Buxoro bozorlaridagi savdogarlar, karvon dallollari va dökon egalari — oçiq savdo yöllaridan manfaatdor qatlam.",
-      "ideologies": ["bazaar_free_marketeer", "anti_levy", "aristocratic_republican"],
+      "ideologies": [
+        "bazaar_free_marketeer",
+        "anti_levy",
+        "aristocratic_republican"
+      ],
       "support": {
         "unity": 40,
         "liberty": 38,
@@ -1830,7 +2546,10 @@
       "description": "Owners of cotton-ginning mills, oil presses, banks, and mining enterprises concentrated in Fergana and Tashkent.",
       "descriptionRu": "Владельцы хлопкоочистительных и маслобойных заводов, банков и промыслов, сосредоточенных в Фергане и Ташкенте.",
       "descriptionUz": "Farğona va Toşkentda joylaşgan paxta tozalash va yoğ zavodlari, banklar hamda kon korxonalari egalari.",
-      "ideologies": ["laissez_faire", "aristocratic_republican"],
+      "ideologies": [
+        "laissez_faire",
+        "aristocratic_republican"
+      ],
       "support": {
         "liberty": 42,
         "green": 32,
@@ -1847,7 +2566,11 @@
       "description": "Wealthy rural bays, orchard proprietors, and provincial notables safeguarding private estates and irrigation rights.",
       "descriptionRu": "Крупные сельские баи, владельцы садов и местная знать, защищающие частное землевладение и права на воду.",
       "descriptionUz": "Yirik qişloq boylari, boğ-roğ egalari va el-yurt oqsoqollari — xususiy yer mulki va suv taqsimoti huquqlarini himoya qiluvçilar.",
-      "ideologies": ["monarchist_loyalist", "aristocratic_republican", "waqf_guardian"],
+      "ideologies": [
+        "monarchist_loyalist",
+        "aristocratic_republican",
+        "waqf_guardian"
+      ],
       "support": {
         "unity": 46,
         "unrecognized": 28,
@@ -1865,7 +2588,11 @@
       "description": "Settled oasis farmers cultivating cotton and grain in Fergana, Zeravshan, and Syr Darya amid famine and wartime requisitioning.",
       "descriptionRu": "Оседлые земледельцы оазисов Ферганы, Зеравшана и Сырдарьи, выращивающие хлопок и зерно в условиях голода и реквизиций.",
       "descriptionUz": "Farğona, Zarafşon va Sirdaryo vohalarida paxta va ğalla yetiştiruvçi ötroq dehqonlar — oçarçilik va majburiy yiğimlardan eng köp qiynalayotgan köpçilik.",
-      "ideologies": ["kishlak_communalism", "anti_levy", "reactionary_dehqon"],
+      "ideologies": [
+        "kishlak_communalism",
+        "anti_levy",
+        "reactionary_dehqon"
+      ],
       "support": {
         "unity": 36,
         "liberty": 30,
@@ -1883,7 +2610,10 @@
       "description": "Pastoral Kazakh, Kyrgyz, and Turkmen clans led by biys and manaps across the northern steppes, Semirechye, Alay, and Karakum.",
       "descriptionRu": "Кочевые казахские, киргизские и туркменские роды во главе с биями и манапами в степях, Семиречье, Алае и Каракумах.",
       "descriptionUz": "Şimoliy dashtlar, Yettisuv, Olay va Qoraqumda biy va manaplar boşçiligida chorva boquvçi qozoq, qirğiz va turkman uruğlari.",
-      "ideologies": ["adat_custom", "anti_colonization"],
+      "ideologies": [
+        "adat_custom",
+        "anti_colonization"
+      ],
       "support": {
         "unrecognized": 42,
         "alash": 34,
@@ -1901,7 +2631,11 @@
       "description": "Primarily European railwaymen, depot mechanics, oilfield hands, and garrison soldiers organized in urban Soviets.",
       "descriptionRu": "Преимущественно европейские железнодорожники, рабочие депо, нефтяники и солдаты гарнизонов, объединённые в городские Советы.",
       "descriptionUz": "Asosan şahar Şörolariga uyuşgan yevropalik temiryölçilar, depo ustalari, neftçilar va qal’a soldatlari.",
-      "ideologies": ["proletarian_egalitarian", "bolshevik_vanguard", "garrison_chauvinist"],
+      "ideologies": [
+        "proletarian_egalitarian",
+        "bolshevik_vanguard",
+        "garrison_chauvinist"
+      ],
       "support": {
         "civic": 68,
         "liberty": 14,
@@ -1919,7 +2653,11 @@
       "description": "Slavic peasant colonists and Cossack stanitsas in Semirechye and Syr Darya defending lands allotted during imperial resettlement.",
       "descriptionRu": "Славянские крестьяне-переселенцы и казачьи станицы Семиречья и Сырдарьи, отстаивающие земли, полученные при переселении.",
       "descriptionUz": "Yettisuv va Sirdaryoda podşoh köçiriş siyosati davrida berilgan yerlarni himoya qilayotgan rus-ukrain köçmançi mujiklari va kazak stanitsalari.",
-      "ideologies": ["settler_tenure", "cossack_host_tradition", "russian_imperialist"],
+      "ideologies": [
+        "settler_tenure",
+        "cossack_host_tradition",
+        "russian_imperialist"
+      ],
       "support": {
         "civic": 48,
         "green": 44,
@@ -2046,6 +2784,25 @@
       "descriptionUz": "Turkiston xalqi Rusiya imperiyasi qöl ostida uzoq yillar davomida oğir turmuş keçirdi; sönggi podşoh farmonlari va «qizillar»ning zulmi esa köpçilikni qölga qurol olib bosmaçilik yöliga kirishga majbur etdi. Ulamolar, mahalliy boylar yoinki avvaldan mavjud bölgan qaroqçi tödalar boşçiligidagi bu kishilar ölkada katta kuchga aylandi — ularning ayrimlari biz tomonda turibdi. Biroq bosmaçilar odatiy siyosatga böysunmaydigan özboşimça kuchdir, şu bois ular bilan ehtiyotkor bölmoq lozim. Ular köpinça «Şöroyi Ulamo»ni qöllab-quvvatlaydilar."
     },
     {
+      "id": "apolitical",
+      "unvotable": true,
+      
+      "name": "Apolitical / Non-Aligned",
+      "nameRu": "Аполитичные / Вне партий",
+      "nameUz": "Siyosatga aralashmaydiganlar",
+      "shortName": "AP",
+            "nonVoting": true,
+      "leader": "—",
+      "color": "#8E877D",
+      "ideologies": [
+        "ignore_war",
+        "local_insubordination"
+      ],
+      "description": "Broad everyday townsfolk, rural cultivators, and non-aligned households focused on survival, family, and daily livelihood rather than party politics.",
+      "descriptionRu": "Широкие слои горожан, сельских жителей и невовлечённых семей, занятых выживанием и повседневным трудом вдали от партийной борьбы.",
+      "descriptionUz": "Partiyaviy kuraşdan yiroq holda kundalik tirikçilik, oila va tinç hayot bilan band bölgan keng aholi qatlamlari."
+    },
+    {
       "id": "alash",
       "name": "Alaş partiası",
       "nameRu": "партия «Алаш»",
@@ -2169,11 +2926,12 @@
         "Turkistonda qulçilikni bekor qilgan eng sönggi davlat."
       ],
       "results": {
-        "unity": 16.0,
-        "civic": 12.0,
-        "green": 4.0,
-        "liberty": 16.0,
-        "unrecognized": 52.0
+        "unity": 3.4,
+        "civic": 2.5,
+        "green": 0.8,
+        "liberty": 3.4,
+        "unrecognized": 10.9,
+        "apolitical": 79.0
       }
     },
     "Bukhara": {
@@ -2220,11 +2978,12 @@
         "Örta Osiyo temiryöli orqali Rusiya Turkistoniga boğlangan, İslom ilmi va İpak yöli savdosining qadimiy markazi."
       ],
       "results": {
-        "unity": 23.0,
-        "civic": 13.0,
-        "green": 4.0,
-        "liberty": 16.0,
-        "unrecognized": 44.0
+        "unity": 5.3,
+        "civic": 3.0,
+        "green": 0.9,
+        "liberty": 3.7,
+        "unrecognized": 10.1,
+        "apolitical": 77.0
       }
     },
     "Tejen": {
@@ -2268,11 +3027,12 @@
         "Vohalar böylab turkman uruğ otliqlari harakat qilmoqda, Qöqondagi hukumatimiz bilan aloqalar esa hanuz sust."
       ],
       "results": {
-        "unity": 34.0,
-        "civic": 15.0,
-        "green": 37.0,
-        "liberty": 5.0,
-        "unrecognized": 9.0
+        "unity": 5.8,
+        "civic": 2.6,
+        "green": 6.3,
+        "liberty": 0.8,
+        "unrecognized": 1.5,
+        "apolitical": 83.0
       }
     },
     "Merv": {
@@ -2316,11 +3076,12 @@
         "Kaspiyorti viloyati Qöqon qurultoyimizga atigi bitta vakil yuborgani sababli uyezd bevosita boşqaruvimizdan uzilib qolgan."
       ],
       "results": {
-        "unity": 41.0,
-        "civic": 14.0,
-        "green": 31.0,
-        "liberty": 5.0,
-        "unrecognized": 9.0
+        "unity": 7.8,
+        "civic": 2.7,
+        "green": 5.9,
+        "liberty": 0.9,
+        "unrecognized": 1.7,
+        "apolitical": 81.0
       }
     },
     "Ashabad": {
@@ -2364,11 +3125,12 @@
         "Uyezd bolşevik tarafdori bölgan temiryölcilar hamda turkman oqsoqollari bilan hamkorlik qilayotgan aksilbolşevik ofitserlar örtasida ikki qutbga bölingan."
       ],
       "results": {
-        "unity": 29.0,
-        "civic": 35.0,
-        "green": 21.0,
-        "liberty": 7.0,
-        "unrecognized": 8.0
+        "unity": 7.5,
+        "civic": 9.1,
+        "green": 5.5,
+        "liberty": 1.8,
+        "unrecognized": 2.1,
+        "apolitical": 74.0
       }
     },
     "Krasnovodsk": {
@@ -2412,11 +3174,12 @@
         "Qöqondan ta’sirimiz bu yerda kuchsiz; uyezdda rus bandargoh işcilari, qal’a soldatlari va sohilböyi yovmut turkman uruğlari ustun."
       ],
       "results": {
-        "unity": 26.0,
-        "civic": 33.0,
-        "green": 24.0,
-        "liberty": 6.0,
-        "unrecognized": 11.0
+        "unity": 6.2,
+        "civic": 7.9,
+        "green": 5.8,
+        "liberty": 1.4,
+        "unrecognized": 2.7,
+        "apolitical": 76.0
       }
     },
     "Aleksandrovsk": {
@@ -2460,12 +3223,13 @@
         "Farğonadan uzoq va ajralib qolgan; köçmançi uruğlar bizdan köra Alaş Örda yoki mahalliy özini özi boşqarişga moyil."
       ],
       "results": {
-        "unity": 38.0,
-        "civic": 9.0,
-        "green": 27.0,
-        "liberty": 4.0,
-        "unrecognized": 15.0,
-        "alash": 7.0
+        "unity": 5.3,
+        "civic": 1.3,
+        "green": 3.8,
+        "liberty": 0.6,
+        "unrecognized": 2.0,
+        "alash": 1.0,
+        "apolitical": 86.0
       }
     },
     "Kazalinsk": {
@@ -2509,12 +3273,13 @@
         "Alaş Örda Sirdaryo viloyatining şimoliy qismiga da’vo qilib, qozoq aholisining qöllovi uçun biz bilan bevosita raqobatlaşmoqda!"
       ],
       "results": {
-        "unity": 13.0,
-        "civic": 31.0,
-        "green": 12.0,
-        "liberty": 14.0,
-        "alash": 23.0,
-        "unrecognized": 7.0
+        "unity": 2.2,
+        "civic": 5.3,
+        "green": 2.0,
+        "liberty": 2.4,
+        "alash": 3.9,
+        "unrecognized": 1.2,
+        "apolitical": 83.0
       }
     },
     "Perovsk": {
@@ -2558,11 +3323,12 @@
         "Orenburg–Toşkent temiryöli orqali qizil otryadlarga ta’minot yetkazib berilmoqda, ovul va volostlar esa Alaş Örda hamda biz tomonga moyil."
       ],
       "results": {
-        "alash": 21.0,
-        "civic": 45.0,
-        "green": 10.0,
-        "liberty": 12.0,
-        "unity": 12.0
+        "alash": 3.6,
+        "civic": 7.6,
+        "green": 1.7,
+        "liberty": 2.0,
+        "unity": 2.1,
+        "apolitical": 83.0
       }
     },
     "Amu-Darya": {
@@ -2606,11 +3372,12 @@
         "Hudud çetda qolgan va keskin kayfiyatdagi Yoş xivalik muhojirlarga boşpana bölib xizmat qilmoqda, bizga bölgan tayanç esa kam."
       ],
       "results": {
-        "unity": 20.0,
-        "civic": 45.0,
-        "green": 8.0,
-        "liberty": 8.0,
-        "unrecognized": 19.0
+        "unity": 3.6,
+        "civic": 8.1,
+        "green": 1.4,
+        "liberty": 1.4,
+        "unrecognized": 3.5,
+        "apolitical": 82.0
       }
     },
     "Turkistan": {
@@ -2649,11 +3416,12 @@
         "Bizni qöllab-quvvatlovçi ötroq özbek va sart şaharlari bilan Alaş Ördaga moyil qozoq dasht volostlari örtasida bölingan."
       ],
       "results": {
-        "unity": 22.0,
-        "civic": 22.0,
-        "green": 12.0,
-        "liberty": 21.0,
-        "alash": 23.0
+        "unity": 4.4,
+        "civic": 4.4,
+        "green": 2.4,
+        "liberty": 4.2,
+        "alash": 4.6,
+        "apolitical": 80.0
       }
     },
     "Aulie-Ata": {
@@ -2692,11 +3460,12 @@
         "Turor Risqulov boşçiligidagi Qozoq Yoşlarining İnqilobiy İttifoqi ham Alaş Ördaga, ham eski oqsoqollarga qarşi çiqmoqda."
       ],
       "results": {
-        "unity": 14.0,
-        "civic": 31.0,
-        "green": 12.0,
-        "liberty": 16.0,
-        "alash": 27.0
+        "unity": 2.5,
+        "civic": 5.6,
+        "green": 2.2,
+        "liberty": 2.9,
+        "alash": 4.8,
+        "apolitical": 82.0
       }
     },
     "Tashkent": {
@@ -2738,11 +3507,12 @@
         "Uyezddagi mahalliy musulmon mirşablari va aksilşöro otryadlari biz tomonda turibdi."
       ],
       "results": {
-        "unity": 32.6,
-        "civic": 30.5,
-        "green": 4.4,
-        "liberty": 30.5,
-        "unrecognized": 2.0
+        "unity": 9.8,
+        "civic": 9.1,
+        "green": 1.3,
+        "liberty": 9.2,
+        "unrecognized": 0.6,
+        "apolitical": 70.0
       }
     },
     "Jizzak": {
@@ -2784,11 +3554,12 @@
         "Uyezdda biz tomonda turgan mahalliy qurolli guruhlar faol harakat qilmoqda."
       ],
       "results": {
-        "unity": 24.1,
-        "civic": 17.8,
-        "green": 13.9,
-        "liberty": 40.2,
-        "unrecognized": 4.0
+        "unity": 5.3,
+        "civic": 3.9,
+        "green": 3.1,
+        "liberty": 8.8,
+        "unrecognized": 0.9,
+        "apolitical": 78.0
       }
     },
     "Katta-Kurgan": {
@@ -2830,11 +3601,12 @@
         "Uyezd qişloqlarida muxtoriyatimiz xalq orasida katta qöllab-quvvatlovga ega."
       ],
       "results": {
-        "unity": 31.1,
-        "civic": 28.8,
-        "green": 4.4,
-        "liberty": 28.7,
-        "unrecognized": 7.0
+        "unity": 6.8,
+        "civic": 6.3,
+        "green": 1.0,
+        "liberty": 6.3,
+        "unrecognized": 1.6,
+        "apolitical": 78.0
       }
     },
     "Samarkand": {
@@ -2876,11 +3648,12 @@
         "Butun uyezd böylab biz bilan chambarchas boğlangan kuchli musulmon muxtoriyat harakati mavjud."
       ],
       "results": {
-        "unity": 33.1,
-        "civic": 27.3,
-        "green": 13.9,
-        "liberty": 21.7,
-        "unrecognized": 4.0
+        "unity": 8.6,
+        "civic": 7.1,
+        "green": 3.6,
+        "liberty": 5.6,
+        "unrecognized": 1.1,
+        "apolitical": 74.0
       }
     },
     "Hojant": {
@@ -2922,14 +3695,15 @@
         "Mahalliy qurolli otryadlar kuchli; ular köp jihatdan mustaqil bölsa-da, biz tomonda turibdi."
       ],
       "results": {
-        "unity": 39.1,
-        "civic": 32.3,
-        "green": 13.9,
-        "liberty": 12.2,
-        "unrecognized": 2.5
+        "unity": 8.6,
+        "civic": 7.1,
+        "green": 3.1,
+        "liberty": 2.7,
+        "unrecognized": 0.5,
+        "apolitical": 78.0
       }
     },
-"Kokand": {
+    "Kokand": {
       "name": "Kokand Uyezd",
       "nameRu": "Кокандский уезд",
       "nameUz": "Qöqon uyezdi",
@@ -2968,11 +3742,12 @@
         "Bevosita bizga böysunadigan kuchli milliy mirşablar va mahalliy qurolli qismlar mavjud."
       ],
       "results": {
-        "unity": 23.6,
-        "civic": 13.8,
-        "green": 14.4,
-        "liberty": 47.2,
-        "unrecognized": 1.0
+        "unity": 6.8,
+        "civic": 4.0,
+        "green": 4.2,
+        "liberty": 13.7,
+        "unrecognized": 0.3,
+        "apolitical": 71.0
       }
     },
     "Pamir": {
@@ -3016,11 +3791,12 @@
         "Farğonadan baland toğ dovonlari bilan ajralib qolgan bu hududni mahalliy pomirlik jamoalar va rus harbiy Şörosi bizdan mustaqil boşqarmoqda."
       ],
       "results": {
-        "unity": 15.0,
-        "civic": 55.0,
-        "green": 18.0,
-        "liberty": 3.0,
-        "unrecognized": 9.0
+        "unity": 2.1,
+        "civic": 7.7,
+        "green": 2.5,
+        "liberty": 0.4,
+        "unrecognized": 1.3,
+        "apolitical": 86.0
       }
     },
     "Osh": {
@@ -3062,11 +3838,12 @@
         "Bizga sodiq mahalliy musulmon otryadlari kuchli; baland toğlarni egallagan qirğiz köçmançilari esa bizga nisbatan betaraf-döstona munosabatda."
       ],
       "results": {
-        "unity": 19.6,
-        "civic": 17.8,
-        "green": 17.4,
-        "liberty": 29.2,
-        "unrecognized": 16.0
+        "unity": 3.9,
+        "civic": 3.6,
+        "green": 3.5,
+        "liberty": 5.8,
+        "unrecognized": 3.2,
+        "apolitical": 80.0
       }
     },
     "Skobelev": {
@@ -3105,11 +3882,12 @@
         "Bizga sodiq mahalliy qurolli otryadlar kuchli; Skobelev Şörosi esa oçiqdan-oçiq duşmanlik qilmoqda!"
       ],
       "results": {
-        "unity": 29.6,
-        "civic": 22.8,
-        "green": 9.4,
-        "liberty": 35.7,
-        "unrecognized": 2.5
+        "unity": 6.8,
+        "civic": 5.2,
+        "green": 2.2,
+        "liberty": 8.2,
+        "unrecognized": 0.6,
+        "apolitical": 77.0
       }
     },
     "Namangan": {
@@ -3151,11 +3929,12 @@
         "Bizga sodiq mahalliy mirşab qismlari kuchli; Yangi Namangan Şörosi esa duşmanlik kayfiyatida!"
       ],
       "results": {
-        "unity": 34.6,
-        "civic": 22.8,
-        "green": 9.4,
-        "liberty": 30.7,
-        "unrecognized": 2.5
+        "unity": 7.6,
+        "civic": 5.0,
+        "green": 2.1,
+        "liberty": 6.8,
+        "unrecognized": 0.5,
+        "apolitical": 78.0
       }
     },
     "Andijan": {
@@ -3197,11 +3976,12 @@
         "Bizga sodiq mahalliy mirşab otryadlari kuchli; Yangi Andijon Şörosi esa oçiq duşman!"
       ],
       "results": {
-        "unity": 33.6,
-        "civic": 22.8,
-        "green": 9.4,
-        "liberty": 30.7,
-        "unrecognized": 3.5
+        "unity": 8.1,
+        "civic": 5.5,
+        "green": 2.2,
+        "liberty": 7.4,
+        "unrecognized": 0.8,
+        "apolitical": 76.0
       }
     },
     "Pishpek": {
@@ -3245,12 +4025,13 @@
         "«Şöroyi İslomiya» qömitlari va Alaş Örda taşkilotçilari köçmançi volostlar hamda Norin hududida ta’sir uçun raqobatlaşmoqda, Pişpekning özida esa aksilbolşevik ofitserlar kuchaymoqda."
       ],
       "results": {
-        "unity": 16.0,
-        "civic": 20.0,
-        "green": 22.0,
-        "liberty": 10.0,
-        "unrecognized": 19.0,
-        "alash": 13.0
+        "unity": 2.7,
+        "civic": 3.4,
+        "green": 3.7,
+        "liberty": 1.7,
+        "unrecognized": 3.3,
+        "alash": 2.2,
+        "apolitical": 83.0
       }
     },
     "Przhevalsk": {
@@ -3289,11 +4070,12 @@
         "Köçmançilar egallab olgan yerlarini saqlab qoliş uçun mahalliy Şörolarni qöllaydi, qirğiz oqsoqollari esa tobora Alaş Ördaga yuz tutmoqda."
       ],
       "results": {
-        "unity": 9.0,
-        "civic": 25.0,
-        "green": 15.0,
-        "liberty": 18.0,
-        "unrecognized": 33.0
+        "unity": 1.4,
+        "civic": 4.0,
+        "green": 2.4,
+        "liberty": 2.9,
+        "unrecognized": 5.3,
+        "apolitical": 84.0
       }
     },
     "Verniy": {
@@ -3337,11 +4119,12 @@
         "Ölka siyosiy hayotida Alaş Örda va kazak qöşini hukmron bölib, bizning ta’sirimizga kam örin qoldirgan."
       ],
       "results": {
-        "unity": 8.0,
-        "civic": 9.0,
-        "green": 39.0,
-        "liberty": 13.0,
-        "alash": 31.0
+        "unity": 1.8,
+        "civic": 2.0,
+        "green": 8.6,
+        "liberty": 2.8,
+        "alash": 6.8,
+        "apolitical": 78.0
       }
     },
     "Dzharkent": {
@@ -3388,12 +4171,13 @@
         "Qişloq joylar va çegara ötiş yöllarini Alaş Örda hamda Yettisuv kazaklari nazorat qilmoqda, bizga bölgan tayanç esa cheklangan."
       ],
       "results": {
-        "unity": 10.0,
-        "civic": 10.0,
-        "green": 21.0,
-        "liberty": 9.0,
-        "alash": 23.0,
-        "unrecognized": 20.0
+        "unity": 1.8,
+        "civic": 1.8,
+        "green": 3.8,
+        "liberty": 1.6,
+        "alash": 4.1,
+        "apolitical": 83.0,
+        "unrecognized": 3.9
       }
     },
     "Kopal": {
@@ -3440,11 +4224,12 @@
         "Butun uyezd böylab Alaş Örda va Yettisuv kazaklari ustun ta’sirga ega."
       ],
       "results": {
-        "unity": 9.0,
-        "civic": 17.0,
-        "green": 28.0,
-        "liberty": 10.0,
-        "alash": 36.0
+        "unity": 1.4,
+        "civic": 2.7,
+        "green": 4.5,
+        "liberty": 1.6,
+        "alash": 5.8,
+        "apolitical": 84.0
       }
     },
     "Lepsinsk": {
@@ -3491,11 +4276,12 @@
         "Dasht va stanitsalarda Alaş Örda hamda Yettisuv kazaklari ustun, rus mujik qişloqlari esa yer masalasida ikkiga bölinib qolgan."
       ],
       "results": {
-        "unity": 8.0,
-        "civic": 25.0,
-        "green": 31.0,
-        "liberty": 9.0,
-        "alash": 27.0
+        "unity": 1.4,
+        "civic": 4.3,
+        "green": 5.3,
+        "liberty": 1.5,
+        "alash": 4.5,
+        "apolitical": 83.0
       }
     }
   },
