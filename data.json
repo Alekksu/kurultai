@@ -3,6 +3,1931 @@
   "siteTitleRu": "Улуг Туркистон",
   "siteTitleUz": "Uluğ Turkiston",
   "telegramChannelUrl": "https://t.me/+vNRX4_hP69xlNjIy",
+"laws": {
+    "governance_system": {
+      "id": "governance_system",
+      "name": "Governance System",
+      "nameRu": "Государственное устройство",
+      "nameUz": "Davlat tuzilışı",
+      "options": {
+        "confederative": {
+          "id": "confederative",
+          "name": "Confederative Union",
+          "nameRu": "Конфедеративный союз",
+          "nameUz": "Konfederativ ittifoq",
+          "desc": "A loose pact of sovereign regions, khanates, and nomadic tribal unions retaining full internal self-rule.",
+          "descRu": "Свободный союз областей, ханств и кочевых родовых объединений с сохранением полного самоуправления.",
+          "descUz": "Viloyatlar, xonliklar va köçmançi uruğ birlaşmalarining töliq içki mustaqilligini saqlovçi ittifoq."
+        },
+        "federative": {
+          "id": "federative",
+          "name": "Federative Republic",
+          "nameRu": "Федеративная республика",
+          "nameUz": "Federativ jumhuriyat",
+          "desc": "Constitutional division of powers between a central parliament and autonomous territorial republics.",
+          "descRu": "Конституционное разделение полномочий между центром и автономными территориальными республиками.",
+          "descUz": "Markaziy parlament va muxtor hududiy jumhuriyatlar örtasida vakolatlar qonuniy taqsimlangan tuzum."
+        },
+        "unitary_special_districts": {
+          "id": "unitary_special_districts",
+          "name": "Unitary with Special Districts",
+          "nameRu": "Унитарное с особыми округами",
+          "nameUz": "Maxsus okruglarga ega unitar davlat",
+          "desc": "A single centralized state granting special administrative statutes to Cossack hosts, frontier zones, or native quarters.",
+          "descRu": "Единое государство с особым статусом для казачьих войск, пограничных округов или туземных частей.",
+          "descUz": "Kazak qöşinlari, çegara okruglari yoki mahalliy dahalarga alohida maqom beruvçi yagona davlat."
+        },
+        "unitary": {
+          "id": "unitary",
+          "name": "Unitary Centralized State",
+          "nameRu": "Унитарное централизованное государство",
+          "nameUz": "Markazlaşgan unitar davlat",
+          "desc": "All legislative and executive authority flows directly from one central government without regional autonomy.",
+          "descRu": "Вся законодательная и исполнительная власть сосредоточена в едином центре без областных автономий.",
+          "descUz": "Hududiy muxtoriyatlarsiz, butun qonunçilik va ijro hokimiyati yagona markaz qölida jamlangan davlat."
+        }
+      }
+    },
+    "representation": {
+      "id": "representation",
+      "name": "Representation in Government",
+      "nameRu": "Представительство во власти",
+      "nameUz": "Hokimiyatda vakillik",
+      "options": {
+        "no_muslim_representation": {
+          "id": "no_muslim_representation",
+          "name": "No Muslim Representation",
+          "nameRu": "Без представительства мусульман",
+          "nameUz": "Musulmonlar vakilligisiz",
+          "requires": "Restricted to: Radical White Ideologies",
+          "requiresRu": "Доступно только: радикальным белым идеологиям",
+          "requiresUz": "Faqat keskin oqlar mafkuralari uçun",
+          "desc": "Governing councils and executive offices are reserved exclusively for European Russian authorities.",
+          "descRu": "Органы власти и управления формируются исключительно из европейского русского населения.",
+          "descUz": "Boşqaruv kengaşlari va lavozimlar faqat yevropalik rus ma’murlari uçun saqlanadi."
+        },
+        "muslim_quota": {
+          "id": "muslim_quota",
+          "name": "Quota for Muslims",
+          "nameRu": "Квота для мусульман",
+          "nameUz": "Musulmonlar uçun kvota",
+          "requires": "Restricted to: White or Soviet Ideologies",
+          "requiresRu": "Доступно только: белым или советским идеологиям",
+          "requiresUz": "Faqat oqlar yoki şöro mafkuralari uçun",
+          "desc": "A fixed minority share of seats is allotted to native Muslim delegates under European executive oversight.",
+          "descRu": "Коренному мусульманскому населению выделяется фиксированная доля мест при сохранении европейского руководства.",
+          "descUz": "Yevropalik rahbariyat nazorati ostida yerli musulmon vakillarga cheklangan örinlar uluşi ajratiladi."
+        },
+        "free_association": {
+          "id": "free_association",
+          "name": "Free Association",
+          "nameRu": "Свободное объединение (партийное)",
+          "nameUz": "Erkin uyuşiş (partiyaviy vakillik)",
+          "desc": "Political representation is determined freely by party lists and civic associations without state quotas or bans.",
+          "descRu": "Представительство определяется свободными партийными списками и союзами без государственных квот и запретов.",
+          "descUz": "Vakillik davlat kvotalari va taqiqlarisiz, partiyalar va fuqarolik uyuşmalari qarori asosida şakllanadi."
+        },
+        "muslims_only": {
+          "id": "muslims_only",
+          "name": "Muslims Only",
+          "nameRu": "Только для мусульман",
+          "nameUz": "Faqat musulmonlar uçun",
+          "requires": "Restricted to: Ulemist Ideologies",
+          "requiresRu": "Доступно только: улемистским идеологиям",
+          "requiresUz": "Faqat ulamoçi mafkuralar uçun",
+          "desc": "Full political office and legislative authority are restricted to Muslim citizens of Turkestan.",
+          "descRu": "Полноправное участие в законодательной и исполнительной власти принадлежит исключительно мусульманам.",
+          "descUz": "Qonunçilik va ijro hokimiyati vakolatlari faqat Turkistonning musulmon fuqarolariga beriladi."
+        },
+        "aristocratic_republic": {
+          "id": "aristocratic_republic",
+          "name": "Aristocratic Republic",
+          "nameRu": "Аристократическая республика",
+          "nameUz": "Zodagon va mulkdorlar jumhuriyati",
+          "desc": "Legislative power is weighted toward landowning bays, industrialists, merchants, and respectable taxpayers.",
+          "descRu": "Законодательная власть принадлежит земельным баям, промышленникам, купцам и цензовым налогоплательщикам.",
+          "descUz": "Qonun çiqariş hokimiyati yerli boylar, sanoatçilar, savdogarlar va mulkdor tabaqalar qölida jamlanadi."
+        },
+        "hand_picked": {
+          "id": "hand_picked",
+          "name": "Hand-Picked Appointments",
+          "nameRu": "Назначение правителем",
+          "nameUz": "Hukmdor tomonidan tayinlaş",
+          "requires": "Restricted to: Absolutist Ideologies",
+          "requiresRu": "Доступно только: абсолютистским идеологиям",
+          "requiresUz": "Faqat mutlaq hokimiyat mafkuralari uçun",
+          "desc": "Ministers, governors, and advisory councils are appointed directly by the sovereign ruler without elections.",
+          "descRu": "Министры, беки и совещательные советы назначаются лично верховным правителем без выборов.",
+          "descUz": "Vazirlar, beklar va maslahat kengaşlari saylovlarsiz, bevosita oliy hukmdor tomonidan tayinlanadi."
+        }
+      }
+    },
+    "judicial_system": {
+      "id": "judicial_system",
+      "name": "Judicial System",
+      "nameRu": "Судебная система",
+      "nameUz": "Sud tizimi",
+      "options": {
+        "sharia_law": {
+          "id": "sharia_law",
+          "name": "Sharia Law",
+          "nameRu": "Шариатский суд",
+          "nameUz": "Şariat sudi",
+          "desc": "Civil, family, and criminal justice is administered by Islamic qadis according to Sharia jurisprudence.",
+          "descRu": "Гражданское, семейное и уголовное правосудие вершится кадиями на основе норм шариата.",
+          "descUz": "Fuqarolik, oila va jinoyat işlari şariat qonunlari asosida qozilar tomonidan körib çiqiladi."
+        },
+        "monarch_authority": {
+          "id": "monarch_authority",
+          "name": "Monarch Authority",
+          "nameRu": "Суд верховного правителя",
+          "nameUz": "Oliy hukmdor hukmi",
+          "desc": "Judicial verdicts and pardons flow from the sovereign authority of the Emir, Khan, or Monarch.",
+          "descRu": "Судебная власть, приговоры и помилования исходят от верховной власти эмира, хана или монарха.",
+          "descUz": "Sud hukmlari va afv etiş vakolati bevosita Amir, Xon yoki Podşohning oliy hokimiyatiga tayanadi."
+        },
+        "adat_courts": {
+          "id": "adat_courts",
+          "name": "Adat Courts",
+          "nameRu": "Суды адата (биев и манапов)",
+          "nameUz": "Odat sudlari (biylar sudi)",
+          "desc": "Steppe and mountain disputes are adjudicated through ancestral customary law by respected biys and manaps.",
+          "descRu": "Степные и горные тяжбы разрешаются по обычному праву предков уважаемыми биями и манапами.",
+          "descUz": "Dasht va toğ nizolari ota-bobo odat huquqi asosida hurmatli biy va manaplar tomonidan hal etiladi."
+        },
+        "decentralized_courts": {
+          "id": "decentralized_courts",
+          "name": "Decentralized Courts",
+          "nameRu": "Децентрализованные суды",
+          "nameUz": "Markazlaşmagan hududiy sudlar",
+          "requires": "Requires: Federative, Confederative, or Special Districts",
+          "requiresRu": "Требуется: федерация, конфедерация или особые округа",
+          "requiresUz": "Talab qilinadi: federativ, konfederativ yoki maxsus okrug tuzumi",
+          "desc": "Each region maintains its own judicial code—Sharia in oases, Adat in the steppe, and civil courts in cities.",
+          "descRu": "Каждый регион сохраняет свой суд: шариат в оазисах, адат в степи и гражданские суды в городах.",
+          "descUz": "Har bir hudud öz sud tizimini saqlaydi: vohalarda şariat, dashtda odat, şaharlarda fuqarolik sudlari."
+        },
+        "federative_court_system": {
+          "id": "federative_court_system",
+          "name": "Federative Court System",
+          "nameRu": "Федеративная судебная система",
+          "nameUz": "Federativ sud tizimi",
+          "requires": "Requires: Non-Unitary State",
+          "requiresRu": "Требуется: неунитарное государство",
+          "requiresUz": "Talab qilinadi: unitar bölmagan davlat tuzumi",
+          "desc": "A two-tier judiciary combining regional courts with a federal supreme court safeguarding constitutional rights.",
+          "descRu": "Двухуровневая система, сочетающая областные суды и верховный федеральный суд.",
+          "descUz": "Viloyat sudlari hamda konstitutsiyaviy huquqlarni himoya qiluvçi oliy federativ sudni birlaştiruvçi tizim."
+        },
+        "secular_central_court": {
+          "id": "secular_central_court",
+          "name": "Secular Central Court",
+          "nameRu": "Светский центральный суд",
+          "nameUz": "Dunyoviy markaziy sud",
+          "desc": "A single nationwide civil and criminal code enforced uniformly by state-appointed secular judges.",
+          "descRu": "Единый общегосударственный гражданский и уголовный кодекс в ведении светских судей.",
+          "descUz": "Davlat tayinlagan dunyoviy sudyalar tomonidan yuritiladigan yagona umummilliy qonunlar majmuasi."
+        },
+        "lynching_popular_justice": {
+          "id": "lynching_popular_justice",
+          "name": "Lynching & Popular Justice",
+          "nameRu": "Самосуд и народная расправа",
+          "nameUz": "Xalq samosudi (inqilobiy adolat)",
+          "requires": "Restricted to: Anarchist or Dehqan Revolution Ideologies",
+          "requiresRu": "Доступно только: анархистским или дехканским революционным идеологиям",
+          "requiresUz": "Faqat anarxist yoki dehqon inqilobi mafkuralari uçun",
+          "desc": "Formal courts are abolished in favor of immediate village assemblies and direct crowd justice against oppressors.",
+          "descRu": "Формальные суды упразднены в пользу прямого народного суда сельских сходов над угнетателями.",
+          "descUz": "Rasmiy sudlar bekor qilinib, zolimlar ustidan bevosita qişloq yiğinlari va xalq hukmi ötkaziladi."
+        },
+        "military_tribunals": {
+          "id": "military_tribunals",
+          "name": "Military Tribunals",
+          "nameRu": "Военно-полевые трибуналы",
+          "nameUz": "Harbiy tribunallar",
+          "requires": "Restricted to: Soviet Militarist Ideologies",
+          "requiresRu": "Доступно только: советским милитаристским идеологиям",
+          "requiresUz": "Faqat şöro harbiy mafkuralari uçun",
+          "desc": "Summary courts-martial run by Red commanders and garrison commissars under wartime martial law.",
+          "descRu": "Военно-полевые суды красных командиров и гарнизонных комиссаров в условиях военного положения.",
+          "descUz": "Harbiy holat şaroitida qizil komandirlar va qal’a komissarlari tomonidan yuritiladigan tezkor harbiy sudlar."
+        },
+        "revolutionary_tribunals": {
+          "id": "revolutionary_tribunals",
+          "name": "Revolutionary Tribunals",
+          "nameRu": "Революционные трибуналы",
+          "nameUz": "İnqilobiy tribunallar",
+          "requires": "Restricted to: Revolutionary Soviet Ideologies",
+          "requiresRu": "Доступно только: революционным советским идеологиям",
+          "requiresUz": "Faqat inqilobiy şöro mafkuralari uçun",
+          "desc": "Class-based Soviet tribunals enforcing revolutionary decrees and suppressing counter-revolutionary elements.",
+          "descRu": "Классовые советские трибуналы для проведения революционных декретов и борьбы с контрреволюцией.",
+          "descUz": "İnqilobiy farmonlarni ijro etiş va aksilinqilobiy unsurlarni bostiriş vakolatiga ega sinfiy Şöro sudlari."
+        }
+      }
+    },
+    "land_ownership": {
+      "id": "land_ownership",
+      "name": "Land Ownership",
+      "nameRu": "Землевладение",
+      "nameUz": "Yer egaligi",
+      "options": {
+        "tenant_farmers": {
+          "id": "tenant_farmers",
+          "name": "Tenant Farmers (Traditional)",
+          "nameRu": "Традиционная аренда (чайрикерство)",
+          "nameUz": "Çorikorlik (an’anaviy yer egaligi)",
+          "desc": "Land remains held by bays, estates, and waqfs while dehqans cultivate plots under customary sharecropping.",
+          "descRu": "Земля принадлежит баям, имениям и вакуфам, а дехкане обрабатывают её на условиях издольщины.",
+          "descUz": "Yerlar boylar va vaqflar qölida qolib, dehqonlar ularni an’anaviy çorikorlik asosida işlaydi."
+        },
+        "mamlaka": {
+          "id": "mamlaka",
+          "name": "Mamlaka (Crown Domain)",
+          "nameRu": "Мамляка (государственно-ханский домен)",
+          "nameUz": "Mamlaka (oliy hukmdor va davlat yeri)",
+          "desc": "All land is the sovereign domain of the crown or state, leased to cultivators in exchange for kharaj land tax.",
+          "descRu": "Вся земля считается верховной собственностью государя и сдаётся земледельцам за поземельный налог (харадж).",
+          "descUz": "Barcha yerlar oliy hukmdor mulki hisoblanib, dehqonlarga xiroj soliği evaziga foydalanişga beriladi."
+        },
+        "privatized_land": {
+          "id": "privatized_land",
+          "name": "Privatized Land Ownership",
+          "nameRu": "Частная собственность на землю",
+          "nameUz": "Xususiy yer mulkçiligi",
+          "desc": "Full marketable private title to farms, orchards, and estates protected by civil property law.",
+          "descRu": "Полное право купли-продажи и частного владения хуторами, садами и имениями.",
+          "descUz": "Fuqarolik qonuni bilan himoyalangan, sotiladigan va meros qoladigan xususiy yer mulki."
+        },
+        "communalism": {
+          "id": "communalism",
+          "name": "Communalism",
+          "nameRu": "Общинное землепользование",
+          "nameUz": "Jamoaviy dehqon yer egaligi",
+          "requires": "Restricted to: Left-Wing Dehqan or Socialist Ideologies",
+          "requiresRu": "Доступно только: левым дехканским или социалистическим идеологиям",
+          "requiresUz": "Faqat söl dehqon yoki sotsialistik mafkuralar uçun",
+          "desc": "Large estates are redistributed to working kishlak communes with equal family plots and no absentee landlords.",
+          "descRu": "Крупные имения передаются трудовым кишлачным общинам с уравнительным наделением семей.",
+          "descUz": "Katta yerlar boylardan olinib, qişloq jamoalari va mehnatkaş dehqon oilalariga teng taqsimlanadi."
+        },
+        "kolkhoz_system": {
+          "id": "kolkhoz_system",
+          "name": "Kolkhoz System",
+          "nameRu": "Колхозная система",
+          "nameUz": "Kolxoz tizimi",
+          "requires": "Restricted to: Soviet Ideologies",
+          "requiresRu": "Доступно только: советским идеологиям",
+          "requiresUz": "Faqat şöro mafkuralari uçun",
+          "desc": "Individual peasant farms and livestock are merged into state-directed collective farms under mandatory quotas.",
+          "descRu": "Единоличные хозяйства и скот объединяются в коллективные хозяйства с обязательной сдачей продукции государству.",
+          "descUz": "Yakka dehqon yerlari va chorvasi davlat rejasi asosida işlaydigan jamoa xöjaliklariga birlaştiriladi."
+        }
+      }
+    },
+    "economy": {
+      "id": "economy",
+      "name": "Economy",
+      "nameRu": "Экономика",
+      "nameUz": "İqtisodiyot",
+      "options": {
+        "free_trade": {
+          "id": "free_trade",
+          "name": "Free Trade",
+          "nameRu": "Свободная торговля",
+          "nameUz": "Erkin savdo va bozor",
+          "desc": "Open bazaars, unrestricted rail and caravan freight, and private enterprise with minimal state intervention.",
+          "descRu": "Открытые базары, свободные перевозки и частное предпринимательство при минимуме вмешательства государства.",
+          "descUz": "Oçiq bozorlar, tösiqsiz temiryöl va karvon savdosi hamda davlat aralashuvisiz xususiy tadbirkorlik."
+        },
+        "extraordinary_ukaz": {
+          "id": "extraordinary_ukaz",
+          "name": "Extraordinary Ukaz",
+          "nameRu": "Чрезвычайные указы",
+          "nameUz": "Favqulodda farmonlar iqtisodiyoti",
+          "desc": "Ad-hoc emergency decrees imposing temporary price controls, rail requisitions, and crisis rationing.",
+          "descRu": "Чрезвычайные распоряжения властей о временном регулировании цен, реквизициях и карточном снабжении.",
+          "descUz": "Vaqtinçalik narx nazorati, temiryöl musodaralari va tanqislik taqsimotini joriy etuvçi favqulodda farmonlar."
+        },
+        "organic_state": {
+          "id": "organic_state",
+          "name": "Organic State",
+          "nameRu": "Органическое государство (корпоративизм)",
+          "nameUz": "Organik davlat (korporativ tuzum)",
+          "desc": "Bazaar guilds, cotton mills, and labor syndicates are subordinated to state-directed national corporatist syndicates.",
+          "descRu": "Купеческие гильдии, заводы и союзы подчинены государственным национально-корпоративным синдикатам.",
+          "descUz": "Bozor uyuşmalari, paxta zavodlari va mehnat jamoalari davlat boşqaruvidagi milliy sindikatlarga birlaştiriladi."
+        },
+        "partial_monopolization": {
+          "id": "partial_monopolization",
+          "name": "Partial Monopolization",
+          "nameRu": "Частичная монополизация",
+          "nameUz": "Qisman davlat yakka-hokimligi",
+          "requires": "Restricted to: Left-Jadid or Soviet Ideologies",
+          "requiresRu": "Доступно только: левым джадидам или советским идеологиям",
+          "requiresUz": "Faqat söl jadidlar yoki şöro mafkuralari uçun",
+          "desc": "The state monopolizes key railways, banks, and wholesale cotton/grain trade while leaving local bazaars private.",
+          "descRu": "Государство монополизирует железные дороги, банки и оптовую торговлю хлопком и хлебом, сохраняя мелкую торговлю.",
+          "descUz": "Davlat temiryöllar, banklar va yirik paxta-ğalla savdosini öz qöliga oladi, mayda bozor savdosi esa erkin qoladi."
+        },
+        "total_mobilization": {
+          "id": "total_mobilization",
+          "name": "Total Mobilization",
+          "nameRu": "Тотальная мобилизация экономики",
+          "nameUz": "Yalpi harbiy safarbarlik iqtisodiyoti",
+          "desc": "All factories, workshops, transport, and reserves are subordinated to total wartime military production.",
+          "descRu": "Все заводы, мастерские, транспорт и запасы подчинены нуждам тотального военного производства.",
+          "descUz": "Barcha zavodlar, ustaxonalar, transport va zaxiralar töliq harbiy mudofaa va front ehtiyojlariga yönaltiriladi."
+        },
+        "war_communism": {
+          "id": "war_communism",
+          "name": "War Communism",
+          "nameRu": "Военный коммунизм",
+          "nameUz": "Harbiy kommunizm",
+          "requires": "Restricted to: Soviet Ideologies",
+          "requiresRu": "Доступно только: советским идеологиям",
+          "requiresUz": "Faqat şöro mafkuralari uçun",
+          "desc": "Complete nationalization of industry, ban on private trade, forced grain requisitioning (prodrazverstka), and militarized labor.",
+          "descRu": "Полная национализация промышленности, запрет частной торговли, продразвёрстка и трудовая повинность.",
+          "descUz": "Sanoatni töliq milliylaştiriş, xususiy savdoni taqiqlaş, majburiy ğalla yiğimi va mehnat safarbarligi."
+        }
+      }
+    },
+    "education": {
+      "id": "education",
+      "name": "Education",
+      "nameRu": "Образование",
+      "nameUz": "Ta’lim tizimi",
+      "options": {
+        "religious_education": {
+          "id": "religious_education",
+          "name": "Religious Schools",
+          "nameRu": "Конфессиональные школы (мектебы и медресе)",
+          "nameUz": "Diniy maktab va madrasalar",
+          "desc": "Education is administered by ulema and clergy through maktabs, madrasahs, and parish schools.",
+          "descRu": "Обучение находится в ведении духовенства через мактабы, медресе и приходские школы.",
+          "descUz": "Ta’lim ulamolar va ruhoniylar boşqaruvidagi eski maktab hamda madrasalar orqali olib boriladi."
+        },
+        "atheist_education": {
+          "id": "atheist_education",
+          "name": "Atheist State Schools",
+          "nameRu": "Атеистическое государственное образование",
+          "nameUz": "Dinsiz davlat maktablari",
+          "desc": "Mandatory state schooling that bans religious instruction and promotes materialist ideology.",
+          "descRu": "Обязательное государственное обучение с запретом религиозного преподавания и опорой на материализм.",
+          "descUz": "Diniy ta’limni taqiqlovçi va moddiyotçilik mafkurasiga asoslangan majburiy davlat maktablari."
+        },
+        "secular_education": {
+          "id": "secular_education",
+          "name": "Secular Public Schools",
+          "nameRu": "Светские общественные школы",
+          "nameUz": "Dunyoviy xalq maktablari",
+          "desc": "Modern public schools teaching science, literacy, and native languages without compulsory state ideology.",
+          "descRu": "Современные школы с преподаванием наук, грамоты и родных языков без принудительной идеологии.",
+          "descUz": "Tabiiy fanlar, savodxonlik va ona tilini örgatuvçi zamonaviy xalq maktablari."
+        },
+        "private_education": {
+          "id": "private_education",
+          "name": "Private & Endowed Schools",
+          "nameRu": "Частные и джадидские школы",
+          "nameUz": "Xususiy va jadid maktablari",
+          "desc": "Schools funded by tuition, merchant guilds, Jadid societies, or private charitable endowments.",
+          "descRu": "Школы, содержащиеся за счёт платы за обучение, джадидских обществ и частных пожертвований.",
+          "descUz": "Ota-onalar tölovlari, savdogarlar va jadid jamiyatlari mablağlari hisobidan yuritiladigan maktablar."
+        }
+      }
+    },
+    "army_mobilization": {
+      "id": "army_mobilization",
+      "name": "Army & Mobilization",
+      "nameRu": "Армия и мобилизация",
+      "nameUz": "Qöşin va safarbarlik",
+      "options": {
+        "imperial_mobilization": {
+          "id": "imperial_mobilization",
+          "name": "Imperial Mobilization",
+          "nameRu": "Имперская мобилизация",
+          "nameUz": "İmperiya safarbarligi",
+          "requires": "Restricted to: White & Russian Statehood Ideologies",
+          "requiresRu": "Доступно только: белым и державным идеологиям",
+          "requiresUz": "Faqat oqlar va Rusiya davlatçiligi mafkuralari uçun",
+          "desc": "Centralized conscription and Cossack host levies commanded by an imperial officer corps.",
+          "descRu": "Централизованный призыв и казачьи формирования под началом кадрового офицерского корпуса.",
+          "descUz": "Kasbiy zobitlar va kazak qöşinlari boşçiligidagi markazlaşgan majburiy harbiy safarbarlik."
+        },
+        "mass_mobilization": {
+          "id": "mass_mobilization",
+          "name": "Mass Mobilization",
+          "nameRu": "Массовая мобилизация",
+          "nameUz": "Ommaviy safarbarlik",
+          "requires": "Restricted to: Autonomist or Soviet Ideologies",
+          "requiresRu": "Доступно только: автономистским или советским идеологиям",
+          "requiresUz": "Faqat muxtoriyatçi yoki şöro mafkuralari uçun",
+          "desc": "Universal citizen or class conscription capable of raising large national or Red Army formations.",
+          "descRu": "Всеобщий призыв, позволяющий развернуть массовую национальную или Красную армию.",
+          "descUz": "Keng kölamli milliy qöşin yoki Qizil Armiya tuziş imkonini beruvçi umumiy safarbarlik."
+        },
+        "volunteer_army": {
+          "id": "volunteer_army",
+          "name": "Volunteer Army",
+          "nameRu": "Добровольческая армия",
+          "nameUz": "Köngillilar qöşini",
+          "desc": "A standing force recruited strictly from paid and ideological volunteers without forced drafts.",
+          "descRu": "Постоянная армия, комплектуемая исключительно из добровольцев без принудительных наборов.",
+          "descUz": "Majburiy çoqiruvsiz, faqat maoshli va köngilli askarlardan tuzilgan doimiy qöşin."
+        },
+        "militia": {
+          "id": "militia",
+          "name": "Local Militia & Irregulars",
+          "nameRu": "Местное ополчение и иррегулярные отряды",
+          "nameUz": "Mahalliy mirşab va qörboşi dastalari",
+          "desc": "Decentralized village self-defense units, korbashi bands, and tribal horsemen defending their own districts.",
+          "descRu": "Децентрализованные отряды самообороны, дружины курбаши и родовые конные отряды.",
+          "descUz": "Öz mahallasi va yurtini himoya qiluvçi qişloq dastalari, qörboşi yigitlari va uruğ otliqlari."
+        }
+      }
+    },
+    "state_stance": {
+      "id": "state_stance",
+      "name": "Stance on the State",
+      "nameRu": "Статус государства и отношение к России",
+      "nameUz": "Davlat maqomi va Rusiyaga munosabat",
+      "options": {
+        "part_of_russian_republic": {
+          "id": "part_of_russian_republic",
+          "name": "Part of Russian Republic",
+          "nameRu": "В составе Российской Республики",
+          "nameUz": "Rusiya Jumhuriyati tarkibida muxtoriyat",
+          "desc": "Turkestan is a self-governing territorial autonomy within a democratic Russian Federative Republic.",
+          "descRu": "Туркестан является самоуправляемой территориальной автономией в составе Российской Демократической Республики.",
+          "descUz": "Turkiston demokratik Rusiya Federativ Jumhuriyati tarkibidagi hududiy muxtoriyat hisoblanadi."
+        },
+        "part_of_russian_empire": {
+          "id": "part_of_russian_empire",
+          "name": "Part of Russian Empire",
+          "nameRu": "В составе Российской Империи",
+          "nameUz": "Rusiya İmperiyasi tarkibida",
+          "desc": "Turkestan remains an indivisible province or protectorate under the restored Russian Empire.",
+          "descRu": "Туркестан остаётся неотъемлемой частью или протекторатом восстановленной Российской Империи.",
+          "descUz": "Turkiston tiklangan Rusiya İmperiyasining ajralmas viloyati yoki homiyligidagi ölka bölib qoladi."
+        },
+        "recognize_russian_republic": {
+          "id": "recognize_russian_republic",
+          "name": "Independent (Recognizes Russian Republic)",
+          "nameRu": "Независимость (признание Российской Республики)",
+          "nameUz": "Mustaqil davlat (Rusiya Jumhuriyatini tan oliş)",
+          "desc": "Sovereign Turkestan maintains formal diplomatic and trade relations with the democratic Russian Republic.",
+          "descRu": "Суверенный Туркестан поддерживает дипломатические и торговые отношения с демократической Российской Республикой.",
+          "descUz": "Mustaqil Turkiston demokratik Rusiya Jumhuriyati bilan rasmiy diplomatik va savdo aloqalarini örnatadi."
+        },
+        "recognize_russian_empire": {
+          "id": "recognize_russian_empire",
+          "name": "Independent (Recognizes Russian Empire)",
+          "nameRu": "Независимость (признание Российской Империи)",
+          "nameUz": "Mustaqil davlat (Rusiya İmperiyasini tan oliş)",
+          "desc": "Sovereign Turkestan or its monarchies recognize and maintain treaty ties with the Russian Empire.",
+          "descRu": "Суверенный Туркестан или его монархии признают Российскую Империю и поддерживают с ней союзные договоры.",
+          "descUz": "Mustaqil Turkiston yoki uning xonliklari Rusiya İmperiyasini tan oladi va u bilan şartnoma tuzadi."
+        },
+        "neutral_state_stance": {
+          "id": "neutral_state_stance",
+          "name": "Neutral / Unaligned Status",
+          "nameRu": "Нейтральный статус",
+          "nameUz": "Betaraf davlat maqomi",
+          "desc": "Avoids binding constitutional commitments to Petrograd, Moscow, or imperial claimants while focusing on local survival.",
+          "descRu": "Избегает обязывающих клятв Петрограду, Москве или имперским силам, сосредоточившись на местном самоуправлении.",
+          "descUz": "Petrograd, Moskva yoki imperiya da’vogarlariga boğlanmasdan, mahalliy özini özi boşqarişga tayangan betaraf maqom."
+        },
+        "recognizes_tashkent_soviet": {
+          "id": "recognizes_tashkent_soviet",
+          "name": "Recognizes Tashkent Soviet (TASSR)",
+          "nameRu": "Признание Ташкентского Совета (ТАССР)",
+          "nameUz": "Toşkent Şörosini (TASSR) tan oliş",
+          "desc": "Recognizes the regional Soviet government in Tashkent (Turkestan ASSR) as the legitimate authority of the territory.",
+          "descRu": "Признаёт краевой Ташкентский Совет (Туркестанскую АССР) законной властью на территории края.",
+          "descUz": "Toşkentdagi ölka Şörosini (Turkiston ASSR) hududning qonuniy hokimiyati sifatida tan oladi."
+        },
+        "recognizes_red_authority": {
+          "id": "recognizes_red_authority",
+          "name": "Recognizes Red Authority (RSFSR)",
+          "nameRu": "Подчинение центральной Советской власти (РСФСР)",
+          "nameUz": "Markaziy Qizil hokimiyatni (RSFSR) tan oliş",
+          "requires": "Restricted to: Soviet Ideologies",
+          "requiresRu": "Доступно только: советским идеологиям",
+          "requiresUz": "Faqat şöro mafkuralari uçun",
+          "desc": "Full political and military subordination to the Bolshevik Sovnarkom in Moscow and the All-Russian Soviets.",
+          "descRu": "Полное политическое и военное подчинение большевистскому Совнаркому в Москве и Всероссийским Советам.",
+          "descUz": "Moskvadagi bolşevik Xalq Komissarlari Şörosiga (RSFSR) töliq siyosiy va harbiy böysuniş."
+        }
+      }
+    },
+    "diplomatic_stance": {
+      "id": "diplomatic_stance",
+      "name": "Diplomatic Stance",
+      "nameRu": "Внешнеполитическая ориентация",
+      "nameUz": "Taşqi siyosiy yönaliş",
+      "options": {
+        "pro_entente": {
+          "id": "pro_entente",
+          "name": "Pro-Entente",
+          "nameRu": "Проантантовская ориентация",
+          "nameUz": "Antanta tarafdori",
+          "desc": "Seeks diplomatic recognition, loans, and military missions from Britain, France, and the Allied powers.",
+          "descRu": "Ориентируется на дипломатическое признание, займы и военные миссии Великобритании, Франции и стран Антанты.",
+          "descUz": "Britaniya, Fransiya va Antanta davlatlaridan diplomatik tan oliniş, qarz va harbiy yordam izlaydi."
+        },
+        "pro_triple_alliance": {
+          "id": "pro_triple_alliance",
+          "name": "Pro-Triple Alliance",
+          "nameRu": "Ориентация на Тройственный союз",
+          "nameUz": "Uçlar ittifoqi tarafdori",
+          "desc": "Looks toward the Ottoman Empire, Germany, and the Central Powers for Pan-Turkic and Islamic solidarity.",
+          "descRu": "Ориентируется на Османскую империю, Германию и Центральные державы ради исламской и тюркской солидарности.",
+          "descUz": "İslomiy va turkiy birdamlik uğruna Usmonli imperiyasi, Germaniya va Markaziy davlatlarga tayanadi."
+        },
+        "diplomatic_neutral": {
+          "id": "diplomatic_neutral",
+          "name": "Neutral Diplomacy",
+          "nameRu": "Внешнеполитический нейтралитет",
+          "nameUz": "Taşqi siyosatda betaraflik",
+          "desc": "Maintains non-alignment in the Great War and trades peacefully with all neighboring states.",
+          "descRu": "Соблюдает нейтралитет в мировой войне и поддерживает мирную торговлю со всеми соседями.",
+          "descUz": "Jahon uruşida betaraflikni saqlab, barcha qöşni davlatlar bilan tinç savdo aloqalarini yuritadi."
+        },
+        "pro_russia": {
+          "id": "pro_russia",
+          "name": "Pro-Russia",
+          "nameRu": "Пророссийская ориентация",
+          "nameUz": "Rusiya tarafdori",
+          "desc": "Aligns foreign policy and defense exclusively with non-Bolshevik Russian national governments.",
+          "descRu": "Согласует внешнюю политику и оборону исключительно с небольшевистскими российскими правительствами.",
+          "descUz": "Taşqi siyosat va mudofaani faqat bolşevik bölmagan Rusiya milliy hukumatlari bilan birga olib boradi."
+        },
+        "pro_soviet": {
+          "id": "pro_soviet",
+          "name": "Pro-Soviet",
+          "nameRu": "Просоветская ориентация",
+          "nameUz": "Şöro tarafdori",
+          "desc": "Aligns exclusively with Soviet Russia and revolutionary movements across Asia.",
+          "descRu": "Ориентируется исключительно на Советскую Россию и революционные движения Востока.",
+          "descUz": "Taşqi siyosatda faqat Şöro Rusiyasi va Şarqdagi inqilobiy harakatlarga tayanadi."
+        }
+      }
+    },
+    "bolshevism_stance": {
+      "id": "bolshevism_stance",
+      "name": "Bolshevism Stance",
+      "nameRu": "Отношение к большевизму",
+      "nameUz": "Bolşevizmga munosabat",
+      "options": {
+        "anti_communist": {
+          "id": "anti_communist",
+          "name": "Anti-Communist",
+          "nameRu": "Антикоммунизм",
+          "nameUz": "Aksilkommunist",
+          "desc": "Treats Bolshevism as an existential enemy to be outlawed and defeated by armed force.",
+          "descRu": "Рассматривает большевизм как непримиримого врага, подлежащего запрету и вооружённому подавлению.",
+          "descUz": "Bolşevizmni taqiqlanişi va qurolli yöl bilan tor-mor etilişi şart bölgan aşaddiy duşman deb biladi."
+        },
+        "cautious_bolshevism": {
+          "id": "cautious_bolshevism",
+          "name": "Cautious",
+          "nameRu": "Настороженное",
+          "nameUz": "Ehtiyotkor munosabat",
+          "desc": "Distrusts Bolshevik authoritarianism and seeks negotiated truces rather than political union.",
+          "descRu": "С недоверием относится к большевикам, допуская лишь временные переговоры без политического союза.",
+          "descUz": "Bolşeviklarning yakka-hokimligiga işonmaydi va siyosiy ittifoqsiz, faqat vaqtinçalik muzokaralarga yöl qöyadi."
+        },
+        "neutral_bolshevism": {
+          "id": "neutral_bolshevism",
+          "name": "Neutral",
+          "nameRu": "Нейтральное",
+          "nameUz": "Betaraf munosabat",
+          "desc": "Avoids ideological alignment for or against the Soviets so long as local customs and pastures are left alone.",
+          "descRu": "Не занимает ни пробольшевистской, ни антибольшевистской стороны, пока не затронуты местные устои и пастбища.",
+          "descUz": "Mahalliy udumlar va yaylovlarga tegilmasa, şörolarga qarşi ham, tarafdor ham bölmaydi."
+        },
+        "tolerant_bolshevism": {
+          "id": "tolerant_bolshevism",
+          "name": "Tolerant",
+          "nameRu": "Терпимое (сотрудничество)",
+          "nameUz": "Murosali (hamkorlikka moyil)",
+          "desc": "Willing to form tactical coalitions with left-wing Soviets on land redistribution and anti-imperialism.",
+          "descRu": "Готовность к тактическому союзу с левыми советами в вопросах передела земли и борьбы с империализмом.",
+          "descUz": "Yer taqsimoti va imperiyaga qarşi kuraşda söl şörolar bilan amaliy hamkorlikka tayyor."
+        },
+        "socialist_bolshevism": {
+          "id": "socialist_bolshevism",
+          "name": "Socialist",
+          "nameRu": "Социалистическое",
+          "nameUz": "Sotsialistik",
+          "desc": "Committed to Marxist-Bolshevik revolution, class struggle, and building a socialist republic.",
+          "descRu": "Приверженность марксистско-большевистской революции, классовой борьбе и строительству социализма.",
+          "descUz": "Marksistik-bolşevistik inqilob, sinfiy kuraş va sotsialistik jumhuriyat qurişga sodiq."
+        }
+      }
+    },
+    "popularStances": {
+    "national_liberation_war": {
+      "id": "national_liberation_war",
+      "isPopularStance": true,
+      "name": "National Liberation War",
+      "nameRu": "Национально-освободительная война",
+      "nameUz": "Milliy ozodlik uruşi",
+      "options": {
+        "support_total_war": {
+          "id": "support_total_war",
+          "name": "Support Total War",
+          "nameRu": "Поддержка тотальной войны",
+          "nameUz": "Yalpi uruşni qöllab-quvvatlaş",
+          "requires": "Popular Stance (Cannot be enacted manually)",
+          "requiresRu": "Общественная позиция (не принимается как закон)",
+          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+          "desc": "Demands full mobilization of all manpower, supplies, and territory for decisive military victory.",
+          "descRu": "Требует полной мобилизации всех сил, запасов и земель ради решающей военной победы.",
+          "descUz": "Hal qiluvçi harbiy ğalaba uçun barcha kuç, zaxira va hududlarni töliq safarbar etişni talab qiladi."
+        },
+        "basmachi_action": {
+          "id": "basmachi_action",
+          "name": "Basmachi Action",
+          "nameRu": "Басмаческое движение (партизанская борьба)",
+          "nameUz": "Bosmaçilik harakati (qörboşilar kuraşi)",
+          "requires": "Popular Stance (Cannot be enacted manually)",
+          "requiresRu": "Общественная позиция (не принимается как закон)",
+          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+          "desc": "Armed guerrilla warfare led by local korbashis raiding garrisons, rail lines, and requisition detachments.",
+          "descRu": "Партизанская война отрядов курбаши против гарнизонов, железных дорог и продотрядов.",
+          "descUz": "Qörboşi dastalarining qal’alar, temiryöllar va musodara otryadlariga qarşi partizanlik kuraşi."
+        },
+        "local_insubordination": {
+          "id": "local_insubordination",
+          "name": "Local Insubordination",
+          "nameRu": "Неповиновение на местах",
+          "nameUz": "Mahalliy böysunmaslik",
+          "requires": "Popular Stance (Cannot be enacted manually)",
+          "requiresRu": "Общественная позиция (не принимается как закон)",
+          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+          "desc": "Villages and bazaars quietly boycott drafts, hide grain stores, and ignore outside decrees.",
+          "descRu": "Кишлаки и базары саботируют призыв, прячут хлеб и игнорируют приказы центра.",
+          "descUz": "Qişloqlar va bozorlar safarbarlikni boykot qiladi, ğallani yaşiradi va markaz farmonlariga böysunmaydi."
+        },
+        "ignore_war": {
+          "id": "ignore_war",
+          "name": "Ignore / Non-Involvement",
+          "nameRu": "Уклонение и невмешательство",
+          "nameUz": "Aralaşmaslik va e’tiborsiz qoldiriş",
+          "requires": "Popular Stance (Cannot be enacted manually)",
+          "requiresRu": "Общественная позиция (не принимается как закон)",
+          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+          "desc": "Refuses to take sides in the conflict, focusing solely on daily survival and local commerce.",
+          "descRu": "Отказ занимать чью-либо сторону в войне ради сохранения мирной жизни и торговли.",
+          "descUz": "Tinç hayot va kundalik savdoni saqlab qoliş uçun uruşda heç bir tomonni qöllab-quvvatlamaslik."
+        },
+        "suppress_activists": {
+          "id": "suppress_activists",
+          "name": "Suppress Anti-State Activists",
+          "nameRu": "Подавление антигосударственных агитаторов",
+          "nameUz": "Davlatga qarşi faollarni bostiriş",
+          "requires": "Popular Stance (Cannot be enacted manually)",
+          "requiresRu": "Общественная позиция (не принимается как закон)",
+          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+          "desc": "Uses police surveillance, censorship, and preventive arrests to silence political agitators and rebels.",
+          "descRu": "Полицейский сыск, цензура и превентивные аресты против подрывных агитаторов и мятежников.",
+          "descUz": "Siyosiy tarğibotçilar va isyonçilarni töxtatiş uçun mirşab nazorati, senzura va hibsga olişlar."
+        },
+        "red_terror": {
+          "id": "red_terror",
+          "name": "Red Terror",
+          "nameRu": "Красный террор",
+          "nameUz": "Qizil terror",
+          "requires": "Popular Stance (Cannot be enacted manually)",
+          "requiresRu": "Общественная позиция (не принимается как закон)",
+          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+          "desc": "Extrajudicial Cheka reprisals, hostage seizures, and merciless class purges against counter-revolutionaries.",
+          "descRu": "Внесудебные расправы ЧК, взятие заложников и беспощадные классовые чистки против врагов революции.",
+          "descUz": "İnqilob duşmanlariga qarşi favqulodda komissiya qatağonlari, garovga oliş va ayovsiz sinfiy tozalovlar."
+        }
+      }
+    }
+  }
+  },
+  
+"ideologies": {
+    "sharia_jurisprudence": {
+      "id": "sharia_jurisprudence",
+      "icon": "☪",
+      "name": "Sharia Jurisprudence",
+      "nameRu": "Шариатское право",
+      "nameUz": "Şariat huquqi",
+      "description": "This group believes society must be governed by Islamic law administered by qadi courts and religious scholars.",
+      "descriptionRu": "Эта группа убеждена, что общество должно жить по законам шариата под судом кадиев и богословов.",
+      "descriptionUz": "Uşbu qatlam jamiyat qozilar va ulamolar boşqaruvidagi şariat qonunlari asosida yuritilişi kerak deb hisoblaydi.",
+      "stances": [
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["sharia_law"],
+          "neutral": ["adat_courts", "decentralized_courts"],
+          "oppose": ["secular_central_court"],
+          "stronglyOppose": ["revolutionary_tribunals", "military_tribunals"]
+        },
+        {
+          "category": "representation",
+          "stronglyEndorse": ["muslims_only"],
+          "neutral": ["free_association"],
+          "oppose": ["muslim_quota"],
+          "stronglyOppose": ["no_muslim_representation"]
+        },
+        {
+          "category": "education",
+          "stronglyEndorse": ["religious_education"],
+          "neutral": ["private_education"],
+          "oppose": ["secular_education"],
+          "stronglyOppose": ["atheist_education"]
+        }
+      ]
+    },
+    "waqf_guardian": {
+      "id": "waqf_guardian",
+      "icon": "🕌",
+      "name": "Waqf Guardian",
+      "nameRu": "Защитник вакуфов",
+      "nameUz": "Vaqf himoyaçisi",
+      "description": "This group insists that charitable religious endowments (waqfs) and traditional land tenures remain inviolable.",
+      "descriptionRu": "Эта группа настаивает на неприкосновенности вакуфных владений и традиционного землевладения.",
+      "descriptionUz": "Uşbu qatlam masjid va madrasalarning vaqf mulklari hamda an’anaviy yer egaligi daxlsiz bölişini talab qiladi.",
+      "stances": [
+        {
+          "category": "land_ownership",
+          "stronglyEndorse": ["tenant_farmers"],
+          "endorse": ["mamlaka"],
+          "neutral": ["privatized_land"],
+          "oppose": ["communalism"],
+          "stronglyOppose": ["kolkhoz_system"]
+        },
+        {
+          "category": "education",
+          "stronglyEndorse": ["religious_education"],
+          "endorse": ["private_education"],
+          "stronglyOppose": ["atheist_education"]
+        },
+        {
+          "category": "bolshevism_stance",
+          "stronglyEndorse": ["anti_communist"],
+          "oppose": ["tolerant_bolshevism"],
+          "stronglyOppose": ["socialist_bolshevism"]
+        }
+      ]
+    },
+    "ulemist_traditionalist": {
+      "id": "ulemist_traditionalist",
+      "icon": "📿",
+      "name": "Ulemist Traditionalist",
+      "nameRu": "Улемист-традиционалист",
+      "nameUz": "Ulamoçi an’anaparast",
+      "description": "This faction demands Muslim-only political representation, Sharia courts, and traditional madrasah education.",
+      "descriptionRu": "Эта фракция требует представительства только мусульман, шариатских судов и традиционного медресе-образования.",
+      "descriptionUz": "Uşbu oqim faqat musulmonlar vakilligi, şariat sudlari va an’anaviy madrasa ta’limini talab qiladi.",
+      "stances": [
+        {
+          "category": "representation",
+          "stronglyEndorse": ["muslims_only"],
+          "oppose": ["free_association", "muslim_quota"],
+          "stronglyOppose": ["no_muslim_representation"]
+        },
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["sharia_law"],
+          "stronglyOppose": ["secular_central_court", "revolutionary_tribunals"]
+        },
+        {
+          "category": "education",
+          "stronglyEndorse": ["religious_education"],
+          "stronglyOppose": ["atheist_education"]
+        },
+        {
+          "category": "bolshevism_stance",
+          "stronglyEndorse": ["anti_communist"],
+          "stronglyOppose": ["socialist_bolshevism"]
+        }
+      ]
+    },
+    "monarchist_loyalist": {
+      "id": "monarchist_loyalist",
+      "icon": "🏰",
+      "name": "Monarchist Loyalist",
+      "nameRu": "Монархист-лоялист",
+      "nameUz": "Podşohlik va amirlik tarafdori",
+      "description": "This group upholds sovereign monarch authority, hand-picked court appointments, crown land domains, and suppression of agitators.",
+      "descriptionRu": "Эта группа отстаивает верховную власть монарха, назначение сановников, казённые земли и подавление смуты.",
+      "descriptionUz": "Uşbu qatlam oliy hukmdor hokimiyati, tayinlanadigan amaldorlar, mamlaka yerlari va isyonçilarni bostirişni yoqlaydi.",
+      "stances": [
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["monarch_authority"],
+          "endorse": ["sharia_law"],
+          "stronglyOppose": ["revolutionary_tribunals", "lynching_popular_justice"]
+        },
+        {
+          "category": "representation",
+          "stronglyEndorse": ["hand_picked"],
+          "endorse": ["aristocratic_republic"],
+          "stronglyOppose": ["free_association", "no_muslim_representation"]
+        },
+        {
+          "category": "land_ownership",
+          "stronglyEndorse": ["mamlaka"],
+          "endorse": ["tenant_farmers"],
+          "stronglyOppose": ["communalism", "kolkhoz_system"]
+        },
+        {
+          "category": "state_stance",
+          "endorse": ["recognize_russian_empire", "part_of_russian_empire"],
+          "stronglyOppose": ["recognizes_red_authority", "recognizes_tashkent_soviet"]
+        },
+        {
+          "category": "national_liberation_war",
+          "stronglyEndorse": ["suppress_activists"],
+          "oppose": ["local_insubordination"],
+          "stronglyOppose": ["red_terror"]
+        }
+      ]
+    },
+    "aristocratic_republican": {
+      "id": "aristocratic_republican",
+      "icon": "🏛",
+      "name": "Aristocratic Republican",
+      "nameRu": "Аристократический республиканец",
+      "nameUz": "Mulkdorlar jumhuriyati tarafdori",
+      "description": "This group favors a constitutional republic led by wealthy landowners and merchants, rejecting both dynastic absolutism and socialism.",
+      "descriptionRu": "Эта группа выступает за цензовую республику землевладельцев и купцов, отвергая как абсолютизм, так и социализм.",
+      "descriptionUz": "Uşbu qatlam mutlaq podşohlikni ham, sotsializmni ham rad etib, yirik yer egalari va savdogarlar jumhuriyatini yoqlaydi.",
+      "stances": [
+        {
+          "category": "representation",
+          "stronglyEndorse": ["aristocratic_republic"],
+          "endorse": ["free_association"],
+          "stronglyOppose": ["hand_picked", "no_muslim_representation"]
+        },
+        {
+          "category": "land_ownership",
+          "stronglyEndorse": ["privatized_land", "tenant_farmers"],
+          "oppose": ["mamlaka"],
+          "stronglyOppose": ["communalism", "kolkhoz_system"]
+        },
+        {
+          "category": "governance_system",
+          "endorse": ["federative"],
+          "stronglyOppose": ["unitary"]
+        },
+        {
+          "category": "economy",
+          "stronglyEndorse": ["free_trade"],
+          "stronglyOppose": ["war_communism"]
+        }
+      ]
+    },
+    "dynastic_absolutist": {
+      "id": "dynastic_absolutist",
+      "icon": "👑",
+      "name": "Dynastic Absolutist",
+      "nameRu": "Династический абсолютист",
+      "nameUz": "Sulolaviy mutlaqiyatçi",
+      "description": "This faction defends hereditary dynastic rule, hand-picked ministers, monarch justice, and crown domain lands.",
+      "descriptionRu": "Эта фракция защищает наследственную династическую власть, назначаемых министров, суд правителя и домениальные земли.",
+      "descriptionUz": "Uşbu oqim merosiy sulolaviy hokimiyat, tayinlanadigan vazirlar, hukmdor sudi va mamlaka yerlarini himoya qiladi.",
+      "stances": [
+        {
+          "category": "representation",
+          "stronglyEndorse": ["hand_picked"],
+          "oppose": ["free_association"],
+          "stronglyOppose": ["no_muslim_representation"]
+        },
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["monarch_authority"],
+          "stronglyOppose": ["revolutionary_tribunals"]
+        },
+        {
+          "category": "land_ownership",
+          "stronglyEndorse": ["mamlaka"],
+          "endorse": ["tenant_farmers"],
+          "stronglyOppose": ["communalism", "kolkhoz_system"]
+        },
+        {
+          "category": "state_stance",
+          "endorse": ["recognize_russian_empire", "neutral_state_stance"],
+          "stronglyOppose": ["recognizes_red_authority"]
+        }
+      ]
+    },
+    "jadid_constitutionalist": {
+      "id": "jadid_constitutionalist",
+      "icon": "📖",
+      "name": "Jadid Constitutionalist",
+      "nameRu": "Джадид-конституционалист",
+      "nameUz": "Jadid konstitutsiyaviyçi",
+      "description": "This group advocates a federative republic, free party association, modern secular and private schools, and autonomy inside a democratic Russia.",
+      "descriptionRu": "Эта группа отстаивает федеративную республику, свободу партий, современные школы и автономию в составе демократической России.",
+      "descriptionUz": "Uşbu qatlam federativ jumhuriyat, partiyalar erkinligi, zamonaviy maktablar va demokratik Rusiya tarkibidagi muxtoriyatni yoqlaydi.",
+      "stances": [
+        {
+          "category": "governance_system",
+          "stronglyEndorse": ["federative"],
+          "endorse": ["confederative"],
+          "oppose": ["unitary_special_districts"],
+          "stronglyOppose": ["unitary"]
+        },
+        {
+          "category": "representation",
+          "stronglyEndorse": ["free_association"],
+          "oppose": ["hand_picked", "muslims_only"],
+          "stronglyOppose": ["no_muslim_representation"]
+        },
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["federative_court_system"],
+          "endorse": ["secular_central_court", "decentralized_courts"],
+          "stronglyOppose": ["revolutionary_tribunals"]
+        },
+        {
+          "category": "education",
+          "stronglyEndorse": ["secular_education", "private_education"],
+          "oppose": ["religious_education"],
+          "stronglyOppose": ["atheist_education"]
+        },
+        {
+          "category": "state_stance",
+          "stronglyEndorse": ["part_of_russian_republic"],
+          "endorse": ["recognize_russian_republic"],
+          "stronglyOppose": ["part_of_russian_empire", "recognizes_red_authority"]
+        }
+      ]
+    },
+    "national_awakener": {
+      "id": "national_awakener",
+      "icon": "🌅",
+      "name": "National Awakener",
+      "nameRu": "Национал-просветитель",
+      "nameUz": "Milliy uygonişçi",
+      "description": "This group seeks a unified, independent Turkestan defended by mass mobilization and an all-out liberation effort.",
+      "descriptionRu": "Эта группа стремится объединить независимый Туркестан, опираясь на массовую мобилизацию и всеобщую освободительную борьбу.",
+      "descriptionUz": "Uşbu qatlam ommaviy safarbarlik va umumiy ozodlik kuraşiga tayangan mustaqil Turkistonni birlaştirishga intiladi.",
+      "stances": [
+        {
+          "category": "state_stance",
+          "stronglyEndorse": ["recognize_russian_republic"],
+          "endorse": ["part_of_russian_republic"],
+          "stronglyOppose": ["part_of_russian_empire", "recognizes_red_authority"]
+        },
+        {
+          "category": "army_mobilization",
+          "stronglyEndorse": ["mass_mobilization"],
+          "endorse": ["volunteer_army"],
+          "stronglyOppose": ["imperial_mobilization"]
+        },
+        {
+          "category": "economy",
+          "endorse": ["total_mobilization", "free_trade"],
+          "stronglyOppose": ["war_communism"]
+        },
+        {
+          "category": "national_liberation_war",
+          "stronglyEndorse": ["support_total_war"],
+          "endorse": ["basmachi_action"],
+          "stronglyOppose": ["red_terror"]
+        }
+      ]
+    },
+    "alash_steppe_autonomist": {
+      "id": "alash_steppe_autonomist",
+      "icon": "🐎",
+      "name": "Alash Steppe Autonomist",
+      "nameRu": "Алашский степной автономист",
+      "nameUz": "Alash dasht muxtoriyatçisi",
+      "description": "This group champions a federative republic, decentralized courts, customary Adat law, and steppe autonomy within the Russian Republic.",
+      "descriptionRu": "Эта группа выступает за федеративную республику, децентрализованные суды, адат и автономию степи в составе Российской Республики.",
+      "descriptionUz": "Uşbu qatlam federativ jumhuriyat, markazlaşmagan sudlar, odat huquqi va Rusiya Jumhuriyati tarkibidagi dasht muxtoriyatini yoqlaydi.",
+      "stances": [
+        {
+          "category": "governance_system",
+          "stronglyEndorse": ["federative"],
+          "endorse": ["confederative"],
+          "stronglyOppose": ["unitary"]
+        },
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["decentralized_courts"],
+          "endorse": ["adat_courts", "federative_court_system"],
+          "stronglyOppose": ["revolutionary_tribunals"]
+        },
+        {
+          "category": "representation",
+          "stronglyEndorse": ["free_association"],
+          "stronglyOppose": ["no_muslim_representation"]
+        },
+        {
+          "category": "state_stance",
+          "stronglyEndorse": ["part_of_russian_republic"],
+          "endorse": ["neutral_state_stance"],
+          "stronglyOppose": ["recognizes_red_authority"]
+        },
+        {
+          "category": "bolshevism_stance",
+          "endorse": ["cautious_bolshevism"],
+          "stronglyOppose": ["socialist_bolshevism"]
+        }
+      ]
+    },
+    "bazaar_free_marketeer": {
+      "id": "bazaar_free_marketeer",
+      "icon": "🐪",
+      "name": "Bazaar Free Marketeer",
+      "nameRu": "Базарный фритредер",
+      "nameUz": "Bozor erkin savdogari",
+      "description": "This group believes prosperity depends on open bazaars, free trade, diplomatic neutrality, and staying out of ruinous war.",
+      "descriptionRu": "Эта группа считает, что процветание зависит от открытых базаров, свободной торговли, нейтралитета и уклонения от разорительной войны.",
+      "descriptionUz": "Uşbu qatlam farovonlik oçiq bozorlar, erkin savdo, betaraflik va vayronkor uruşga aralashmaslikka boğliq deb biladi.",
+      "stances": [
+        {
+          "category": "economy",
+          "stronglyEndorse": ["free_trade"],
+          "oppose": ["partial_monopolization", "extraordinary_ukaz"],
+          "stronglyOppose": ["war_communism"]
+        },
+        {
+          "category": "diplomatic_stance",
+          "stronglyEndorse": ["diplomatic_neutral"],
+          "neutral": ["pro_entente", "pro_triple_alliance"]
+        },
+        {
+          "category": "bolshevism_stance",
+          "endorse": ["cautious_bolshevism", "anti_communist"],
+          "stronglyOppose": ["socialist_bolshevism"]
+        },
+        {
+          "category": "national_liberation_war",
+          "endorse": ["ignore_war", "local_insubordination"],
+          "stronglyOppose": ["red_terror"]
+        }
+      ]
+    },
+    "laissez_faire": {
+      "id": "laissez_faire",
+      "icon": "🏭",
+      "name": "Laissez-Faire",
+      "nameRu": "Свобода капитала",
+      "nameUz": "Erkin sarmoya",
+      "description": "This group holds that industrial and agricultural growth requires privatized land, aristocratic property representation, and free trade.",
+      "descriptionRu": "Эта группа убеждена, что развитие требует частной земли, представительства собственников и свободной торговли.",
+      "descriptionUz": "Uşbu qatlam taraqqiyot xususiy yer mulki, mulkdorlar vakilligi va erkin savdoni talab qiladi deb hisoblaydi.",
+      "stances": [
+        {
+          "category": "economy",
+          "stronglyEndorse": ["free_trade"],
+          "oppose": ["partial_monopolization"],
+          "stronglyOppose": ["war_communism"]
+        },
+        {
+          "category": "land_ownership",
+          "stronglyEndorse": ["privatized_land"],
+          "oppose": ["mamlaka", "communalism"],
+          "stronglyOppose": ["kolkhoz_system"]
+        },
+        {
+          "category": "representation",
+          "endorse": ["aristocratic_republic", "free_association"],
+          "stronglyOppose": ["no_muslim_representation"]
+        }
+      ]
+    },
+    "kishlak_communalism": {
+      "id": "kishlak_communalism",
+      "icon": "🏘",
+      "name": "Kishlak Communalism",
+      "nameRu": "Кишлачный общинный уклад",
+      "nameUz": "Qişloq jamoa tartibi",
+      "description": "This group relies on village mutual aid, local courts, local militias, and quiet resistance to outside decrees.",
+      "descriptionRu": "Эта группа опирается на сельскую взаимопомощь, местные суды, ополчение и тихое неповиновение внешним указам.",
+      "descriptionUz": "Uşbu qatlam qişloq özaro yordami, mahalliy sudlar, mirşab dastalari va taşqi farmonlarga mahalliy böysunmaslikka tayanadi.",
+      "stances": [
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["decentralized_courts"],
+          "endorse": ["sharia_law"],
+          "oppose": ["secular_central_court"]
+        },
+        {
+          "category": "army_mobilization",
+          "endorse": ["militia"],
+          "stronglyOppose": ["imperial_mobilization"]
+        },
+        {
+          "category": "education",
+          "endorse": ["religious_education"],
+          "stronglyOppose": ["atheist_education"]
+        },
+        {
+          "category": "bolshevism_stance",
+          "endorse": ["neutral_bolshevism", "cautious_bolshevism"]
+        },
+        {
+          "category": "national_liberation_war",
+          "stronglyEndorse": ["local_insubordination"],
+          "endorse": ["basmachi_action", "ignore_war"]
+        }
+      ]
+    },
+    "adat_custom": {
+      "id": "adat_custom",
+      "icon": "⛺",
+      "name": "Adat & Steppe Custom",
+      "nameRu": "Адат и степное право",
+      "nameUz": "Odat va dasht udumi",
+      "description": "This group upholds customary steppe law (adat) adjudicated by biys and manaps, decentralized courts, and non-alignment in outside wars.",
+      "descriptionRu": "Эта группа чтит обычное степное право биев и манапов, децентрализованные суды и невмешательство во внешние распри.",
+      "descriptionUz": "Uşbu qatlam biy va manaplar sudidagi odat huquqi, markazlaşmagan sudlar va taşqi nizolarga aralashmaslikni yoqlaydi.",
+      "stances": [
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["adat_courts"],
+          "endorse": ["decentralized_courts"],
+          "neutral": ["sharia_law"],
+          "stronglyOppose": ["revolutionary_tribunals", "military_tribunals"]
+        },
+        {
+          "category": "state_stance",
+          "endorse": ["neutral_state_stance", "part_of_russian_republic"],
+          "stronglyOppose": ["recognizes_red_authority"]
+        },
+        {
+          "category": "national_liberation_war",
+          "endorse": ["local_insubordination", "ignore_war"]
+        }
+      ]
+    },
+    "anti_colonization": {
+      "id": "anti_colonization",
+      "icon": "⚔",
+      "name": "Anti-Colonization",
+      "nameRu": "Противник колонизации",
+      "nameUz": "Yer tortib olişga qarşi",
+      "description": "This group opposes imperial subjecthood, settler land grabs, and imperial conscription in favor of local defense.",
+      "descriptionRu": "Эта группа выступает против имперского подданства, переселенческого захвата земель и имперского призыва.",
+      "descriptionUz": "Uşbu qatlam imperiya tobeligi, köçmançilar yer tortib olişi va imperiya safarbarligiga qarşi, mahalliy himoya tarafdori.",
+      "stances": [
+        {
+          "category": "state_stance",
+          "endorse": ["neutral_state_stance", "recognize_russian_republic"],
+          "stronglyOppose": ["part_of_russian_empire", "recognize_russian_empire"]
+        },
+        {
+          "category": "army_mobilization",
+          "endorse": ["militia"],
+          "stronglyOppose": ["imperial_mobilization"]
+        },
+        {
+          "category": "national_liberation_war",
+          "endorse": ["basmachi_action", "local_insubordination"]
+        }
+      ]
+    },
+    "settler_tenure": {
+      "id": "settler_tenure",
+      "icon": "🪓",
+      "name": "Settler Land Tenure",
+      "nameRu": "Переселенческий надел",
+      "nameUz": "Köçmançi yer egaligi",
+      "description": "This group defends privatized settler farmsteads, Cossack allotments, and alignment with Russia.",
+      "descriptionRu": "Эта группа защищает частные переселенческие хутора, казачьи наделы и союз с Россией.",
+      "descriptionUz": "Uşbu qatlam xususiy köçmançi yerlari, kazak stanitsalari va Rusiya bilan birlikni himoya qiladi.",
+      "stances": [
+        {
+          "category": "land_ownership",
+          "stronglyEndorse": ["privatized_land"],
+          "oppose": ["communalism"],
+          "stronglyOppose": ["kolkhoz_system", "mamlaka"]
+        },
+        {
+          "category": "diplomatic_stance",
+          "endorse": ["pro_russia", "pro_entente"]
+        }
+      ]
+    },
+    "cossack_host_tradition": {
+      "id": "cossack_host_tradition",
+      "icon": "🛡",
+      "name": "Cossack Host Tradition",
+      "nameRu": "Казачий уклад",
+      "nameUz": "Kazak qöşini an’anasi",
+      "description": "This group defends special Cossack districts, imperial mobilization, and suppression of anti-state insurrections.",
+      "descriptionRu": "Эта группа защищает особые казачьи округа, имперскую мобилизацию и подавление антигосударственных выступлений.",
+      "descriptionUz": "Uşbu qatlam maxsus kazak okruglari, imperiya safarbarligi va davlatga qarşi harakatlarni bostirişni yoqlaydi.",
+      "stances": [
+        {
+          "category": "governance_system",
+          "stronglyEndorse": ["unitary_special_districts"],
+          "endorse": ["unitary"],
+          "stronglyOppose": ["confederative"]
+        },
+        {
+          "category": "army_mobilization",
+          "stronglyEndorse": ["imperial_mobilization"],
+          "endorse": ["militia"],
+          "stronglyOppose": ["mass_mobilization"]
+        },
+        {
+          "category": "national_liberation_war",
+          "endorse": ["suppress_activists", "support_total_war"],
+          "stronglyOppose": ["basmachi_action"]
+        }
+      ]
+    },
+    "korbashi_resistance": {
+      "id": "korbashi_resistance",
+      "icon": "🏹",
+      "name": "Korbashi Resistance",
+      "nameRu": "Сопротивление курбаши",
+      "nameUz": "Qörboşilar qarşiligi",
+      "description": "This movement wages armed Basmachi guerrilla resistance and local defense against Bolshevik rule and grain seizures.",
+      "descriptionRu": "Это движение ведёт вооружённую партизанскую борьбу курбаши и местную оборону против большевиков и продразвёрстки.",
+      "descriptionUz": "Uşbu harakat bolşeviklar hokimiyati va ğalla tortib olişga qarşi qurolli qörboşi kuraşi va mahalliy mudofaani olib boradi.",
+      "stances": [
+        {
+          "category": "army_mobilization",
+          "stronglyEndorse": ["militia"],
+          "endorse": ["volunteer_army"],
+          "stronglyOppose": ["imperial_mobilization", "mass_mobilization"]
+        },
+        {
+          "category": "judicial_system",
+          "endorse": ["sharia_law", "decentralized_courts"],
+          "stronglyOppose": ["revolutionary_tribunals", "military_tribunals"]
+        },
+        {
+          "category": "state_stance",
+          "stronglyEndorse": ["neutral_state_stance"],
+          "stronglyOppose": ["recognizes_red_authority", "recognizes_tashkent_soviet"]
+        },
+        {
+          "category": "bolshevism_stance",
+          "stronglyEndorse": ["anti_communist"],
+          "stronglyOppose": ["socialist_bolshevism"]
+        },
+        {
+          "category": "national_liberation_war",
+          "stronglyEndorse": ["basmachi_action"],
+          "endorse": ["local_insubordination", "support_total_war"],
+          "stronglyOppose": ["red_terror"]
+        }
+      ]
+    },
+    "anti_levy": {
+      "id": "anti_levy",
+      "icon": "🚫",
+      "name": "Anti-Levy",
+      "nameRu": "Противник поборов",
+      "nameUz": "Majburiy yiğimga qarşi",
+      "description": "This group champions local militias and free trade while resisting forced conscription, War Communism, and grain levies.",
+      "descriptionRu": "Эта группа опирается на местное ополчение и свободную торговлю, сопротивляясь принудительному призыву и поборам.",
+      "descriptionUz": "Uşbu qatlam mahalliy mirşablar va erkin savdoni yoqlab, majburiy safarbarlik, harbiy kommunizm va ğalla yiğimiga qarşi turadi.",
+      "stances": [
+        {
+          "category": "army_mobilization",
+          "stronglyEndorse": ["militia"],
+          "endorse": ["volunteer_army"],
+          "stronglyOppose": ["imperial_mobilization", "mass_mobilization"]
+        },
+        {
+          "category": "economy",
+          "endorse": ["free_trade"],
+          "stronglyOppose": ["war_communism", "total_mobilization"]
+        },
+        {
+          "category": "national_liberation_war",
+          "endorse": ["local_insubordination", "basmachi_action"],
+          "stronglyOppose": ["red_terror"]
+        }
+      ]
+    },
+    "reactionary_dehqon": {
+      "id": "reactionary_dehqon",
+      "icon": "🪓",
+      "name": "Reactionary Dehqon",
+      "nameRu": "Реакционный дехканин",
+      "nameUz": "An’anaparast dehqon",
+      "description": "This traditionalist peasant wing supports landowners and the monarchy, fiercely opposes socialists, and backs armed action against the Reds.",
+      "descriptionRu": "Это консервативное крестьянское крыло поддерживает землевладельцев и монархию, ненавидит социалистов и выступает за вооружённую борьбу.",
+      "descriptionUz": "Uşbu an’anaparast dehqonlar qanoti yer egalari va hukmdorni qöllab-quvvatlaydi, sotsialistlarga qattiq qarşi va qurolli harakatni yoqlaydi.",
+      "stances": [
+        {
+          "category": "land_ownership",
+          "stronglyEndorse": ["tenant_farmers"],
+          "endorse": ["mamlaka"],
+          "stronglyOppose": ["communalism", "kolkhoz_system"]
+        },
+        {
+          "category": "judicial_system",
+          "endorse": ["monarch_authority", "sharia_law"],
+          "stronglyOppose": ["revolutionary_tribunals", "military_tribunals"]
+        },
+        {
+          "category": "bolshevism_stance",
+          "stronglyEndorse": ["anti_communist"],
+          "stronglyOppose": ["socialist_bolshevism", "tolerant_bolshevism"]
+        },
+        {
+          "category": "army_mobilization",
+          "stronglyEndorse": ["militia"],
+          "endorse": ["total_mobilization"]
+        },
+        {
+          "category": "national_liberation_war",
+          "stronglyEndorse": ["basmachi_action", "support_total_war"],
+          "stronglyOppose": ["red_terror", "ignore_war"]
+        }
+      ]
+    },
+    "russian_imperialist": {
+      "id": "russian_imperialist",
+      "icon": "🦅",
+      "name": "Russian Imperialist",
+      "nameRu": "Российский имперец",
+      "nameUz": "Rusiya imperiyasiparasti",
+      "description": "This group stands for an indivisible Russian state with special Cossack districts, imperial mobilization, Muslim quotas, and Entente backing.",
+      "descriptionRu": "Эта группа выступает за единую Россию с особыми казачьими округами, имперской мобилизацией, квотами и опорой на Антанту.",
+      "descriptionUz": "Uşbu qatlam maxsus kazak okruglariga ega bölinmas Rusiya davlati, imperiya safarbarligi, kvotalar va Antanta madadini yoqlaydi.",
+      "stances": [
+        {
+          "category": "governance_system",
+          "stronglyEndorse": ["unitary_special_districts"],
+          "endorse": ["unitary"],
+          "oppose": ["federative"],
+          "stronglyOppose": ["confederative"]
+        },
+        {
+          "category": "representation",
+          "endorse": ["muslim_quota"],
+          "stronglyOppose": ["muslims_only"]
+        },
+        {
+          "category": "army_mobilization",
+          "stronglyEndorse": ["imperial_mobilization"],
+          "endorse": ["volunteer_army"],
+          "stronglyOppose": ["mass_mobilization"]
+        },
+        {
+          "category": "state_stance",
+          "stronglyEndorse": ["part_of_russian_empire"],
+          "endorse": ["part_of_russian_republic"],
+          "stronglyOppose": ["recognizes_red_authority", "recognizes_tashkent_soviet"]
+        },
+        {
+          "category": "diplomatic_stance",
+          "stronglyEndorse": ["pro_entente", "pro_russia"],
+          "stronglyOppose": ["pro_soviet", "pro_triple_alliance"]
+        },
+        {
+          "category": "bolshevism_stance",
+          "stronglyEndorse": ["anti_communist"],
+          "stronglyOppose": ["socialist_bolshevism"]
+        },
+        {
+          "category": "national_liberation_war",
+          "stronglyEndorse": ["suppress_activists", "support_total_war"],
+          "stronglyOppose": ["basmachi_action"]
+        }
+      ]
+    },
+    "bolshevik_vanguard": {
+      "id": "bolshevik_vanguard",
+      "icon": "🚩",
+      "name": "Bolshevik Vanguard",
+      "nameRu": "Большевистский авангард",
+      "nameUz": "Bolşevik avangardi",
+      "description": "This group champions a centralized Soviet state, revolutionary tribunals, atheist schooling, mass mobilization, and alignment with Soviet Russia.",
+      "descriptionRu": "Эта группа отстаивает централизованную советскую власть, ревтрибуналы, атеистическую школу, массовую мобилизацию и союз с РСФСР.",
+      "descriptionUz": "Uşbu qatlam markazlaşgan Şöro davlati, inqilobiy tribunallar, dinsiz maktab, ommaviy safarbarlik va RSFSR bilan ittifoqni yoqlaydi.",
+      "stances": [
+        {
+          "category": "governance_system",
+          "stronglyEndorse": ["unitary"],
+          "neutral": ["federative"],
+          "stronglyOppose": ["confederative"]
+        },
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["revolutionary_tribunals"],
+          "endorse": ["military_tribunals"],
+          "stronglyOppose": ["sharia_law", "adat_courts", "monarch_authority"]
+        },
+        {
+          "category": "education",
+          "stronglyEndorse": ["atheist_education"],
+          "neutral": ["secular_education"],
+          "stronglyOppose": ["religious_education"]
+        },
+        {
+          "category": "army_mobilization",
+          "stronglyEndorse": ["mass_mobilization"],
+          "stronglyOppose": ["imperial_mobilization", "militia"]
+        },
+        {
+          "category": "state_stance",
+          "stronglyEndorse": ["recognizes_red_authority", "recognizes_tashkent_soviet"],
+          "stronglyOppose": ["part_of_russian_empire", "part_of_russian_republic"]
+        },
+        {
+          "category": "diplomatic_stance",
+          "stronglyEndorse": ["pro_soviet"],
+          "stronglyOppose": ["pro_entente", "pro_russia"]
+        },
+        {
+          "category": "bolshevism_stance",
+          "stronglyEndorse": ["socialist_bolshevism"],
+          "stronglyOppose": ["anti_communist"]
+        },
+        {
+          "category": "national_liberation_war",
+          "stronglyEndorse": ["red_terror", "support_total_war"],
+          "stronglyOppose": ["basmachi_action", "local_insubordination"]
+        }
+      ]
+    },
+    "bolshevik_militarist": {
+      "id": "bolshevik_militarist",
+      "icon": "⭐",
+      "name": "Bolshevik Militarist",
+      "nameRu": "Большевик-милитарист",
+      "nameUz": "Bolşevik harbiyçi",
+      "description": "This hardline Red command faction demands military tribunals, total mobilization, War Communism, and merciless Red Terror.",
+      "descriptionRu": "Эта жёсткая военная фракция большевиков требует военно-полевых трибуналов, тотальной мобилизации, военного коммунизма и красного террора.",
+      "descriptionUz": "Bolşeviklarning uşbu qattiqqöl harbiy qanoti harbiy tribunallar, yalpi safarbarlik, harbiy kommunizm va Qizil terrorni talab qiladi.",
+      "stances": [
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["military_tribunals"],
+          "endorse": ["revolutionary_tribunals"],
+          "stronglyOppose": ["sharia_law", "adat_courts", "monarch_authority"]
+        },
+        {
+          "category": "economy",
+          "stronglyEndorse": ["war_communism", "total_mobilization"],
+          "stronglyOppose": ["free_trade"]
+        },
+        {
+          "category": "army_mobilization",
+          "stronglyEndorse": ["mass_mobilization"],
+          "stronglyOppose": ["militia", "volunteer_army"]
+        },
+        {
+          "category": "state_stance",
+          "stronglyEndorse": ["recognizes_red_authority", "recognizes_tashkent_soviet"],
+          "stronglyOppose": ["part_of_russian_empire", "part_of_russian_republic"]
+        },
+        {
+          "category": "national_liberation_war",
+          "stronglyEndorse": ["red_terror", "support_total_war"],
+          "stronglyOppose": ["basmachi_action", "local_insubordination", "ignore_war"]
+        }
+      ]
+    },
+    "proletarian_egalitarian": {
+      "id": "proletarian_egalitarian",
+      "icon": "⚒",
+      "name": "Proletarian Egalitarian",
+      "nameRu": "Пролетарский эгалитаризм",
+      "nameUz": "İşçi tengligi",
+      "description": "This group demands socialist transformation, partial state monopolization, and communal or collective land reform over landlord rule.",
+      "descriptionRu": "Эта группа требует социалистического переустройства, частичной монополизации и общинной или коллективной земельной реформы.",
+      "descriptionUz": "Uşbu qatlam sotsialistik qayta quriş, qisman davlat yakka-hokimligi va jamoaviy yoki kolxoz yer islohotini talab qiladi.",
+      "stances": [
+        {
+          "category": "economy",
+          "stronglyEndorse": ["partial_monopolization"],
+          "endorse": ["total_mobilization", "war_communism"],
+          "stronglyOppose": ["free_trade"]
+        },
+        {
+          "category": "land_ownership",
+          "endorse": ["communalism", "kolkhoz_system"],
+          "stronglyOppose": ["privatized_land", "tenant_farmers", "mamlaka"]
+        },
+        {
+          "category": "representation",
+          "stronglyOppose": ["aristocratic_republic", "hand_picked"]
+        },
+        {
+          "category": "bolshevism_stance",
+          "stronglyEndorse": ["socialist_bolshevism"],
+          "stronglyOppose": ["anti_communist"]
+        }
+      ]
+    },
+    "garrison_chauvinist": {
+      "id": "garrison_chauvinist",
+      "icon": "🎖",
+      "name": "Garrison Chauvinist",
+      "nameRu": "Гарнизонный шовинист",
+      "nameUz": "Qal’a şovinisti",
+      "description": "This faction backs the Tashkent Soviet, military tribunals, and at most a limited minority quota for Muslims.",
+      "descriptionRu": "Эта фракция опирается на Ташкентский Совет, военные трибуналы и допускает лишь ограниченную квоту для мусульман.",
+      "descriptionUz": "Uşbu oqim Toşkent Şörosi, harbiy tribunallar va musulmonlar uçun faqat çeglangan kvotani yoqlaydi.",
+      "stances": [
+        {
+          "category": "representation",
+          "endorse": ["muslim_quota"],
+          "oppose": ["free_association"],
+          "stronglyOppose": ["muslims_only"]
+        },
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["military_tribunals"],
+          "endorse": ["revolutionary_tribunals"]
+        },
+        {
+          "category": "state_stance",
+          "stronglyEndorse": ["recognizes_tashkent_soviet"],
+          "endorse": ["recognizes_red_authority"]
+        }
+      ]
+    },
+    "steppe_confederationalist": {
+      "id": "steppe_confederationalist",
+      "icon": "🌀",
+      "name": "Steppe Confederationalist",
+      "nameRu": "Степной конфедералист",
+      "nameUz": "Dasht konfederatçisi",
+      "description": "This dynamic nomadic tendency favors a loose confederative union and decentralized courts protecting tribal autonomy.",
+      "descriptionRu": "Это динамичное кочевое течение выступает за конфедеративный союз и децентрализованные суды ради племенной автономии.",
+      "descriptionUz": "Uşbu dinamik köçmançi oqim uruğ muxtoriyatini himoya qiluvçi konfederativ ittifoq va markazlaşmagan sudlarni yoqlaydi.",
+      "stances": [
+        {
+          "category": "governance_system",
+          "stronglyEndorse": ["confederative"],
+          "endorse": ["federative"],
+          "stronglyOppose": ["unitary"]
+        },
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["decentralized_courts"],
+          "endorse": ["adat_courts"],
+          "stronglyOppose": ["secular_central_court", "revolutionary_tribunals"]
+        },
+        {
+          "category": "state_stance",
+          "endorse": ["neutral_state_stance"]
+        }
+      ]
+    },
+    "dehqon_agrarian_radical": {
+      "id": "dehqon_agrarian_radical",
+      "icon": "🌱",
+      "name": "Dehqon Agrarian Radical",
+      "nameRu": "Левый дехканский радикал",
+      "nameUz": "Söl dehqon radikali",
+      "description": "This dynamic left-wing peasant tendency demands communal land redistribution, partial monopolization, and cooperation with leftists.",
+      "descriptionRu": "Это левое крестьянское течение требует общинного передела земли, частичной монополизации и союза с левыми силами.",
+      "descriptionUz": "Uşbu söl dehqon oqimi jamoaviy yer taqsimoti, qisman davlat yakka-hokimligi va söl kuçlar bilan hamkorlikni talab qiladi.",
+      "stances": [
+        {
+          "category": "land_ownership",
+          "stronglyEndorse": ["communalism"],
+          "endorse": ["kolkhoz_system"],
+          "stronglyOppose": ["tenant_farmers", "mamlaka", "privatized_land"]
+        },
+        {
+          "category": "economy",
+          "endorse": ["partial_monopolization"],
+          "stronglyOppose": ["free_trade"]
+        },
+        {
+          "category": "bolshevism_stance",
+          "stronglyEndorse": ["tolerant_bolshevism"],
+          "endorse": ["socialist_bolshevism"],
+          "stronglyOppose": ["anti_communist"]
+        }
+      ]
+    },
+    "anarcho_populist": {
+      "id": "anarcho_populist",
+      "icon": "🔥",
+      "name": "Anarcho-Populist Jacquerie",
+      "nameRu": "Бунтарский народный анархизм",
+      "nameUz": "İnqilobiy xalq anarxizmi",
+      "description": "This rebellious peasant-anarchist tendency rejects formal courts and state levies in favor of popular justice, local militias, and communal land.",
+      "descriptionRu": "Это бунтарское крестьянско-анархистское течение отвергает формальные суды и поборы в пользу народной расправы, ополчения и общинной земли.",
+      "descriptionUz": "Uşbu isyonkor dehqon-anarxist oqim rasmiy sudlar va soliqlarni rad etib, xalq samosudi, mirşab dastalari va jamoaviy yerni yoqlaydi.",
+      "stances": [
+        {
+          "category": "judicial_system",
+          "stronglyEndorse": ["lynching_popular_justice"],
+          "endorse": ["decentralized_courts"],
+          "stronglyOppose": ["monarch_authority", "military_tribunals", "revolutionary_tribunals"]
+        },
+        {
+          "category": "army_mobilization",
+          "stronglyEndorse": ["militia"],
+          "stronglyOppose": ["imperial_mobilization"]
+        },
+        {
+          "category": "land_ownership",
+          "stronglyEndorse": ["communalism"],
+          "stronglyOppose": ["tenant_farmers", "mamlaka"]
+        },
+        {
+          "category": "national_liberation_war",
+          "stronglyEndorse": ["local_insubordination", "basmachi_action"]
+        }
+      ]
+    },
+    "left_jadid_reformist": {
+      "id": "left_jadid_reformist",
+      "icon": "📕",
+      "name": "Left-Jadid Reformist",
+      "nameRu": "Левый джадид-реформист",
+      "nameUz": "Söl jadid islohotçisi",
+      "description": "This left-leaning Jadid tendency favors partial state monopolization, secular education, recognition of the Tashkent Soviet, and cautious cooperation.",
+      "descriptionRu": "Это лево-джадидское течение выступает за частичную монополизацию, светское образование, признание Ташкентского Совета и осторожное сотрудничество.",
+      "descriptionUz": "Uşbu söl jadid oqimi qisman davlat yakka-hokimligi, dunyoviy ta’lim, Toşkent Şörosini tan oliş va ehtiyotkor hamkorlikni yoqlaydi.",
+      "stances": [
+        {
+          "category": "economy",
+          "stronglyEndorse": ["partial_monopolization"],
+          "oppose": ["free_trade"],
+          "stronglyOppose": ["war_communism"]
+        },
+        {
+          "category": "education",
+          "stronglyEndorse": ["secular_education"],
+          "stronglyOppose": ["religious_education", "atheist_education"]
+        },
+        {
+          "category": "state_stance",
+          "endorse": ["recognizes_tashkent_soviet", "part_of_russian_republic"]
+        },
+        {
+          "category": "bolshevism_stance",
+          "endorse": ["tolerant_bolshevism", "cautious_bolshevism"],
+          "oppose": ["anti_communist"]
+        }
+      ]
+    },
+    "war_communist": {
+      "id": "war_communist",
+      "icon": "⚙",
+      "name": "War Communist",
+      "nameRu": "Военный коммунист",
+      "nameUz": "Harbiy kommunist",
+      "description": "This radical Soviet faction demands War Communism, Kolkhoz collectivization, Red Terror, and total subordination to Red authority.",
+      "descriptionRu": "Эта радикальная советская фракция требует военного коммунизма, колхозов, красного террора и полного подчинения центральной красной власти.",
+      "descriptionUz": "Uşbu keskin Şöro oqimi harbiy kommunizm, kolxozlaşuv, Qizil terror va markaziy Qizil hokimiyatga töliq böysunişni talab qiladi.",
+      "stances": [
+        {
+          "category": "economy",
+          "stronglyEndorse": ["war_communism"],
+          "endorse": ["total_mobilization"],
+          "stronglyOppose": ["free_trade"]
+        },
+        {
+          "category": "land_ownership",
+          "stronglyEndorse": ["kolkhoz_system"],
+          "stronglyOppose": ["privatized_land", "tenant_farmers", "mamlaka"]
+        },
+        {
+          "category": "state_stance",
+          "stronglyEndorse": ["recognizes_red_authority"],
+          "stronglyOppose": ["part_of_russian_empire", "part_of_russian_republic"]
+        },
+        {
+          "category": "national_liberation_war",
+          "stronglyEndorse": ["red_terror"],
+          "stronglyOppose": ["basmachi_action", "ignore_war"]
+        }
+      ]
+    },
+    "colonial_supremacist": {
+      "id": "colonial_supremacist",
+      "icon": "💢",
+      "name": "Colonial Supremacist",
+      "nameRu": "Колониальный супрематист",
+      "nameUz": "Mustamlakaçi ustunlik tarafdori",
+      "description": "This radical White faction rejects any representation for Muslims and demands direct imperial rule and suppression of activists.",
+      "descriptionRu": "Эта радикальная белая фракция отвергает любое представительство мусульман и требует прямого имперского правления и подавления агитаторов.",
+      "descriptionUz": "Uşbu keskin oqlar oqimi musulmonlar vakilligini rad etib, töğridan-töğri imperiya hokimiyati va faollarni bostirişni talab qiladi.",
+      "stances": [
+        {
+          "category": "representation",
+          "stronglyEndorse": ["no_muslim_representation"],
+          "oppose": ["muslim_quota"],
+          "stronglyOppose": ["free_association", "muslims_only"]
+        },
+        {
+          "category": "state_stance",
+          "stronglyEndorse": ["part_of_russian_empire"],
+          "stronglyOppose": ["recognize_russian_republic", "recognizes_red_authority"]
+        },
+        {
+          "category": "army_mobilization",
+          "stronglyEndorse": ["imperial_mobilization"]
+        },
+        {
+          "category": "national_liberation_war",
+          "stronglyEndorse": ["suppress_activists"],
+          "stronglyOppose": ["basmachi_action"]
+        }
+      ]
+    },
+    "integral_pan_turkist": {
+      "id": "integral_pan_turkist",
+      "icon": "🌙",
+      "name": "Integral Pan-Turkist",
+      "nameRu": "Интегральный пантюркист",
+      "nameUz": "İntegral pantürkist",
+      "description": "This quasi-fascist nationalist tendency favors an Organic State, total mobilization, and alignment with the Triple Alliance.",
+      "descriptionRu": "Это квазифашистское националистическое течение выступает за органическое государство, тотальную мобилизацию и союз с Тройственным союзом.",
+      "descriptionUz": "Uşbu kvazifaşist millatçi oqim organik davlat, yalpi safarbarlik va Uçlar ittifoqi bilan yaqinlaşuvni yoqlaydi.",
+      "stances": [
+        {
+          "category": "economy",
+          "stronglyEndorse": ["organic_state"],
+          "endorse": ["total_mobilization"],
+          "stronglyOppose": ["war_communism", "free_trade"]
+        },
+        {
+          "category": "diplomatic_stance",
+          "stronglyEndorse": ["pro_triple_alliance"],
+          "stronglyOppose": ["pro_soviet", "pro_russia"]
+        },
+        {
+          "category": "national_liberation_war",
+          "stronglyEndorse": ["support_total_war"],
+          "endorse": ["basmachi_action"]
+        }
+      ]
+    }
+  },
+
+  "interestGroups": [
+    {
+      "id": "ulema",
+      "name": "Ulema",
+      "nameRu": "Улемы",
+      "nameUz": "Ulamolar",
+      "color": "#1E40AF",
+      "description": "Madrasah scholars, imams, qadis, and mosque elders defending Sharia courts, waqf endowments, and traditional Islamic law.",
+      "descriptionRu": "Богословы медресе, имамы, кадии и старейшины мечетей, отстаивающие шариатские суды, вакуфные владения и традиционные устои.",
+      "descriptionUz": "Madrasa mudarrislari, imomlar, qozilar va masjid oqsoqollari — şariat mahkamalari, vaqf mulklari va ota-bobo udumlarini himoya qiluvçilar.",
+      "ideologies": ["sharia_jurisprudence", "waqf_guardian", "ulemist_traditionalist"],
+      "support": {
+        "unity": 65,
+        "unrecognized": 18,
+        "basmach": 12,
+        "liberty": 5
+      }
+    },
+    {
+      "id": "intelligentsia",
+      "name": "Intelligentsia",
+      "nameRu": "Интеллигенция",
+      "nameUz": "Ziyolilar",
+      "color": "#D97706",
+      "description": "Jadid teachers, journalists, doctors, students, and national-reformist thinkers pushing modern schooling and constitutional autonomy.",
+      "descriptionRu": "Учителя-джадиды, журналисты, врачи, студенты и реформаторы, выступающие за новое образование и конституционную автономию.",
+      "descriptionUz": "Jadid muallimlari, muharrirlar, tabiblar, talabalar hamda yangi usul maktablari va qonuniy muxtoriyat tarafdori bölgan islohotçilar.",
+      "ideologies": ["jadid_constitutionalist", "left_jadid_reformist", "national_awakener"],
+      "support": {
+        "liberty": 52,
+        "alash": 22,
+        "civic": 14,
+        "unity": 7,
+        "green": 5
+      }
+    },
+    {
+      "id": "traders",
+      "name": "Traders",
+      "nameRu": "Торговцы",
+      "nameUz": "Savdogarlar",
+      "color": "#0D9488",
+      "description": "Bazaar merchants, caravan brokers, and shopkeepers in Kokand, Tashkent, Samarkand, and Bukhara dependent on open trade routes.",
+      "descriptionRu": "Базарные купцы, торговые посредники и лавочники Коканда, Ташкента, Самарканда и Бухары, зависящие от свободы торговли.",
+      "descriptionUz": "Qöqon, Toşkent, Samarqand va Buxoro bozorlaridagi savdogarlar, karvon dallollari va dökon egalari — oçiq savdo yöllaridan manfaatdor qatlam.",
+      "ideologies": ["bazaar_free_marketeer", "anti_levy", "aristocratic_republican"],
+      "support": {
+        "unity": 40,
+        "liberty": 38,
+        "unrecognized": 14,
+        "green": 5,
+        "basmach": 3
+      }
+    },
+    {
+      "id": "industrialists",
+      "name": "Industrialists",
+      "nameRu": "Промышленники",
+      "nameUz": "Sanoatçilar (sarmoyadorlar)",
+      "color": "#4F46E5",
+      "description": "Owners of cotton-ginning mills, oil presses, banks, and mining enterprises concentrated in Fergana and Tashkent.",
+      "descriptionRu": "Владельцы хлопкоочистительных и маслобойных заводов, банков и промыслов, сосредоточенных в Фергане и Ташкенте.",
+      "descriptionUz": "Farğona va Toşkentda joylaşgan paxta tozalash va yoğ zavodlari, banklar hamda kon korxonalari egalari.",
+      "ideologies": ["laissez_faire", "aristocratic_republican"],
+      "support": {
+        "liberty": 42,
+        "green": 32,
+        "unity": 18,
+        "unrecognized": 8
+      }
+    },
+    {
+      "id": "landowners",
+      "name": "Land Owners",
+      "nameRu": "Землевладельцы (баи)",
+      "nameUz": "Boylar",
+      "color": "#7C3AED",
+      "description": "Wealthy rural bays, orchard proprietors, and provincial notables safeguarding private estates and irrigation rights.",
+      "descriptionRu": "Крупные сельские баи, владельцы садов и местная знать, защищающие частное землевладение и права на воду.",
+      "descriptionUz": "Yirik qişloq boylari, boğ-roğ egalari va el-yurt oqsoqollari — xususiy yer mulki va suv taqsimoti huquqlarini himoya qiluvçilar.",
+      "ideologies": ["monarchist_loyalist", "aristocratic_republican", "waqf_guardian"],
+      "support": {
+        "unity": 46,
+        "unrecognized": 28,
+        "basmach": 14,
+        "liberty": 8,
+        "green": 4
+      }
+    },
+    {
+      "id": "dehqans",
+      "name": "Peasantry Dehqans",
+      "nameRu": "Дехкане",
+      "nameUz": "Dehqonlar",
+      "color": "#15803D",
+      "description": "Settled oasis farmers cultivating cotton and grain in Fergana, Zeravshan, and Syr Darya amid famine and wartime requisitioning.",
+      "descriptionRu": "Оседлые земледельцы оазисов Ферганы, Зеравшана и Сырдарьи, выращивающие хлопок и зерно в условиях голода и реквизиций.",
+      "descriptionUz": "Farğona, Zarafşon va Sirdaryo vohalarida paxta va ğalla yetiştiruvçi ötroq dehqonlar — oçarçilik va majburiy yiğimlardan eng köp qiynalayotgan köpçilik.",
+      "ideologies": ["kishlak_communalism", "anti_levy", "reactionary_dehqon"],
+      "support": {
+        "unity": 36,
+        "liberty": 30,
+        "basmach": 16,
+        "unrecognized": 12,
+        "civic": 6
+      }
+    },
+    {
+      "id": "nomads",
+      "name": "Nomads",
+      "nameRu": "Кочевники",
+      "nameUz": "Köçmançilar",
+      "color": "#C2410C",
+      "description": "Pastoral Kazakh, Kyrgyz, and Turkmen clans led by biys and manaps across the northern steppes, Semirechye, Alay, and Karakum.",
+      "descriptionRu": "Кочевые казахские, киргизские и туркменские роды во главе с биями и манапами в степях, Семиречье, Алае и Каракумах.",
+      "descriptionUz": "Şimoliy dashtlar, Yettisuv, Olay va Qoraqumda biy va manaplar boşçiligida chorva boquvçi qozoq, qirğiz va turkman uruğlari.",
+      "ideologies": ["adat_custom", "anti_colonization"],
+      "support": {
+        "unrecognized": 42,
+        "alash": 34,
+        "unity": 14,
+        "basmach": 6,
+        "liberty": 4
+      }
+    },
+    {
+      "id": "workers",
+      "name": "Workers",
+      "nameRu": "Рабочие",
+      "nameUz": "İşçilar",
+      "color": "#B91C1C",
+      "description": "Primarily European railwaymen, depot mechanics, oilfield hands, and garrison soldiers organized in urban Soviets.",
+      "descriptionRu": "Преимущественно европейские железнодорожники, рабочие депо, нефтяники и солдаты гарнизонов, объединённые в городские Советы.",
+      "descriptionUz": "Asosan şahar Şörolariga uyuşgan yevropalik temiryölçilar, depo ustalari, neftçilar va qal’a soldatlari.",
+      "ideologies": ["proletarian_egalitarian", "bolshevik_vanguard", "garrison_chauvinist"],
+      "support": {
+        "civic": 68,
+        "liberty": 14,
+        "green": 10,
+        "unity": 5,
+        "alash": 3
+      }
+    },
+    {
+      "id": "settlers",
+      "name": "Russian Settlers",
+      "nameRu": "Русские переселенцы",
+      "nameUz": "Rus köçmançilari",
+      "color": "#374151",
+      "description": "Slavic peasant colonists and Cossack stanitsas in Semirechye and Syr Darya defending lands allotted during imperial resettlement.",
+      "descriptionRu": "Славянские крестьяне-переселенцы и казачьи станицы Семиречья и Сырдарьи, отстаивающие земли, полученные при переселении.",
+      "descriptionUz": "Yettisuv va Sirdaryoda podşoh köçiriş siyosati davrida berilgan yerlarni himoya qilayotgan rus-ukrain köçmançi mujiklari va kazak stanitsalari.",
+      "ideologies": ["settler_tenure", "cossack_host_tradition", "russian_imperialist"],
+      "support": {
+        "civic": 48,
+        "green": 44,
+        "liberty": 5,
+        "unrecognized": 3
+      }
+    }
+  ],
   "parties": [
     {
       "id": "unity",
@@ -24,25 +1949,6 @@
       "descriptionUz": "1917-yilgi özgarishlar davrida «Şöroyi İslomiya»dan ajralib çiqqan Turkistondagi ijtimoiy-siyosiy uyuşma. U musulmon ulamolari, eski el-yurt kattalari hamda milliy boylar vakillarini birlaştirib, şariat qoidalari, ota-bobo udumlari va an’anaviy yer egaligini saqlab qolişni yoqlaydi."
     },
     {
-      "id": "civic",
-      "name": "Tashkent Soviet of Workers' and Soldiers' Deputies",
-      "nameRu": "Ташкентский Совет рабочих и солдатских депутатов",
-      "nameUz": "Toşkent İşçi va Soldat Deputatlari Şörosi",
-      "shortName": "TSWSD",
-      "shortNameRu": "ТСРиСД",
-      "shortNameUz": "TİSDŞ",
-      "color": "#C23B3B",
-      "ideology": "Bolshevism, Broad Socialism",
-      "ideologyRu": "Большевизм, широкий социализм",
-      "ideologyUz": "Bolşevizm, keng sotsializm",
-      "leader": "Fyodor Ivanovich Kolesov",
-      "leaderRu": "Фёдор Иванович Колесов",
-      "leaderUz": "Fyodor İvanoviç Kolesov",
-      "description": "The first Soviet in Turkestan was established during a workers' strike at the Central Asian Railway in Tashkent, forming the foundation of the Tashkent Soviet of Workers' and Soldiers' Deputies. Following its armed seizure of power in Tashkent in November 1917, it relies primarily on European railway workers and garrison soldiers while refusing to admit Muslim representatives into regional governance.",
-      "descriptionRu": "Первый Совет в Туркестане возник во время забастовки рабочих Среднеазиатской железной дороги в Ташкенте, положив начало Ташкентскому Совету рабочих и солдатских депутатов. После вооружённого захвата власти в Ташкенте в ноябре 1917 года опирается преимущественно на европейских железнодорожников и солдат гарнизонов, отказывая коренному населению в участии в управлении краем.",
-      "descriptionUz": "Turkistondagi ilk Şöro Toşkentda Örta Osiyo temiryöl işcilarining iş taşlaşi paytida tuzilib, Toşkent İşçi va Soldat Deputatlari Şörosiga asos böldi. 1917-yil noyabrida Toşkentda qurolli yöl bilan hokimiyatni egallagandan söng, asosan yevropalik temiryölcilar va qal’a soldatlariga tayanadi hamda yerli musulmon vakillarini ölka boşqaruviga yaqinlaştirmaydi."
-    },
-    {
       "id": "green",
       "name": "Turkestan Military Organization (Turkestan Union for the Struggle Against Bolshevism)",
       "nameRu": "Туркестанская военная организация (Туркестанский союз борьбы с большевизмом)",
@@ -60,6 +1966,25 @@
       "description": "Anti-Bolshevik officers, former tsarist officials, Cossack authorities, Constitutional Democrats, and Right Socialist Revolutionaries rallying against Soviet rule across Turkestan. Strongest in Cossack stanitsas and officer circles in Semirechye and Transcaspia, it seeks to restore imperial order and dismantle the Soviets.",
       "descriptionRu": "Антибольшевистские офицеры, бывшие царские чиновники, казачьи власти, кадеты и правые эсеры, объединяющиеся против советской власти по всему Туркестану. Наиболее влиятельны в казачьих станицах и офицерской среде Семиречья и Закаспия, стремясь восстановить прежний государственный порядок и упразднить Советы.",
       "descriptionUz": "Butun Turkiston böylab Şöro hokimiyatiga qarşi birlaşgan aksilbolşevik ofitserlar, sobiq podşoh amaldorlari, kazak boşliqlari, kadetlar va öng eserlardan iborat kuch. Yettisuv va Kaspiyortidagi kazak stanitsalari hamda harbiylar orasida eng kuchli bölib, avvalgi davlat tartibini tiklaş va Şörolarni tugatişga intiladi."
+    },
+    {
+      "id": "civic",
+      "name": "Tashkent Soviet of Workers' and Soldiers' Deputies",
+      "nameRu": "Ташкентский Совет рабочих и солдатских депутатов",
+      "nameUz": "Toşkent İşçi va Soldat Deputatlari Şörosi",
+      "shortName": "TSWSD",
+      "shortNameRu": "ТСРиСД",
+      "shortNameUz": "TİSDŞ",
+      "color": "#C23B3B",
+      "ideology": "Bolshevism, Broad Socialism",
+      "ideologyRu": "Большевизм, широкий социализм",
+      "ideologyUz": "Bolşevizm, keng sotsializm",
+      "leader": "Fyodor Ivanovich Kolesov",
+      "leaderRu": "Фёдор Иванович Колесов",
+      "leaderUz": "Fyodor İvanoviç Kolesov",
+      "description": "The first Soviet in Turkestan was established during a workers' strike at the Central Asian Railway in Tashkent, forming the foundation of the Tashkent Soviet of Workers' and Soldiers' Deputies. Following its armed seizure of power in Tashkent in November 1917, it relies primarily on European railway workers and garrison soldiers while refusing to admit Muslim representatives into regional governance.",
+      "descriptionRu": "Первый Совет в Туркестане возник во время забастовки рабочих Среднеазиатской железной дороги в Ташкенте, положив начало Ташкентскому Совету рабочих и солдатских депутатов. После вооружённого захвата власти в Ташкенте в ноябре 1917 года опирается преимущественно на европейских железнодорожников и солдат гарнизонов, отказывая коренному населению в участии в управлении краем.",
+      "descriptionUz": "Turkistondagi ilk Şöro Toşkentda Örta Osiyo temiryöl işcilarining iş taşlaşi paytida tuzilib, Toşkent İşçi va Soldat Deputatlari Şörosiga asos böldi. 1917-yil noyabrida Toşkentda qurolli yöl bilan hokimiyatni egallagandan söng, asosan yevropalik temiryölcilar va qal’a soldatlariga tayanadi hamda yerli musulmon vakillarini ölka boşqaruviga yaqinlaştirmaydi."
     },
     {
       "id": "liberty",
@@ -88,6 +2013,7 @@
       "shortName": "NR",
       "shortNameRu": "НП",
       "shortNameUz": "TO",
+      "nonVoting": true,
       "color": "#EFE8D5",
       "ideology": "Autonomism, Dynastic & Tribal Loyalism",
       "ideologyRu": "Автономизм, династический и родоплеменной лоялизм",
@@ -102,7 +2028,7 @@
     {
       "id": "basmach",
       "name": "Many Basmachi",
-      "nameRu": "Раличные Басмачи",
+      "nameRu": "Различные Басмачи",
       "nameUz": "Turli Bosmaçi Tödalari",
       "shortName": "B",
       "shortNameRu": "Б",
@@ -208,9 +2134,22 @@
       "capitalUz": "Xiva",
       "population": 650000,
       "nonVoting": true,
+      "seats": 4,
       "nonVotingType": "independent",
       "reason": "Independent state.",
+      "reasonRu": "Независимое государство.",
       "reasonUz": "Mustaqil davlat.",
+      "interestGroups": {
+        "ulema": 22,
+        "intelligentsia": 9,
+        "traders": 6,
+        "industrialists": 0,
+        "landowners": 28,
+        "dehqans": 12,
+        "nomads": 19,
+        "workers": 2,
+        "settlers": 2
+      },
       "facts": [
         "Russian protectorate state led by Asfandiyar Khan since 1910. We lay claim to its territory!",
         "The Majlis established in April 1917 under Young Khivan (Mladokhivintsy) pressure was overthrown later in the year by palace reactionaries and Yomud Turkmen tribal forces, splitting the Young Khivans between moderate constitutionalists and pro-Bolshevik exiles in Petro-Aleksandrovsk.",
@@ -246,9 +2185,22 @@
       "capitalUz": "Buxoro",
       "population": 2500000,
       "nonVoting": true,
+      "seats": 6,
       "nonVotingType": "independent",
       "reason": "Independent state.",
+      "reasonRu": "Независимое государство.",
       "reasonUz": "Mustaqil davlat.",
+      "interestGroups": {
+        "ulema": 28,
+        "intelligentsia": 5,
+        "traders": 7,
+        "industrialists": 2,
+        "landowners": 26,
+        "dehqans": 12,
+        "nomads": 10,
+        "workers": 5,
+        "settlers": 5
+      },
       "facts": [
         "Russian protectorate state led by Emir Sayyid Mir Muhammad Alim Khan since 1911. We lay claim to its territory!",
         "Following the violent suppression of the April 1917 reform demonstration, the Young Bukharans (Mladobukhartsy) split between moderate constitutional Jadids aligned with us and a radical left wing in Kagan preparing an armed uprising with the Tashkent Soviet.",
@@ -284,9 +2236,22 @@
       "capitalUz": "Tajan",
       "population": 63115,
       "nonVoting": true,
+      "seats": 2,
       "nonVotingType": "whites",
       "reason": "Occupied by Russian Army.",
+      "reasonRu": "Окупировано Российской Армией.",
       "reasonUz": "Rus qöşini tomonidan egallangan.",
+      "interestGroups": {
+        "ulema": 4,
+        "intelligentsia": 2,
+        "traders": 5,
+        "industrialists": 0,
+        "landowners": 4,
+        "dehqans": 3,
+        "nomads": 56,
+        "workers": 14,
+        "settlers": 12
+      },
       "facts": [
         "Part of Zakaspiyskaya Oblast, contested between uyezd Soviets, anti-Bolshevik officers, and Turkmen tribal leaders!",
         "The Karakum Desert and arid steppes cover most of the uyezd, concentrating the population into scattered oases along the Transcaspian Railway.",
@@ -319,9 +2284,22 @@
       "capitalUz": "Marv",
       "population": 150000,
       "nonVoting": true,
+      "seats": 2,
       "nonVotingType": "whites",
       "reason": "Occupied by Russian Army.",
+      "reasonRu": "Окупировано Российской Армией.",
       "reasonUz": "Rus qöşini tomonidan egallangan.",
+      "interestGroups": {
+        "ulema": 6,
+        "intelligentsia": 4,
+        "traders": 7,
+        "industrialists": 3,
+        "landowners": 5,
+        "dehqans": 5,
+        "nomads": 44,
+        "workers": 14,
+        "settlers": 12
+      },
       "facts": [
         "Part of Zakaspiyskaya Oblast, where the local Soviet and railway workers contest power with Turkmen tribal leaders and anti-Bolshevik officers!",
         "In the uyezd center of Merv (8,533 inhabitants), there are only 229 women for every thousand men.",
@@ -354,9 +2332,22 @@
       "capitalUz": "Asxobod",
       "population": 135000,
       "nonVoting": true,
+      "seats": 2,
       "nonVotingType": "whites",
       "reason": "Occupied by Russian Army.",
+      "reasonRu": "Окупировано Российской Армией.",
       "reasonUz": "Rus qöşini tomonidan egallangan.",
+      "interestGroups": {
+        "ulema": 4,
+        "intelligentsia": 6,
+        "traders": 7,
+        "industrialists": 5,
+        "landowners": 3,
+        "dehqans": 3,
+        "nomads": 24,
+        "workers": 26,
+        "settlers": 22
+      },
       "facts": [
         "Administrative center of Zakaspiyskaya Oblast; in early December 1917, the 4th Oblast Congress of Soviets proclaimed Soviet power in Askhabad while the Turkmen National Committee organized its own cavalry squadron.",
         "The town of Kyzyl-Arvat, located within the uyezd, houses the main railway workshops for the entire Transcaspian Railway.",
@@ -387,11 +2378,24 @@
       "capital": "Krasnovodsk",
       "capitalRu": "Красноводск",
       "capitalUz": "Krasnovodsk",
-      "population": 68000,
       "nonVoting": true,
+      "population": 68000,
+      "seats": 2,
       "nonVotingType": "whites",
       "reason": "Occupied by Russian Army.",
+      "reasonRu": "Окупировано Российской Армией.",
       "reasonUz": "Rus qöşini tomonidan egallangan.",
+      "interestGroups": {
+        "ulema": 3,
+        "intelligentsia": 4,
+        "traders": 4,
+        "industrialists": 6,
+        "landowners": 1,
+        "dehqans": 0,
+        "nomads": 32,
+        "workers": 32,
+        "settlers": 18
+      },
       "facts": [
         "Strategic Caspian port and western terminus of the Transcaspian Railway, contested by port and railway Soviets alongside anti-Bolshevik officers!",
         "Oil extraction on Cheleken Island and Caspian shipping made the uyezd a vital economic link to Baku and the Caucasus.",
@@ -422,11 +2426,24 @@
       "capital": "Fort-Aleksandrovsky",
       "capitalRu": "Форт-Александровский",
       "capitalUz": "Fort-Aleksandrovskiy",
-      "population": 82000,
       "nonVoting": true,
+      "population": 82000,
+      "seats": 2,
       "nonVotingType": "whites",
       "reason": "Occupied by Russian Army.",
+      "reasonRu": "Окупировано Российской Армией.",
       "reasonUz": "Rus qöşini tomonidan egallangan.",
+      "interestGroups": {
+        "ulema": 4,
+        "intelligentsia": 2,
+        "traders": 4,
+        "industrialists": 0,
+        "landowners": 1,
+        "dehqans": 0,
+        "nomads": 66,
+        "workers": 10,
+        "settlers": 13
+      },
       "facts": [
         "Part of Zakaspiyskaya Oblast, contested between the local Soviet in Fort-Aleksandrovsky, anti-Bolshevik officers, and nomadic Adai Kazakh and Turkmen clans!",
         "Fort-Aleksandrovsky is under the authority of the Mangyshlak Uyezd Soviet of Soldiers', Workers', and Peasants' Deputies.",
@@ -447,7 +2464,8 @@
         "civic": 9.0,
         "green": 27.0,
         "liberty": 4.0,
-        "unrecognized": 22.0
+        "unrecognized": 15.0,
+        "alash": 7.0
       }
     },
     "Kazalinsk": {
@@ -457,11 +2475,24 @@
       "capital": "Kazalinsk",
       "capitalRu": "Казалинск",
       "capitalUz": "Qazali",
-      "population": 180000,
       "nonVoting": true,
+      "population": 180000,
+      "seats": 3,
       "nonVotingType": "reds",
       "reason": "Soviet Control.",
+      "reasonRu": "Под контролем советов.",
       "reasonUz": "Şörolar qöl ostida.",
+      "interestGroups": {
+        "ulema": 5,
+        "intelligentsia": 3,
+        "traders": 5,
+        "industrialists": 0,
+        "landowners": 2,
+        "dehqans": 3,
+        "nomads": 50,
+        "workers": 16,
+        "settlers": 16
+      },
       "facts": [
         "Intense political struggle between Alash Orda committees, the local railway Soviet, and our supporters!",
         "Since the 1910s, commercial fishing along the uyezd's Aral Sea coast has experienced a major boom.",
@@ -482,7 +2513,8 @@
         "civic": 31.0,
         "green": 12.0,
         "liberty": 14.0,
-        "unrecognized": 30.0
+        "alash": 23.0,
+        "unrecognized": 7.0
       }
     },
     "Perovsk": {
@@ -492,11 +2524,24 @@
       "capital": "Perovsk",
       "capitalRu": "Перовск",
       "capitalUz": "Perovsk",
-      "population": 160000,
       "nonVoting": true,
+      "population": 160000,
+      "seats": 3,
       "nonVotingType": "reds",
       "reason": "Soviet Control.",
+      "reasonRu": "Под контролем советов.",
       "reasonUz": "Şörolar qöl ostida.",
+      "interestGroups": {
+        "ulema": 5,
+        "intelligentsia": 4,
+        "traders": 5,
+        "industrialists": 0,
+        "landowners": 2,
+        "dehqans": 3,
+        "nomads": 43,
+        "workers": 22,
+        "settlers": 16
+      },
       "facts": [
         "The local Soviet controls the city and railway corridor!",
         "Thanks to a major railway depot, workshops, and revolutionary-minded workers and garrison soldiers, Soviet power was established in Perovsk very early — on October 30 (November 12), 1917, almost simultaneously with Petrograd and Tashkent.",
@@ -513,11 +2558,11 @@
         "Orenburg–Toşkent temiryöli orqali qizil otryadlarga ta’minot yetkazib berilmoqda, ovul va volostlar esa Alaş Örda hamda biz tomonga moyil."
       ],
       "results": {
-        "unity": 21.0,
+        "alash": 21.0,
         "civic": 45.0,
-        "green": 12.0,
+        "green": 10.0,
         "liberty": 12.0,
-        "unrecognized": 10.0
+        "unity": 12.0
       }
     },
     "Amu-Darya": {
@@ -528,10 +2573,23 @@
       "capitalRu": "Петро-Александровск",
       "capitalUz": "Petro-Aleksandrovsk",
       "population": 220000,
+      "seats": 3,
       "nonVoting": true,
       "nonVotingType": "independent",
       "reason": "Isolated.",
+      "reasonRu": "Изолирован.",
       "reasonUz": "Uzilib qolgan hudud.",
+      "interestGroups": {
+        "ulema": 10,
+        "intelligentsia": 3,
+        "traders": 6,
+        "industrialists": 0,
+        "landowners": 12,
+        "dehqans": 8,
+        "nomads": 38,
+        "workers": 6,
+        "settlers": 17
+      },
       "facts": [
         "Local Soviets seized power in Petro-Aleksandrovsk in December 1917 while Khivan and Yomud forces contest the borderlands!",
         "The department was cut off from the rest of Syr Darya Oblast by the Kyzylkum and Karakum deserts, leaving the Amu Darya River as its only reliable transport artery.",
@@ -563,6 +2621,18 @@
       "capitalRu": "Чимкент",
       "capitalUz": "Çimkent",
       "population": 340000,
+      "seats": 4,
+      "interestGroups": {
+        "ulema": 24,
+        "intelligentsia": 4,
+        "traders": 9,
+        "industrialists": 3,
+        "landowners": 15,
+        "dehqans": 14,
+        "nomads": 8,
+        "workers": 9,
+        "settlers": 14
+      },
       "facts": [
         "Local Soviets occupy Chimkent and the railway; Alash Orda and our committees contest the rest of the region!",
         "A region with two major urban centers — Chimkent and Turkestan. Chimkent was home to the world's only major pharmaceutical plant producing santonin, an essential anthelmintic medicine.",
@@ -583,7 +2653,7 @@
         "civic": 22.0,
         "green": 12.0,
         "liberty": 21.0,
-        "unrecognized": 23.0
+        "alash": 23.0
       }
     },
     "Aulie-Ata": {
@@ -594,6 +2664,18 @@
       "capitalRu": "Аулие-Ата",
       "capitalUz": "Avliyoota",
       "population": 330000,
+      "seats": 4,
+      "interestGroups": {
+        "ulema": 6,
+        "intelligentsia": 4,
+        "traders": 6,
+        "industrialists": 0,
+        "landowners": 5,
+        "dehqans": 6,
+        "nomads": 39,
+        "workers": 10,
+        "settlers": 24
+      },
       "facts": [
         "Local Soviets occupy Aulie-Ata; Alash Orda and our forces contest the surrounding countryside!",
         "Mass peasant resettlement from European Russia in the 1900s–1910s created an acute shortage of arable and pasture land in the foothills. Amid drought and devastation, a fierce struggle broke out between the Aulie-Ata Soviet and local committees of Alash Orda.",
@@ -614,7 +2696,7 @@
         "civic": 31.0,
         "green": 12.0,
         "liberty": 16.0,
-        "unrecognized": 27.0
+        "alash": 27.0
       }
     },
     "Tashkent": {
@@ -625,6 +2707,18 @@
       "capitalRu": "Ташкент",
       "capitalUz": "Toşkent",
       "population": 6500000,
+      "seats": 6,
+      "interestGroups": {
+        "ulema": 17,
+        "intelligentsia": 8,
+        "traders": 7,
+        "industrialists": 9,
+        "landowners": 5,
+        "dehqans": 7,
+        "nomads": 4,
+        "workers": 25,
+        "settlers": 18
+      },
       "facts": [
         "New Tashkent is under the firm control of the Tashkent Soviet, while Old Tashkent and the surrounding uyezd are controlled by us.",
         "In December 1917, a rally of many thousands in Tashkent supporting our Kokand Autonomy ended with Red Guards opening fire on the demonstrators, pushing the region toward open armed confrontation.",
@@ -659,6 +2753,18 @@
       "capitalRu": "Джизак",
       "capitalUz": "Jizzax",
       "population": 240000,
+      "seats": 3,
+      "interestGroups": {
+        "ulema": 22,
+        "intelligentsia": 4,
+        "traders": 8,
+        "industrialists": 1,
+        "landowners": 18,
+        "dehqans": 20,
+        "nomads": 10,
+        "workers": 7,
+        "settlers": 10
+      },
       "facts": [
         "New Jizzak is under the authority of the local Soviet, while we control most of the uyezd.",
         "In 1916, Jizzak Uyezd became the center of the fiercest armed uprising against the tsarist mobilization decree. Rebels led by Nazir-Khoja and Abdurakhman Jevachi killed the uyezd commandant, burned railway stations, dismantled 65 versts of Central Asian Railway track, and held Old Jizzak for several days.",
@@ -693,6 +2799,18 @@
       "capitalRu": "Каттакурган",
       "capitalUz": "Kattaqörğon",
       "population": 135000,
+      "seats": 2,
+      "interestGroups": {
+        "ulema": 24,
+        "intelligentsia": 5,
+        "traders": 10,
+        "industrialists": 3,
+        "landowners": 21,
+        "dehqans": 21,
+        "nomads": 5,
+        "workers": 6,
+        "settlers": 5
+      },
       "facts": [
         "The railway station and garrison in Katta-Kurgan are contested by the local Soviet, while Old Katta-Kurgan and the surrounding kishlaks are controlled by us.",
         "The uyezd was famous for intensive irrigated agriculture in the Zeravshan Valley supported by large canals (aryks). Its coat of arms, approved shortly before the war, depicted three silver tobacco plants.",
@@ -727,6 +2845,18 @@
       "capitalRu": "Самарканд",
       "capitalUz": "Samarqand",
       "population": 380000,
+      "seats": 4,
+      "interestGroups": {
+        "ulema": 21,
+        "intelligentsia": 10,
+        "traders": 10,
+        "industrialists": 7,
+        "landowners": 12,
+        "dehqans": 14,
+        "nomads": 3,
+        "workers": 13,
+        "settlers": 10
+      },
       "facts": [
         "Samarkand and the railway are under the authority of the local Soviet, while we control most of the uyezd.",
         "Unlike in Tashkent, where four days of street fighting raged in November 1917, power in Samarkand passed to the Samarkand Soviet of Workers' and Soldiers' Deputies almost bloodlessly with the backing of local garrison soldiers and railway workers.",
@@ -761,6 +2891,18 @@
       "capitalRu": "Ходжент",
       "capitalUz": "Xöjand",
       "population": 220000,
+      "seats": 2,
+      "interestGroups": {
+        "ulema": 22,
+        "intelligentsia": 7,
+        "traders": 10,
+        "industrialists": 5,
+        "landowners": 15,
+        "dehqans": 21,
+        "nomads": 4,
+        "workers": 11,
+        "settlers": 5
+      },
       "facts": [
         "Khojent and the railway are under the authority of the local Soviet, while local Muslim committees and partisans control most of the uyezd.",
         "It was in Khojent in 1916 that the very first mass uprising in Turkestan broke out against the tsarist decree mobilizing locals for rear-line labor. Thousands of residents from the city and surrounding kishlaks marched on police headquarters demanding the destruction of the conscription lists.",
@@ -787,7 +2929,7 @@
         "unrecognized": 2.5
       }
     },
-    "Kokand": {
+"Kokand": {
       "name": "Kokand Uyezd",
       "nameRu": "Кокандский уезд",
       "nameUz": "Qöqon uyezdi",
@@ -795,6 +2937,18 @@
       "capitalRu": "Коканд",
       "capitalUz": "Qöqon",
       "population": 480000,
+      "seats": 6,
+      "interestGroups": {
+        "ulema": 19,
+        "intelligentsia": 10,
+        "traders": 10,
+        "industrialists": 12,
+        "landowners": 13,
+        "dehqans": 18,
+        "nomads": 4,
+        "workers": 9,
+        "settlers": 5
+      },
       "facts": [
         "Our capital, completely under our control.",
         "Kokand was known as the 'Central Asian Manchester' and the 'banking capital' of the region, housing branches of major Russian banks, a cotton exchange, and dozens of cotton-ginning and oil-pressing mills.",
@@ -829,10 +2983,23 @@
       "capitalRu": "Хорог",
       "capitalUz": "Xoruğ",
       "population": 30000,
+      "seats": 2,
       "nonVoting": true,
       "nonVotingType": "reds",
       "reason": "Soviet Control.",
+      "reasonRu": "Под контролем советов.",
       "reasonUz": "Şörolar qöl ostida.",
+      "interestGroups": {
+        "ulema": 22,
+        "intelligentsia": 1,
+        "traders": 3,
+        "industrialists": 0,
+        "landowners": 5,
+        "dehqans": 18,
+        "nomads": 36,
+        "workers": 0,
+        "settlers": 15
+      },
       "facts": [
         "Under the control of the Soldiers' Soviet of the Pamir Detachment.",
         "On December 5 (18), 1917, the soldiers' committee of the Pamir Detachment, together with local volost committees, resolved to abolish the commissariat of the Provisional Government.",
@@ -864,6 +3031,18 @@
       "capitalRu": "Ош",
       "capitalUz": "Öş",
       "population": 210000,
+      "seats": 3,
+      "interestGroups": {
+        "ulema": 16,
+        "intelligentsia": 4,
+        "traders": 7,
+        "industrialists": 2,
+        "landowners": 14,
+        "dehqans": 10,
+        "nomads": 38,
+        "workers": 4,
+        "settlers": 5
+      },
       "facts": [
         "We control Old Osh, Uzgen, and all settled communities, while a local Soviet has risen in New Osh. Mountainous areas remain under the control of the Biys.",
         "Due to the lack of an industrial proletariat and a railway, power in the uyezd passed to the Soviets later than in most other districts. The Osh Soviet relied on local garrison soldiers and Russian peasant settlers.",
@@ -898,6 +3077,18 @@
       "capitalRu": "Скобелев",
       "capitalUz": "Skobelev",
       "population": 430000,
+      "seats": 5,
+      "interestGroups": {
+        "ulema": 19,
+        "intelligentsia": 8,
+        "traders": 9,
+        "industrialists": 7,
+        "landowners": 13,
+        "dehqans": 19,
+        "nomads": 7,
+        "workers": 10,
+        "settlers": 8
+      },
       "facts": [
         "We control the entire uyezd except for Skobelev (New Margelan), where a Russian Soviet has risen. Workers' settlements side with the Soviet, while all kishlaks side with us.",
         "In the early 20th century, rich oil deposits were discovered in the foothills near the kishlak of Chimion, and in 1907 the region's first oil refinery and pipeline were built near Vannovskaya station (now Altyaryk).",
@@ -929,6 +3120,18 @@
       "capitalRu": "Наманган",
       "capitalUz": "Namangan",
       "population": 450000,
+      "seats": 5,
+      "interestGroups": {
+        "ulema": 22,
+        "intelligentsia": 6,
+        "traders": 9,
+        "industrialists": 6,
+        "landowners": 16,
+        "dehqans": 21,
+        "nomads": 9,
+        "workers": 7,
+        "settlers": 4
+      },
       "facts": [
         "We control the Old City and surrounding kishlaks, while workers and soldiers in New Namangan side with the local Soviet.",
         "Rallies of many thousands took place in Namangan, establishing organs of autonomy and national militia detachments. Even after the Soviet of Workers' and Soldiers' Deputies seized New Namangan and the fortress in December 1917, the Old City remains firmly under our control.",
@@ -963,6 +3166,18 @@
       "capitalRu": "Андижан",
       "capitalUz": "Andijon",
       "population": 470000,
+      "seats": 5,
+      "interestGroups": {
+        "ulema": 20,
+        "intelligentsia": 7,
+        "traders": 9,
+        "industrialists": 8,
+        "landowners": 13,
+        "dehqans": 20,
+        "nomads": 8,
+        "workers": 9,
+        "settlers": 6
+      },
       "facts": [
         "We control the entire uyezd except for New Andijan, where a Russian Soviet has risen. Workers' settlements side with the Soviet, while all kishlaks side with us.",
         "Terminus of the Central Asian Railway and a major industrial hub.",
@@ -997,10 +3212,23 @@
       "capitalRu": "Пишпек",
       "capitalUz": "Pişpek",
       "population": 300000,
+      "seats": 3,
       "nonVoting": true,
-      "nonVotingType": "Indeoendent",
+      "nonVotingType": "Independent",
       "reason": "The city doesn't recognize any government, what a mess.",
+      "reasonRu": "Город не признает никакую власть, ну и бардак.",
       "reasonUz": "Şahar heç bir hukumatni tan olmayapti, töliq boşivuzdoqlik.",
+      "interestGroups": {
+        "ulema": 4,
+        "intelligentsia": 5,
+        "traders": 4,
+        "industrialists": 1,
+        "landowners": 3,
+        "dehqans": 3,
+        "nomads": 42,
+        "workers": 6,
+        "settlers": 32
+      },
       "facts": [
         "Pishpek Uyezd is deeply fractured without central authority: its Duma recognizes neither us nor Soviet power, while Alash Orda, peasant settler Soviets, and our supporters divide the countryside.",
         "In the summer and autumn of 1916, Pishpek Uyezd saw a fierce armed uprising by Kyrgyz and Kazakhs against rear-line labor mobilization and the mass seizure of land for settler plots. Throughout 1917, surviving refugees returned from China without livestock or property, triggering acute land clashes with armed peasant settlers.",
@@ -1018,10 +3246,11 @@
       ],
       "results": {
         "unity": 16.0,
-        "civic": 24.0,
-        "green": 26.0,
+        "civic": 20.0,
+        "green": 22.0,
         "liberty": 10.0,
-        "unrecognized": 24.0
+        "unrecognized": 19.0,
+        "alash": 13.0
       }
     },
     "Przhevalsk": {
@@ -1032,6 +3261,18 @@
       "capitalRu": "Пржевальск",
       "capitalUz": "Prjevalsk",
       "population": 130000,
+      "seats": 2,
+      "interestGroups": {
+        "ulema": 3,
+        "intelligentsia": 3,
+        "traders": 4,
+        "industrialists": 0,
+        "landowners": 3,
+        "dehqans": 2,
+        "nomads": 48,
+        "workers": 4,
+        "settlers": 33
+      },
       "facts": [
         "Isolated and divided between armed Russian peasant settler committees and Alash Orda authorities, with limited direct ties to us.",
         "In the summer of 1916, a fierce uprising erupted here, marked by mutual pogroms, the deaths of hundreds of peasant settlers, and brutal punitive military expeditions.",
@@ -1039,7 +3280,7 @@
       ],
       "factsRu": [
         "Изолированный уезд, разделённый между вооружёнными комитетами русских крестьян-переселенцев и властями Алаш-Орды, при ограниченных прямых связях с нами.",
-        "Летом 1916 года здесь вспыхнуло ожесточённое восстание, сопровождавшееся взаимными погромами, гибелью сотен крестьян-переселенцев и жестокими карательными экспедициями войск.",
+        "Летом 1916 года здесь вспыхнуло ожесточённого восстание, сопровождавшееся взаимными погромами, гибелью сотен крестьян-переселенцев и жестокими карательными экспедициями войск.",
         "Переселенцы поддерживают местные Советы ради защиты занятых земель, тогда как киргизские лидеры всё больше ориентируются на Алаш-Орду."
       ],
       "factsUz": [
@@ -1063,10 +3304,23 @@
       "capitalRu": "Верный",
       "capitalUz": "Verniy",
       "population": 300000,
+      "seats": 4,
       "nonVoting": true,
       "nonVotingType": "alash",
       "reason": "Alash controls most of the region.",
+      "reasonRu": "Алаш контролирует большую часть региона.",
       "reasonUz": "Hududning katta qismini «Alaş» nazorat qilmoqda.",
+      "interestGroups": {
+        "ulema": 4,
+        "intelligentsia": 12,
+        "traders": 4,
+        "industrialists": 4,
+        "landowners": 5,
+        "dehqans": 4,
+        "nomads": 20,
+        "workers": 14,
+        "settlers": 35
+      },
       "facts": [
         "Under the control of the Semirechye Cossack Host and Alash Orda coalition. We lay claim to it.",
         "Immediately after the October Revolution, the Host Government of the Semirechye Cossack Host — backed by officers, Provisional Government bodies, and the regional committee of the Alash party — dispersed the pro-Bolshevik Soviet, declared martial law in Verniy, and established authority over the uyezd.",
@@ -1087,7 +3341,7 @@
         "civic": 9.0,
         "green": 39.0,
         "liberty": 13.0,
-        "unrecognized": 31.0
+        "alash": 31.0
       }
     },
     "Dzharkent": {
@@ -1098,10 +3352,23 @@
       "capitalRu": "Джаркент",
       "capitalUz": "Jarkent",
       "population": 115000,
+      "seats": 3,
       "nonVoting": true,
       "nonVotingType": "alash",
       "reason": "Alash controls most of the region.",
+      "reasonRu": "Алаш контролирует большую часть региона.",
       "reasonUz": "Hududning katta qismini «Alaş» nazorat qilmoqda.",
+      "interestGroups": {
+        "ulema": 7,
+        "intelligentsia": 4,
+        "traders": 8,
+        "industrialists": 0,
+        "landowners": 6,
+        "dehqans": 11,
+        "nomads": 35,
+        "workers": 4,
+        "settlers": 25
+      },
       "facts": [
         "Contested by the Semirechye Cossack Host, local Alash committees, and the Dzharkent Soviet; we lay claim to the uyezd.",
         "Bordering China's Ili (Kulja) region, the uyezd held the largest concentration of Ili Uyghurs (Taranchis) and Dungans in Semirechye, alongside Kazakh clans (chiefly Suan and Alban) and Semirechye Cossack stanitsas.",
@@ -1121,11 +3388,12 @@
         "Qişloq joylar va çegara ötiş yöllarini Alaş Örda hamda Yettisuv kazaklari nazorat qilmoqda, bizga bölgan tayanç esa cheklangan."
       ],
       "results": {
-        "unity": 12.0,
-        "civic": 19.0,
-        "green": 31.0,
-        "liberty": 12.0,
-        "unrecognized": 26.0
+        "unity": 10.0,
+        "civic": 10.0,
+        "green": 21.0,
+        "liberty": 9.0,
+        "alash": 23.0,
+        "unrecognized": 20.0
       }
     },
     "Kopal": {
@@ -1136,10 +3404,23 @@
       "capitalRu": "Копал",
       "capitalUz": "Qopal",
       "population": 195000,
+      "seats": 3,
       "nonVoting": true,
       "nonVotingType": "alash",
       "reason": "Alash controls most of the region.",
+      "reasonRu": "Алаш контролирует большую часть региона.",
       "reasonUz": "Hududning katta qismini «Alaş» nazorat qilmoqda.",
+      "interestGroups": {
+        "ulema": 3,
+        "intelligentsia": 3,
+        "traders": 4,
+        "industrialists": 0,
+        "landowners": 3,
+        "dehqans": 2,
+        "nomads": 45,
+        "workers": 4,
+        "settlers": 36
+      },
       "facts": [
         "Under the authority of the Alash-Cossack coalition and local self-government, though a Uyezd Congress of Soviets convened in November 1917. We lay claim to it.",
         "Stretching from Lake Balkhash to the Dzungarian Alatau, the uyezd was overwhelmingly pastoral Kazakh (over 90% in the 1897 census), interspersed with Semirechye Cossack stanitsas and peasant settler villages.",
@@ -1147,7 +3428,7 @@
         "Alash Orda and Semirechye Cossacks hold dominant influence across the uyezd."
       ],
       "factsRu": [
-        "Находится под властью коалиции Алаш-Орды и казачества и органов местного самоуправления, хотя в ноябре 1917 года здесь собрался уездный съезд Советов. Мы предъявляем права на уезд.",
+        "Находится под властью коалиции Алаш-Орды и казачества и органов местного самоуправления, хотя в ноябре 1917 года здесь собрался уездный съезд Советов. Мы предъем права на уезд.",
         "Простираясь от озера Балхаш до Джунгарского Алатау, уезд был преимущественно казахским скотоводческим (свыше 90% по переписи 1897 года) с вкраплениями станиц Семиреченского казачьего войска и переселенческих крестьянских сёл.",
         "В сентябре 1916 года вдоль реки Вежи происходили вооружённые столкновения казахских повстанцев с царскими карательными отрядами, а в ноябре — декабре 1917 года местные делегаты организовали комитеты «Алаш» и избирательные комиссии по выборам во Всероссийское Учредительное собрание.",
         "Алаш-Орда и семиреченские казаки обладают преобладающим влиянием по всему уезду."
@@ -1161,9 +3442,9 @@
       "results": {
         "unity": 9.0,
         "civic": 17.0,
-        "green": 32.0,
+        "green": 28.0,
         "liberty": 10.0,
-        "unrecognized": 32.0
+        "alash": 36.0
       }
     },
     "Lepsinsk": {
@@ -1174,10 +3455,23 @@
       "capitalRu": "Лепсинск",
       "capitalUz": "Lepsinsk",
       "population": 235000,
+      "seats": 3,
       "nonVoting": true,
       "nonVotingType": "alash",
       "reason": "Alash controls most of the region.",
+      "reasonRu": "Алаш контролирует большую часть региона.",
       "reasonUz": "Hududning katta qismini «Alaş» nazorat qilmoqda.",
+      "interestGroups": {
+        "ulema": 3,
+        "intelligentsia": 3,
+        "traders": 4,
+        "industrialists": 0,
+        "landowners": 3,
+        "dehqans": 2,
+        "nomads": 39,
+        "workers": 5,
+        "settlers": 41
+      },
       "facts": [
         "Contested between the Alash-Cossack coalition, peasant settler committees, and pro-Soviet frontline returnees; we lay claim to it.",
         "Between 1906 and 1916, Stolypin agrarian resettlement brought large numbers of Ukrainian and Russian peasants into the uyezd, establishing 17 new settlements alongside older Cossack stanitsas in Lepsinsk and Sergiopol.",
@@ -1201,7 +3495,7 @@
         "civic": 25.0,
         "green": 31.0,
         "liberty": 9.0,
-        "unrecognized": 27.0
+        "alash": 27.0
       }
     }
   },
@@ -1303,5 +3597,18 @@
       "contentUz": "QÖQON — 1917-yil dekabr oxiriga kelib Farğona vodiysida ğalla zaxiralari nihoyatda ozayib ketdi: ataman Aleksandr Dutovning Orenburg kazaklari Yevropa Rusiyasidan keladigan temiryöl qatnovini kesib qöygan, bolşevik Şörolar esa Sirdaryo yölining Perovsk va Qazalidagi asosiy bekatlarini egallab turibdi.\n\nÖlkaning ön yillar davomida faqat paxta yetiştirişga ixtisoslaştırilişi Qöqon, Skobelev, Namangan va Andijonni şimoldan keltiriladigan buğdoyga qaram qilib qöygan edi. Qiş kirişi bilan şahar dumalari va Muvaqqat Hukumatimiz zudlik bilan Samarqand hamda Jizzaxdan ğalla keltiriş choralarini körmoqda.\n\nŞu bilan birga, Toşkent Şörosi muxtoriyatimizni mablağ va oziq-ovqatdan qisiş maqsadida Farğonaga yuk taşișni cheklashda davom etmoqda."
     }
   ],
-  "sampleComments": []
+  "feedPictures": [
+    "./images/photo1.jpg",
+    "./images/photo2.jpg",
+    "./images/photo3.jpg",
+    "./images/photo4.jpg",
+    "./images/boss1.png",
+    "./images/focus1.png",
+    "./images/focus2.png",
+    "./images/focus3.png",
+    "./images/temir.png",
+    "./images/temir2.png",
+    "./images/temir3.png",
+    "./images/tokaev.png"
+  ]
 }

@@ -3,27 +3,20 @@
 const state = {
   data: null,
   selectedStateId: null,
+igIdeologyOverrides: {},
+cloutScope: 'controlled',
   displayedNews: []
 };
 
 // 1. Track active language in state (defaults to saved choice or 'en')
 state.lang = localStorage.getItem('siteLang') || 'en';
 
-// 2. Helper to pick localized field with automatic English fallback
-// Example: tField(site, 'siteTitle') checks site.siteTitleRu / site.siteTitleUz -> falls back to site.siteTitle
-function tField(obj, key) {
-  if (!obj) return '';
-  if (state.lang === 'ru' && obj[`${key}Ru`]) return obj[`${key}Ru`];
-  if (state.lang === 'uz' && obj[`${key}Uz`]) return obj[`${key}Uz`];
-  return obj[key] || '';
-}
-
 // 3. Wire up the EN / RU / UZ buttons and re-render active views
 function initLanguageSwitch() {
   const buttons = document.querySelectorAll('.lang-btn[data-lang]');
   if (!buttons.length) return;
 
-const syncButtons = () => {
+  const syncButtons = () => {
     buttons.forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.lang === state.lang);
     });
@@ -57,17 +50,58 @@ function applyLanguageUpdates() {
   renderSiteMeta();
   initMap();
   renderLegend();
+  
   renderStateChips();
   if (state.selectedStateId && state.data?.states?.[state.selectedStateId]) {
     renderStateDetails(state.data.states[state.selectedStateId]);
   }
+renderParliament();
   renderParties();
+  renderInterestGroups();
   renderNews(false, false);
   renderComments();
+  
 }
 
 const UI_STRINGS = {
   en: {
+    scopeControlled: 'Controlled',
+    scopeGlobal: 'Global',
+    overallCloutLabelControlled: 'Controlled Territories Clout',
+    overallCloutLabelGlobal: 'Global Turkestan Clout',
+    regionsCounted: '{count} regions',
+    navPopulation: 'Population',
+    interestGroupsEyebrow: 'Population & Social Strata',
+    interestGroupsHeading: 'Population & Interest Groups',
+    interestGroupsSubtitle: 'Distribution of political clout across Turkestan and the ideologies defining each social stratum.',
+    avgClout: '{pct}% Clout',
+    partyAllegiance: 'Party Allegiance',
+    politicalInfluence: 'Political Influence',
+    clickForMoreInfo: 'Click for more info',
+    ideologyTag: 'Ideology',
+    ideologiesLabel: 'Ideologies',
+    stanceOn: 'Stance on {category}',
+    stronglyEndorse: 'Strongly Endorse',
+    endorse: 'Endorse',
+    neutralTowards: 'Neutral towards',
+    oppose: 'Oppose',
+    stronglyOppose: 'Strongly Oppose',
+    heldByGroups: 'Held by Interest Groups',
+    navParliament: 'Parliament',
+    parliamentEyebrow: 'Legislature',
+    parliamentHeading: 'Parliament composition',
+    parliamentSubtitle: 'Each region awards its voting power to its leading party.',
+    totalSeats: '{count} total seats',
+    majorityNeeded: '{count} for majority',
+    seatsShare: '{seats} seats ({pct}%)',
+    regionsWonCount: '{count} regions',
+    partiesEyebrow: 'The contenders',
+    partiesHeading: 'Political parties',
+    partiesSubtitle: 'Who they are, who leads them and where they are strongest.',
+    representedHeading: 'Represented in parliament',
+    unrepresentedHeading: 'Unrepresented',
+    representedPartiesHeading: 'Represented in Parliament',
+    unrepresentedPartiesHeading: 'Unrepresented',
     datelineEdition: 'Politics · Elections · Analysis',
     navMap: 'Map',
     navParties: 'Parties',
@@ -95,9 +129,6 @@ const UI_STRINGS = {
     noReasonSpecified: 'No reason specified.',
     leadsBy: '{party} leads by {margin} pts',
     leadsWith: '{party} leads with {pct}%',
-    partiesEyebrow: 'The contenders',
-    partiesHeading: 'Political parties',
-    partiesSubtitle: 'Who they are, who leads them and where they are strongest.',
     leader: 'Leader',
     ideology: 'Ideology',
     strongholds: 'Strongholds',
@@ -122,6 +153,43 @@ const UI_STRINGS = {
     close: 'Close'
   },
   ru: {
+    scopeControlled: 'Под контролем',
+    scopeGlobal: 'Весь Туркестан',
+    overallCloutLabelControlled: 'Влияние в подконтрольных уездах',
+    overallCloutLabelGlobal: 'Общее влияние по всему Туркестану',
+    regionsCounted: '{count} уездов',
+    navPopulation: 'Население',
+    interestGroupsEyebrow: 'Население и социальные слои',
+    interestGroupsHeading: 'Население и группы интересов',
+    interestGroupsSubtitle: 'Распределение политического влияния в Туркестане и идеологии каждого социального слоя.',
+    avgClout: '{pct}% влияния',
+    partyAllegiance: 'Партийные симпатии',
+    politicalInfluence: 'Политическое влияние',
+    clickForMoreInfo: 'Нажмите для подробностей',
+    ideologyTag: 'Идеология',
+    ideologiesLabel: 'Идеологии',
+    stanceOn: 'Позиция по вопросу: {category}',
+    stronglyEndorse: 'Решительно поддерживают',
+    endorse: 'Поддерживают',
+    neutralTowards: 'Нейтральны к',
+    oppose: 'Выступают против',
+    stronglyOppose: 'Решительно против',
+    heldByGroups: 'Разделяют группы интересов',
+    navParliament: 'Парламент',
+    parliamentEyebrow: 'Законодательный орган',
+    parliamentHeading: 'Состав парламента',
+    parliamentSubtitle: 'Каждый регион передаёт свои мандаты победившей партии.',
+    totalSeats: 'Всего мандатов: {count}',
+    majorityNeeded: 'Для большинства: {count}',
+    seatsShare: '{seats} манд. ({pct}%)',
+    regionsWonCount: 'Регионов: {count}',
+    partiesEyebrow: 'Участники',
+    partiesHeading: 'Политические партии',
+    partiesSubtitle: 'Кто они, кто их возглавляет и где они наиболее сильны.',
+    representedHeading: 'Представлены в парламенте',
+    unrepresentedHeading: 'Не представлены в парламенте',
+    representedPartiesHeading: 'Представлены в парламенте',
+    unrepresentedPartiesHeading: 'Не представлены в парламенте',
     datelineEdition: 'Политика · Выборы · Аналитика',
     navMap: 'Карта',
     navParties: 'Партии',
@@ -149,9 +217,6 @@ const UI_STRINGS = {
     noReasonSpecified: 'Причина не указана.',
     leadsBy: '{party} лидирует с отрывом {margin} п.п.',
     leadsWith: '{party} лидирует с {pct}%',
-    partiesEyebrow: 'Участники',
-    partiesHeading: 'Политические партии',
-    partiesSubtitle: 'Кто они, кто их возглавляет и где они наиболее сильны.',
     leader: 'Лидер',
     ideology: 'Идеология',
     strongholds: 'Оплоты',
@@ -176,58 +241,92 @@ const UI_STRINGS = {
     close: 'Закрыть'
   },
   uz: {
+    scopeControlled: 'Nazoratdagi',
+    scopeGlobal: 'Umumiy',
+    overallCloutLabelControlled: 'Nazoratdagi uyezdlarda siyosiy ta’sir',
+    overallCloutLabelGlobal: 'Butun Turkiston böylab siyosiy ta’sir',
+    regionsCounted: '{count} ta uyezd',
+    navPopulation: 'Aholi',
+    interestGroupsEyebrow: 'Aholi va ijtimoiy qatlamlar',
+    interestGroupsHeading: 'Aholi va ijtimoiy qatlamlar',
+    interestGroupsSubtitle: 'Turkiston böylab siyosiy ta’sir taqsimoti va har bir ijtimoiy qatlamni belgilovçi ğoyalar.',
+    avgClout: '{pct}% ta’sir',
+    partyAllegiance: 'Partiyalarga moyillik',
+    politicalInfluence: 'Siyosiy ta’sir',
+    clickForMoreInfo: 'Batafsil ma’lumot uçun bosing',
+    ideologyTag: 'Ğoya',
+    ideologiesLabel: 'Ğoyalar',
+    stanceOn: '{category} böyiça munosabat',
+    stronglyEndorse: 'Qat’iy qöllab-quvvatlaydi',
+    endorse: 'Qöllab-quvvatlaydi',
+    neutralTowards: 'Betaraf',
+    oppose: 'Qarşi',
+    stronglyOppose: 'Qat’iy qarşi',
+    heldByGroups: 'Uşbu ğoyaga ega qatlamlar',
+    navParliament: 'Qurultoy',
+    parliamentEyebrow: 'El kengaşi',
+    parliamentHeading: 'Qurultoy tarkibi',
+    parliamentSubtitle: 'Har bir ölka öz ovoz kuçini eng köp ovoz olgan partiyaga beradi.',
+    totalSeats: 'Jami örinlar: {count}',
+    majorityNeeded: 'Köpçilik uçun: {count}',
+    seatsShare: '{seats} örin ({pct}%)',
+    regionsWonCount: '{count} ölka',
+    partiesEyebrow: 'Kuraşuvçilar',
+    partiesHeading: 'Siyosiy partiyalar',
+    partiesSubtitle: 'Ular kimlar, yetakçilari kim va qayerda eng kuçli.',
+    representedHeading: 'Qurultoyda örni borlar',
+    unrepresentedHeading: 'Qurultoyga kirmaganlar',
+    representedPartiesHeading: 'Qurultoyda örni borlar',
+    unrepresentedPartiesHeading: 'Qurultoyga kirmaganlar',
     datelineEdition: 'Siyosat · Saylovlar · Tahlil',
     navMap: 'Xarita',
     navParties: 'Partiyalar',
     navNews: 'Xabarlar',
     navComments: 'Fikrlar',
     mapEyebrow: 'Jonli xarita',
-    mapHeading: 'Qayerda kim yetakchi',
-    mapSubtitle: "Har bir o‘lka eng ko‘p ovoz olgan partiya rangiga bo‘yalgan. Qisqa ko‘rish uchun ustiga olib boring, to‘liq ma’lumot uchun o‘lkani tanlang.",
-    stateProfileEyebrow: 'O‘lka ko‘rsatkichi',
-    selectStateTitle: 'O‘lkani tanlang',
-    selectStateBody: "Boshkent, aholi soni, partiyalar natijasi va asosiy ma’lumotlarni ko‘rish uchun xaritadagi o‘lkani bosing yoki yuqoridan tanlang.",
-    capital: 'Boshkent',
+    mapHeading: 'Qayerda kim yetakçi',
+    mapSubtitle: 'Har bir ölka eng köp ovoz olgan partiya rangiga böyalgan. Qisqa köriş uçun ustiga olib boring, töliq ma’lumot uçun ölkani tanlang.',
+    stateProfileEyebrow: 'Ölka körsatkiçi',
+    selectStateTitle: 'Ölkani tanlang',
+    selectStateBody: 'Boşkent, aholi soni, partiyalar natijasi va asosiy ma’lumotlarni köriş uçun xaritadagi ölkani bosing yoki yuqoridan tanlang.',
+    capital: 'Boşkent',
     population: 'Aholi soni',
-    voteShare: 'Ovoz ulushi',
+    voteShare: 'Ovoz uluşi',
     partyPopularity: 'Partiyalar nufuzi',
     keyFacts: 'Asosiy ma’lumotlar',
-    clickForDetails: 'Tafsilotlar uchun bosing',
-    clickForProfile: 'Ko‘rsatkichni ochish uchun bosing',
-    ofStates: '{total} o‘lkadan {count} tasi',
+    clickForDetails: 'Tafsilotlar uçun bosing',
+    clickForProfile: 'Körsatkiçni oçiş uçun bosing',
+    ofStates: '{total} ölkadan {count} tasi',
     nonVotingTerritory: 'Ovoz bermaydigan yer',
     occupiedByWhites: 'Oqlar egallagan yer',
     occupiedByReds: 'Qizillar egallagan yer',
-    occupiedByAlash: '«Alash» egallagan yer',
-    nonVotingReasonPrefix: 'O‘lka quyidagi sababga ko‘ra ovoz bermayapti:',
-    noReasonSpecified: 'Sababi ko‘rsatilmagan.',
+    occupiedByAlash: '«Alaş» egallagan yer',
+    nonVotingReasonPrefix: 'Ölka quyidagi sababga köra ovoz bermayapti:',
+    noReasonSpecified: 'Sababi körsatilmagan.',
     leadsBy: '{party} {margin} foiz band farq bilan oldinda',
-    leadsWith: '{party} {pct}% ovoz bilan yetakchi',
-    partiesEyebrow: 'Kurashuvchilar',
-    partiesHeading: 'Siyosiy partiyalar',
-    partiesSubtitle: 'Ular kimlar, yetakchilari kim va qayerda eng kuchli.',
-    leader: 'Yetakchi',
-    ideology: 'G‘oya',
-    strongholds: 'Tayanch o‘lkalar',
-    leadsIn: 'Yetakchi o‘lkalari:',
-    noStatePlurality: 'Hech bir o‘lkada ustunlik yo‘q',
-    newsEyebrow: 'Bugungi o‘qish',
+    leadsWith: '{party} {pct}% ovoz bilan yetakçi',
+    leader: 'Yetakçi',
+    ideology: 'Ğoya',
+    strongholds: 'Tayanç ölkalar',
+    leadsIn: 'Yetakçi ölkalari:',
+    noStatePlurality: 'Heç bir ölkada ustunlik yöq',
+    newsEyebrow: 'Bugungi öqiş',
     newsHeading: 'Asosiy xabarlar',
-    newsSubtitle: 'Tahririyat xazinasidan tasodifiy tanlangan to‘rtta yozuv.',
-    shuffleNews: 'Xabarlarni yangilash',
-    readDispatch: 'Yozuvni o‘qish →',
-    dispatch: 'Bildirish',
-    newsLoadedStatus: 'To‘rtta yangi xabar yuklandi.',
+    newsSubtitle: 'Tahririyat xazinasidan tasodifiy tanlangan tört yozuv.',
+    shuffleNews: 'Xabarlarni yangilaş',
+    readDispatch: 'Yozuvni öqiş →',
+    dispatch: 'Bildiriş',
+    newsLoadedStatus: 'Törtta yangi xabar yuklandi.',
     liveFeed: 'Jonli oqim',
-    commentsHeading: 'O‘quvchilar ovozi',
-    recentMessages: 'Telegram’dagi so‘nggi {count} ta yozishma',
-    readerFallback: 'O‘quvchi',
-    joinTelegram: 'Telegram’ga qo‘shiling va fikr bildiring',
-    commentsFoot: 'Saytda faqat o‘qish mumkin. Fikrlar Telegram kanalimizda yoziladi.',
-    footerNote: 'Ushbu saytdagi barcha partiyalar, o‘lkalar, natijalar va xabarlar to‘qima namuna ma’lumotlardir.',
-    followTelegram: 'Telegram’da kuzatish',
-    discussTelegram: 'Telegram’da muhokama qilish',
-    close: 'Yopish'
+    commentsHeading: 'Öquvçilar ovozi',
+    recentMessages: 'Telegram’dagi sönggi {count} ta yozişma',
+    readerFallback: 'Öquvçi',
+    joinTelegram: 'Telegram’ga qöşiling va fikr bildiring',
+    commentsFoot: 'Saytda faqat öqiş mumkin. Fikrlar Telegram kanalimizda yoziladi.',
+    footerNote: 'Uşbu saytdagi barça partiyalar, ölkalar, natijalar va xabarlar tarixiy qayta tiklaş asosida tuzilgan.',
+    followTelegram: 'Telegram’da kuzatiş',
+    discussTelegram: 'Telegram’da muhokama qiliş',
+    close: 'Yopiş'
   }
 };
 
@@ -266,11 +365,6 @@ function isCountedRegion(id, region) {
   return Boolean(region.results && Object.keys(region.results).length > 0);
 }
 
-function isCountedRegion(id, region) {
-  if (!region || region.status === 'non-voting') return false;
-  if (id === 'Aral_Sea' || id === 'AralSea' || region.name === 'Aral Sea') return false;
-  return Boolean(region.results && Object.keys(region.results).length > 0);
-}
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -282,8 +376,8 @@ function escapeHtml(str) {
 }
 
 function formatNumber(n) {
-  const locale = state.lang === 'ru' ? 'ru-RU' : 'en-US';
-  return Number(n).toLocaleString(locale);
+  const localeMap = { en: 'en-US', ru: 'ru-RU', uz: 'uz-Latn-UZ' };
+  return Number(n).toLocaleString(localeMap[state.lang] || 'en-US');
 }
 
 function getParty(partyId, stateObj = null) {
@@ -342,12 +436,770 @@ function renderSiteMeta() {
     );
   }
 
-const telegramUrl = site.telegramUrl || 'https://t.me/+vNRX4_hP69xlNjIy';
+  const telegramUrl = site.telegramUrl || 'https://t.me/+vNRX4_hP69xlNjIy';
   document.querySelectorAll('[data-telegram]').forEach((el) => {
     el.href = telegramUrl;
     el.target = '_blank';
     el.rel = 'noopener noreferrer';
   });
+}
+
+/* ---------------- IDEOLOGY ---------------- */
+
+function getIdeology(id) {
+  const registry = state.data?.ideologies;
+  if (!registry) return null;
+  if (Array.isArray(registry)) return registry.find((item) => item.id === id) || null;
+  return registry[id] || null;
+}
+
+function getGroupIdeologyIds(group) {
+  if (!group) return [];
+  const override = state.igIdeologyOverrides?.[group.id];
+  const raw = Array.isArray(override) ? override : group.ideologies || [];
+  return raw.map((item) => (typeof item === 'string' ? item : item?.id)).filter(Boolean);
+}
+
+// Dynamic runtime helpers — call any of these later from events/console/UI
+function setGroupIdeologies(groupId, ideologyIds) {
+  state.igIdeologyOverrides[groupId] = [...ideologyIds];
+  renderInterestGroups();
+}
+
+function addGroupIdeology(groupId, ideologyId) {
+  const group = (state.data?.interestGroups || []).find((g) => g.id === groupId);
+  if (!group) return;
+  const current = new Set(getGroupIdeologyIds(group));
+  current.add(ideologyId);
+  setGroupIdeologies(groupId, [...current]);
+}
+
+function removeGroupIdeology(groupId, ideologyId) {
+  const group = (state.data?.interestGroups || []).find((g) => g.id === groupId);
+  if (!group) return;
+  setGroupIdeologies(
+    groupId,
+    getGroupIdeologyIds(group).filter((id) => id !== ideologyId)
+  );
+}
+
+function formatLawList(items) {
+  if (!Array.isArray(items) || !items.length) return '';
+  if (items.length === 1) return escapeHtml(items[0]);
+  const andWord = state.lang === 'ru' ? ' и ' : state.lang === 'uz' ? ' va ' : ', and ';
+  if (items.length === 2) {
+    const twoJoin = state.lang === 'en' ? ' and ' : andWord;
+    return `${escapeHtml(items[0])}${twoJoin}${escapeHtml(items[1])}`;
+  }
+  const head = items.slice(0, -1).map(escapeHtml).join(', ');
+  return `${head}${andWord}${escapeHtml(items[items.length - 1])}`;
+}
+
+function getLawCategory(catId) {
+  return state.data?.laws?.[catId] || state.data?.popularStances?.[catId] || null;
+}
+
+function getLawOption(lawId) {
+  const registries = [state.data?.laws, state.data?.popularStances].filter(Boolean);
+  for (const reg of registries) {
+    for (const [catId, cat] of Object.entries(reg)) {
+      if (cat?.options?.[lawId]) {
+        return {
+          ...cat.options[lawId],
+          categoryId: catId,
+          categoryObj: cat,
+          isPopularStance: Boolean(cat.isPopularStance)
+        };
+      }
+    }
+  }
+  return null;
+}
+
+function resolveStanceCategoryName(st) {
+  const cat = getLawCategory(st.category);
+  if (cat) return pick(cat, 'name');
+  return pick(st, 'category');
+}
+
+function resolveStanceLawItems(st, tierKey) {
+  const rawList = pick(st, tierKey);
+  if (!Array.isArray(rawList) || !rawList.length) return [];
+
+  return rawList.map((entry) => {
+    const preset = getLawOption(entry);
+    if (preset) {
+      const label = escapeHtml(pick(preset, 'name'));
+      return `<span class="v3-law-term" tabindex="0" data-law-id="${escapeHtml(preset.id)}">${label}</span>`;
+    }
+    return escapeHtml(entry);
+  });
+}
+
+function formatLawHtmlList(items) {
+  if (!Array.isArray(items) || !items.length) return '';
+  if (items.length === 1) return items[0];
+  const andWord = state.lang === 'ru' ? ' и ' : state.lang === 'uz' ? ' va ' : ', and ';
+  if (items.length === 2) {
+    const twoJoin = state.lang === 'en' ? ' and ' : andWord;
+    return `${items[0]}${twoJoin}${items[1]}`;
+  }
+  return `${items.slice(0, -1).join(', ')}${andWord}${items[items.length - 1]}`;
+}
+
+function showLawHoverCard(lawId, anchorEl) {
+  const card = $('lawHoverCard');
+  const titleEl = $('lawHoverTitle');
+  const catEl = $('lawHoverCat');
+  const descEl = $('lawHoverDesc');
+  const reqEl = $('lawHoverReq');
+  const law = getLawOption(lawId);
+  if (!card || !anchorEl || !law) return;
+
+  if (titleEl) titleEl.textContent = pick(law, 'name');
+  if (catEl) catEl.textContent = law.categoryObj ? pick(law.categoryObj, 'name') : '';
+  if (descEl) descEl.textContent = pick(law, 'desc') || '';
+
+  const reqText = pick(law, 'requires');
+  if (reqEl) {
+    if (reqText) {
+      reqEl.textContent = reqText;
+      reqEl.hidden = false;
+    } else {
+      reqEl.hidden = true;
+    }
+  }
+
+  card.hidden = false;
+
+  const rect = anchorEl.getBoundingClientRect();
+  const cardRect = card.getBoundingClientRect();
+  const gap = 8;
+
+  let left = rect.left + rect.width / 2 - cardRect.width / 2;
+  left = Math.max(12, Math.min(left, window.innerWidth - cardRect.width - 12));
+
+  let top = rect.top - cardRect.height - gap;
+  if (top < 12) {
+    top = rect.bottom + gap;
+  }
+
+  card.style.left = `${Math.round(left)}px`;
+  card.style.top = `${Math.round(top)}px`;
+}
+
+function hideLawHoverCard() {
+  const card = $('lawHoverCard');
+  if (card && !card.hidden) {
+    card.hidden = true;
+  }
+}
+
+function getPartyIdeologyIds(party) {
+  if (!party) return [];
+  const override = state.partyIdeologyOverrides?.[party.id];
+  const raw = Array.isArray(override) ? override : party.ideologies || [];
+  return raw.map((item) => (typeof item === 'string' ? item : item?.id)).filter(Boolean);
+}
+
+function setPartyIdeologies(partyId, ideologyIds) {
+  state.partyIdeologyOverrides[partyId] = [...ideologyIds];
+  renderParties();
+}
+
+function addPartyIdeology(partyId, ideologyId) {
+  const party = getParty(partyId);
+  if (!party) return;
+  const current = new Set(getPartyIdeologyIds(party));
+  current.add(ideologyId);
+  setPartyIdeologies(partyId, [...current]);
+}
+
+function removePartyIdeology(partyId, ideologyId) {
+  const party = getParty(partyId);
+  if (!party) return;
+  setPartyIdeologies(
+    partyId,
+    getPartyIdeologyIds(party).filter((id) => id !== ideologyId)
+  );
+}
+
+function openIdeologyModal(ideologyId) {
+  hideIdeologyHoverCard();
+  hideLawHoverCard();
+  const modal = $('ideologyModal');
+  const titleEl = $('ideologyModalTitle');
+  const iconEl = $('ideologyModalIcon');
+  const bodyEl = $('ideologyModalBody');
+  const ideology = getIdeology(ideologyId);
+  if (!modal || !bodyEl || !ideology) return;
+
+  if (titleEl) titleEl.textContent = pick(ideology, 'name');
+  if (iconEl) iconEl.textContent = ideology.icon || '◆';
+
+  const stanceTiers = [
+    { key: 'stronglyEndorse', labelKey: 'stronglyEndorse', cls: 'is-strongly-endorse' },
+    { key: 'endorse', labelKey: 'endorse', cls: 'is-endorse' },
+    { key: 'neutral', labelKey: 'neutralTowards', cls: 'is-neutral' },
+    { key: 'oppose', labelKey: 'oppose', cls: 'is-oppose' },
+    { key: 'stronglyOppose', labelKey: 'stronglyOppose', cls: 'is-strongly-oppose' }
+  ];
+
+  const stancesHtml = (ideology.stances || [])
+    .map((st) => {
+      const catObj = getLawCategory(st.category);
+      const headingKey = catObj?.isPopularStance ? 'popularStancePrefix' : 'stanceOn';
+      const headingClass = catObj?.isPopularStance
+        ? 'v3-stance-cat v3-stance-cat--popular'
+        : 'v3-stance-cat';
+
+      const rows = stanceTiers
+        .map((tier) => {
+          const lawItems = resolveStanceLawItems(st, tier.key);
+          if (!lawItems.length) return '';
+          return `
+            <li class="v3-stance-row">
+              <span class="v3-stance-verb ${tier.cls}">${escapeHtml(t(tier.labelKey))}</span>
+              <span class="v3-stance-laws">${formatLawHtmlList(lawItems)}</span>
+            </li>`;
+        })
+        .filter(Boolean)
+        .join('');
+
+      if (!rows) return '';
+      return `
+        <div class="v3-stance-block">
+          <div class="${headingClass}">${escapeHtml(t(headingKey, { category: resolveStanceCategoryName(st) }))}</div>
+          <ul class="v3-stance-list">${rows}</ul>
+        </div>`;
+    })
+    .join('');
+
+  const igHolders = (state.data?.interestGroups || []).filter((g) =>
+    getGroupIdeologyIds(g).includes(ideology.id)
+  );
+
+  const holdersHtml = igHolders.length
+    ? `<div class="v3-ideology-holders">
+         <span class="v3-holders-label">${escapeHtml(t('heldByGroups'))}:</span>
+         <div class="v3-holders-chips">
+           ${igHolders
+             .map(
+               (g) => `
+               <span class="v3-holder-chip">
+                 <span class="swatch" style="background:${escapeHtml(g.color || 'var(--ink)')}"></span>
+                 <span>${escapeHtml(pick(g, 'name'))}</span>
+               </span>`
+             )
+             .join('')}
+         </div>
+       </div>`
+    : '';
+
+  const partyHolders = (state.data?.parties || []).filter((p) =>
+    getPartyIdeologyIds(p).includes(ideology.id)
+  );
+
+  const partyHoldersHtml = partyHolders.length
+    ? `<div class="v3-ideology-holders">
+         <span class="v3-holders-label">${escapeHtml(t('adoptedByParties'))}:</span>
+         <div class="v3-holders-chips">
+           ${partyHolders
+             .map(
+               (p) => `
+               <span class="v3-holder-chip">
+                 <span class="swatch" style="background:${escapeHtml(p.color || 'var(--ink)')}"></span>
+                 <span>${escapeHtml(pick(p, 'name'))}</span>
+               </span>`
+             )
+             .join('')}
+         </div>
+       </div>`
+    : '';
+
+  bodyEl.innerHTML = `
+    <p class="v3-ideology-desc">${escapeHtml(pick(ideology, 'description'))}</p>
+    ${stancesHtml || ''}
+    ${holdersHtml}
+    ${partyHoldersHtml}
+  `;
+
+  modal.hidden = false;
+  document.documentElement.classList.add('modal-open');
+}
+
+function closeIdeologyModal() {
+  hideLawHoverCard();
+  const modal = $('ideologyModal');
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  document.documentElement.classList.remove('modal-open');
+}
+
+function getOverallInterestGroupClout(scope = state.cloutScope || 'controlled') {
+  const sums = {};
+  let regionCount = 0;
+
+  Object.entries(state.data?.states || {}).forEach(([id, region]) => {
+    if (!region?.interestGroups) return;
+    if (id === 'Aral' || id === 'Aral_Sea' || id === 'AralSea') return;
+    if (scope === 'controlled' && region.nonVoting) return;
+
+    regionCount += 1;
+    Object.entries(region.interestGroups).forEach(([gid, val]) => {
+      sums[gid] = (sums[gid] || 0) + Number(val);
+    });
+  });
+
+  const shares = {};
+  if (regionCount > 0) {
+    Object.entries(sums).forEach(([gid, total]) => {
+      shares[gid] = Number((total / regionCount).toFixed(1));
+    });
+  }
+  return { shares, regionCount };
+}
+
+function renderInterestGroups() {
+  const grid = $('interestGroupsGrid');
+  const barEl = $('overallIgBar');
+  const legendEl = $('overallIgLegend');
+  const labelEl = $('overallIgLabel');
+  const countEl = $('overallIgRegionCount');
+  const groups = state.data?.interestGroups;
+  if (!grid || !Array.isArray(groups)) return;
+
+  const scope = state.cloutScope || 'controlled';
+  const { shares: cloutMap, regionCount } = getOverallInterestGroupClout(scope);
+
+  // Sync toggle buttons, heading label, and counted-regions badge
+  document.querySelectorAll('[data-clout-scope]').forEach((btn) => {
+    const active = btn.dataset.cloutScope === scope;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  if (labelEl) {
+    labelEl.textContent = t(
+      scope === 'controlled' ? 'overallCloutLabelControlled' : 'overallCloutLabelGlobal'
+    );
+  }
+  if (countEl) {
+    countEl.textContent = t('regionsCounted', { count: regionCount });
+  }
+
+  const ranked = groups
+    .map((g) => ({ group: g, pct: cloutMap[g.id] || 0 }))
+    .sort((a, b) => b.pct - a.pct);
+
+  if (barEl) {
+    barEl.innerHTML = ranked
+      .filter((item) => item.pct > 0)
+      .map(
+        ({ group, pct }) =>
+          `<span class="overall-ig-seg" style="flex:${pct} 1 0%;background:${escapeHtml(group.color || 'var(--ink)')}" title="${escapeHtml(pick(group, 'name'))}: ${pct}%"></span>`
+      )
+      .join('');
+  }
+
+  if (legendEl) {
+    legendEl.innerHTML = ranked
+      .filter((item) => item.pct > 0)
+      .map(
+        ({ group, pct }) => `
+        <li class="overall-ig-legend-item">
+          <span class="swatch" style="background:${escapeHtml(group.color || 'var(--ink)')}"></span>
+          <span class="overall-ig-legend-name">${escapeHtml(pick(group, 'name'))}</span>
+          <span class="overall-ig-legend-val">${pct}%</span>
+        </li>`
+      )
+      .join('');
+  }
+
+  grid.innerHTML = ranked
+    .map(({ group: g, pct }) => {
+      const ideologyObjs = getGroupIdeologyIds(g)
+        .map((id) => getIdeology(id))
+        .filter(Boolean);
+
+      const traitsHtml = ideologyObjs.length
+        ? `<div class="ig-traits-wrap">
+             <div class="ig-section-label">${escapeHtml(t('ideologiesLabel'))}</div>
+             <div class="ig-ideology-pills">
+               ${ideologyObjs
+                 .map(
+                   (ideo) => `
+                   <button type="button" class="ig-ideology-btn" data-ideology-id="${escapeHtml(ideo.id)}">
+                     <span class="ig-trait-icon" aria-hidden="true">${escapeHtml(ideo.icon || '◆')}</span>
+                     <span class="ig-trait-title">${escapeHtml(pick(ideo, 'name'))}</span>
+                   </button>`
+                 )
+                 .join('')}
+             </div>
+           </div>`
+        : '';
+
+      const supportEntries = Object.entries(g.support || {})
+        .map(([partyId, val]) => ({
+          partyId,
+          pct: Number(val),
+          party: getParty(partyId)
+        }))
+        .filter((e) => e.pct > 0 && e.party)
+        .sort((a, b) => b.pct - a.pct);
+
+      const supportBarHtml = supportEntries
+        .map(
+          (e) =>
+            `<span class="ig-support-seg" style="flex:${e.pct} 1 0%;background:${escapeHtml(e.party.color)}" title="${escapeHtml(pick(e.party, 'name'))}: ${e.pct}%"></span>`
+        )
+        .join('');
+
+      const supportLegendHtml = supportEntries
+        .map(
+          (e) => `
+          <li class="ig-support-chip">
+            <span class="swatch" style="background:${escapeHtml(e.party.color)}"></span>
+            <span>${escapeHtml(pick(e.party, 'shortName'))}</span>
+            <strong>${e.pct}%</strong>
+          </li>`
+        )
+        .join('');
+
+      return `
+        <article class="ig-card" style="--ig-color:${escapeHtml(g.color || 'var(--ink)')}">
+          <div class="ig-card-head">
+            <div class="ig-card-title-wrap">
+              <span class="ig-color-crest" aria-hidden="true"></span>
+              <h4 class="ig-card-name">${escapeHtml(pick(g, 'name'))}</h4>
+            </div>
+            <span class="ig-clout-pill">${escapeHtml(t('avgClout', { pct }))}</span>
+          </div>
+
+          <p class="ig-card-desc">${escapeHtml(pick(g, 'description'))}</p>
+
+          ${traitsHtml}
+
+          <div class="ig-allegiance-wrap">
+            <div class="ig-section-label">${escapeHtml(t('partyAllegiance'))}</div>
+            <div class="ig-support-bar" aria-hidden="true">${supportBarHtml}</div>
+            <ul class="ig-support-chips">${supportLegendHtml}</ul>
+          </div>
+        </article>`;
+    })
+    .join('');
+}
+
+/* ---------------- PARLIAMENT PIE CHART ---------------- */
+
+function getSliceTextColor(hexColor) {
+  const hex = String(hexColor || '').replace('#', '').trim();
+  if (hex.length !== 6) return '#FFFFFF';
+  const r = parseInt(hex.slice(0, 2), 16);
+  const g = parseInt(hex.slice(2, 4), 16);
+  const b = parseInt(hex.slice(4, 6), 16);
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance > 0.62 ? '#18181B' : '#FFFFFF';
+}
+
+function getParliamentStandings() {
+  const byParty = {};
+  let totalSeats = 0;
+
+  Object.entries(state.data?.states || {}).forEach(([id, region]) => {
+    if (!isCountedRegion(id, region)) return;
+    const top = getSortedResults(region)[0];
+    if (!top) return;
+
+    const seats = Math.max(1, Number(region.seats) || 2);
+    totalSeats += seats;
+
+    if (!byParty[top.partyId]) {
+      byParty[top.partyId] = {
+        partyId: top.partyId,
+        party: top.party || getParty(top.partyId),
+        seats: 0,
+        regions: []
+      };
+    }
+    byParty[top.partyId].seats += seats;
+    byParty[top.partyId].regions.push(pick(region, 'name'));
+  });
+
+  const standings = Object.values(byParty).sort(
+    (a, b) => b.seats - a.seats || b.regions.length - a.regions.length
+  );
+
+  return {
+    totalSeats,
+    majority: totalSeats > 0 ? Math.floor(totalSeats / 2) + 1 : 0,
+    standings
+  };
+}
+
+/* ---------------- PARLIAMENT (HEMICYCLE + PIE) ---------------- */
+
+function getContrastInk(hex) {
+  const clean = String(hex || '').replace('#', '').trim();
+  if (clean.length !== 6) return '#FFFFFF';
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62 ? '#18181B' : '#FFFFFF';
+}
+
+function getParliamentData() {
+  const tally = new Map();
+  let totalSeats = 0;
+
+  for (const [id, region] of Object.entries(state.data?.states || {})) {
+    if (!isCountedRegion(id, region)) continue;
+    const top = getSortedResults(region)[0];
+    if (!top) continue;
+
+    const seats = Math.max(1, Number(region.seats) || 2);
+    totalSeats += seats;
+
+    let item = tally.get(top.partyId);
+    if (!item) {
+      const party = top.party || getParty(top.partyId);
+      item = {
+        partyId: top.partyId,
+        name: party ? pick(party, 'name') : top.partyId,
+        shortName: party ? pick(party, 'shortName') : '',
+        color: party?.color || '#737373',
+        seats: 0,
+        regions: []
+      };
+      tally.set(top.partyId, item);
+    }
+    item.seats += seats;
+    item.regions.push(pick(region, 'name'));
+  }
+
+  const standings = [...tally.values()]
+    .sort((a, b) => b.seats - a.seats || b.regions.length - a.regions.length)
+    .map((item) => ({
+      ...item,
+      pct: totalSeats ? ((item.seats / totalSeats) * 100).toFixed(1) : '0.0'
+    }));
+
+  return {
+    totalSeats,
+    majority: totalSeats > 0 ? Math.floor(totalSeats / 2) + 1 : 0,
+    standings
+  };
+}
+
+function buildHemicycleDots(totalSeats) {
+  const rows = Math.max(3, Math.min(8, Math.round(Math.sqrt(totalSeats / 2.6))));
+  const cx = 210;
+  const cy = 208;
+  const rInner = 78;
+  const rOuter = 178;
+  const step = rows > 1 ? (rOuter - rInner) / (rows - 1) : 0;
+
+  const radii = Array.from({ length: rows }, (_, i) => rInner + i * step);
+  const weightSum = radii.reduce((acc, r) => acc + r, 0);
+
+  const exact = radii.map((r) => (totalSeats * r) / weightSum);
+  const counts = exact.map(Math.floor);
+  let rem = totalSeats - counts.reduce((a, b) => a + b, 0);
+
+  exact
+    .map((v, i) => ({ i, frac: v - counts[i] }))
+    .sort((a, b) => b.frac - a.frac)
+    .slice(0, rem)
+    .forEach(({ i }) => { counts[i] += 1; });
+
+  const dots = [];
+  let minGap = step || 22;
+
+  radii.forEach((r, rowIdx) => {
+    const n = counts[rowIdx];
+    if (!n) return;
+    if (n > 1) minGap = Math.min(minGap, (Math.PI * r) / (n - 1));
+    for (let i = 0; i < n; i++) {
+      const angle = n === 1 ? Math.PI / 2 : Math.PI * (1 - i / (n - 1));
+      dots.push({
+        x: cx + r * Math.cos(angle),
+        y: cy - r * Math.sin(angle),
+        angle,
+        r
+      });
+    }
+  });
+
+  dots.sort((a, b) => b.angle - a.angle || a.r - b.r);
+  const dotR = Math.max(3.5, Math.min(7.6, minGap * 0.37));
+  return { dots, dotR, cx, cy };
+}
+
+function bindParliamentEvents(card) {
+  if (!card || card.dataset.bound) return;
+  card.dataset.bound = '1';
+
+  const tooltip = $('parliamentTooltip');
+  let activeId = null;
+
+  const highlight = (partyId) => {
+    if (activeId === partyId) return;
+    activeId = partyId;
+    card.classList.toggle('has-highlight', Boolean(partyId));
+    card.querySelectorAll('[data-party-id]').forEach((el) => {
+      el.classList.toggle('is-active', el.dataset.partyId === partyId);
+    });
+  };
+
+  card.addEventListener('pointerover', (e) => {
+    const target = e.target.closest('[data-party-id]');
+    const partyId = target?.dataset.partyId || null;
+    highlight(partyId);
+
+    if (!tooltip) return;
+    const item = partyId && state.parliamentById?.get(partyId);
+    if (item && e.target.closest('[data-has-tip]')) {
+      tooltip.hidden = false;
+      tooltip.innerHTML = `
+        <span class="tip-name">${escapeHtml(item.name)}</span>
+        <span class="tip-lead"><span class="swatch" style="background:${escapeHtml(item.color)}"></span>${escapeHtml(t('seatsShare', { seats: item.seats, pct: item.pct }))}</span>
+      `;
+    } else {
+      tooltip.hidden = true;
+    }
+  });
+
+  card.addEventListener('pointermove', (e) => {
+    if (!tooltip || tooltip.hidden) return;
+    const rect = card.getBoundingClientRect();
+    const x = Math.min(rect.width - tooltip.offsetWidth - 10, e.clientX - rect.left + 14);
+    tooltip.style.left = `${Math.max(10, x)}px`;
+    tooltip.style.top = `${e.clientY - rect.top + 14}px`;
+  });
+
+  card.addEventListener('pointerleave', () => {
+    highlight(null);
+    if (tooltip) tooltip.hidden = true;
+  });
+
+  card.addEventListener('focusin', (e) => {
+    const target = e.target.closest('[data-party-id]');
+    highlight(target?.dataset.partyId || null);
+  });
+
+  card.addEventListener('focusout', (e) => {
+    if (!card.contains(e.relatedTarget)) highlight(null);
+  });
+}
+
+function renderParliament() {
+  const card = $('parliamentCard');
+  const hemiSvg = $('parliamentHemicycle');
+  const pieSvg = $('parliamentPie');
+  const list = $('parliamentList');
+  const stats = $('parliamentStats');
+  if (!card || !pieSvg || !list || !state.data?.parties) return;
+
+  bindParliamentEvents(card);
+
+  const { totalSeats, majority, standings } = getParliamentData();
+  state.parliamentById = new Map(standings.map((s) => [s.partyId, s]));
+
+  if (stats) {
+    stats.innerHTML = totalSeats
+      ? `<span class="parliament-stat-pill">${escapeHtml(t('totalSeats', { count: totalSeats }))}</span>
+         <span class="parliament-stat-pill parliament-stat-pill--outline">${escapeHtml(t('majorityNeeded', { count: majority }))}</span>`
+      : '';
+  }
+
+  if (!totalSeats || !standings.length) {
+    if (hemiSvg) hemiSvg.innerHTML = '';
+    pieSvg.innerHTML = '';
+    list.innerHTML = '';
+    return;
+  }
+
+  // 1. Hemicycle SVG (single string pass)
+  if (hemiSvg) {
+    const { dots, dotR, cx, cy } = buildHemicycleDots(totalSeats);
+    const expanded = standings.flatMap((s) => Array(s.seats).fill(s));
+    const circles = dots
+      .map((pt, idx) => {
+        const s = expanded[idx];
+        if (!s) return '';
+        return `<circle class="hemicycle-seat" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${dotR.toFixed(1)}" fill="${escapeHtml(s.color)}" data-party-id="${escapeHtml(s.partyId)}" data-has-tip="1" />`;
+      })
+      .join('');
+
+    hemiSvg.innerHTML = `${circles}<text class="hemicycle-total" x="${cx}" y="${cy - 2}">${totalSeats}</text>`;
+  }
+
+  // 2. Pie Chart SVG (single string pass)
+  const cx = 160;
+  const cy = 160;
+  const r = 142;
+  const pop = 9;
+  let angle = -Math.PI / 2;
+
+  pieSvg.innerHTML = standings
+    .map((s) => {
+      const frac = s.seats / totalSeats;
+      const sweep = frac * Math.PI * 2;
+      const end = angle + sweep;
+      const mid = angle + sweep / 2;
+      const pid = escapeHtml(s.partyId);
+      const color = escapeHtml(s.color);
+      const label = `${escapeHtml(s.name)}: ${escapeHtml(t('seatsShare', { seats: s.seats, pct: s.pct }))}`;
+
+      let shapeHtml;
+      let styleAttr = '';
+      if (frac >= 0.9999) {
+        shapeHtml = `<circle class="pie-slice-shape" cx="${cx}" cy="${cy}" r="${r}" fill="${color}" />`;
+      } else {
+        const dx = (Math.cos(mid) * pop).toFixed(2);
+        const dy = (Math.sin(mid) * pop).toFixed(2);
+        styleAttr = ` style="--dx:${dx}px;--dy:${dy}px"`;
+        const x1 = (cx + r * Math.cos(angle)).toFixed(2);
+        const y1 = (cy + r * Math.sin(angle)).toFixed(2);
+        const x2 = (cx + r * Math.cos(end)).toFixed(2);
+        const y2 = (cy + r * Math.sin(end)).toFixed(2);
+        const large = sweep > Math.PI ? 1 : 0;
+        shapeHtml = `<path class="pie-slice-shape" d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${color}" />`;
+      }
+
+      let textHtml = '';
+      if (frac >= 0.06) {
+        const lr = frac >= 0.9999 ? 0 : r * 0.64;
+        const lx = (cx + lr * Math.cos(mid)).toFixed(1);
+        const ly = (cy + lr * Math.sin(mid)).toFixed(1);
+        textHtml = `<text class="pie-slice-label" x="${lx}" y="${ly}" fill="${getContrastInk(s.color)}">${Math.round(frac * 100)}%</text>`;
+      }
+
+      angle = end;
+      return `<g class="pie-slice" tabindex="0" role="button" aria-label="${label}" data-party-id="${pid}" data-has-tip="1"${styleAttr}>${shapeHtml}${textHtml}</g>`;
+    })
+    .join('');
+
+  // 3. Party Breakdown List
+  list.innerHTML = standings
+    .map(
+      (s) => `
+      <li class="parliament-row" tabindex="0" data-party-id="${escapeHtml(s.partyId)}">
+        <div class="parliament-row-head">
+          <span class="bar-name">
+            <span class="swatch" style="background:${escapeHtml(s.color)}"></span>
+            <span>${escapeHtml(s.name)}</span>
+            ${s.shortName ? `<span class="bar-short">${escapeHtml(s.shortName)}</span>` : ''}
+          </span>
+          <span class="parliament-row-seats">${s.seats} <small>(${s.pct}% · ${escapeHtml(t('regionsWonCount', { count: s.regions.length }))})</small></span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${s.pct}%;background:${escapeHtml(s.color)}"></div>
+        </div>
+        <p class="parliament-row-regions">${escapeHtml(s.regions.join(', '))}</p>
+      </li>`
+    )
+    .join('');
 }
 
 /* ---------------- INTERACTIVE MAP ---------------- */
@@ -703,6 +1555,50 @@ function renderStateDetails(region) {
     })
     .join('');
 
+  const igMap = new Map((state.data?.interestGroups || []).map((g) => [g.id, g]));
+  const stateIgEntries = Object.entries(region.interestGroups || {})
+    .map(([gid, share]) => ({
+      gid,
+      share: Number(share),
+      group: igMap.get(gid)
+    }))
+    .filter((item) => item.share > 0 && item.group)
+    .sort((a, b) => b.share - a.share);
+
+const igHtml = stateIgEntries.length
+    ? `<h4 class="sub-head">${escapeHtml(t('socialComposition'))}</h4>
+       <div class="state-ig-block">
+         <div class="state-ig-bar" role="img" aria-label="${escapeHtml(t('socialComposition'))}">
+           ${stateIgEntries
+             .map(({ group, share }) => {
+               const headcount = region.population
+                 ? Math.round((Number(region.population) * share) / 100)
+                 : null;
+               const tip = `${pick(group, 'name')}: ${share}%${
+                 headcount !== null ? ` (${formatNumber(headcount)})` : ''
+               }`;
+               return `<span class="state-ig-seg" style="flex:${share} 1 0%;background:${escapeHtml(group.color || 'var(--ink)')}" title="${escapeHtml(tip)}"></span>`;
+             })
+             .join('')}
+         </div>
+         <ul class="state-ig-legend">
+           ${stateIgEntries
+             .map(({ group, share }) => {
+               const headcount = region.population
+                 ? Math.round((Number(region.population) * share) / 100)
+                 : null;
+               return `
+                 <li class="state-ig-legend-item">
+                   <span class="swatch" style="background:${escapeHtml(group.color || 'var(--ink)')}"></span>
+                   <span class="state-ig-legend-name">${escapeHtml(pick(group, 'name'))}</span>
+                   <span class="state-ig-legend-val">${share}%${headcount !== null ? ` <small>(${formatNumber(headcount)})</small>` : ''}</span>
+                 </li>`;
+             })
+             .join('')}
+         </ul>
+       </div>`
+    : '';
+
   const localizedFacts = pick(region, 'facts');
   const factsList = Array.isArray(localizedFacts) ? localizedFacts : (region.facts || []);
   const factsHtml = factsList
@@ -754,6 +1650,8 @@ function renderStateDetails(region) {
       : ''
     }
 
+    ${igHtml}
+
     ${factsHtml
       ? `<h4 class="sub-head">${escapeHtml(t('keyFacts'))}</h4>
            <ul class="facts">${factsHtml}</ul>`
@@ -767,12 +1665,23 @@ function renderStateDetails(region) {
     });
   });
 }
-
 /* ---------------- POLITICAL PARTIES ---------------- */
 
 function renderParties() {
-  const grid = $('partyGrid');
-  if (!grid || !state.data?.parties) return;
+  const representedGrid = $('representedPartyGrid');
+  const unrepresentedGrid = $('unrepresentedPartyGrid');
+  if (!representedGrid || !unrepresentedGrid || !state.data?.parties) return;
+
+  const voterBaseMap = {};
+  (state.data.interestGroups || []).forEach((g) => {
+    Object.entries(g.support || {}).forEach(([partyId, pct]) => {
+      const val = Number(pct);
+      if (val <= 0) return;
+      voterBaseMap[partyId] = voterBaseMap[partyId] || [];
+      voterBaseMap[partyId].push({ group: g, pct: val });
+    });
+  });
+  Object.values(voterBaseMap).forEach((arr) => arr.sort((a, b) => b.pct - a.pct));
 
   const statesLedMap = {};
   Object.entries(state.data.states || {}).forEach(([id, s]) => {
@@ -785,29 +1694,93 @@ function renderParties() {
     }
   });
 
-  grid.innerHTML = state.data.parties
-    .map((p) => {
-      const led = statesLedMap[p.id] || [];
-      const ideology = pick(p, 'ideology');
-      const stronghold = pick(p, 'stronghold');
-      const strongholdText =
-        led.length > 0
-          ? `${escapeHtml(t('leadsIn'))} <strong>${escapeHtml(led.join(', '))}</strong>`
-          : escapeHtml(stronghold || t('noStatePlurality'));
+  const renderCard = (p) => {
+    const led = statesLedMap[p.id] || [];
+    const ideology = pick(p, 'ideology');
+    const stronghold = pick(p, 'stronghold');
+    const strongholdText =
+      led.length > 0
+        ? `${escapeHtml(t('leadsIn'))} <strong>${escapeHtml(led.join(', '))}</strong>`
+        : escapeHtml(stronghold || t('noStatePlurality'));
 
-      return `
-        <article class="party-card" style="--accent:${escapeHtml(p.color)}">
-          <div class="party-top">
-            <span class="party-badge">${escapeHtml(pick(p, 'shortName'))}</span>
-            ${ideology ? `<span class="ideology-tag">${escapeHtml(ideology)}</span>` : ''}
-          </div>
-          <h3 class="party-name">${escapeHtml(pick(p, 'name'))}</h3>
-          <p class="party-leader"><span class="label">${escapeHtml(t('leader'))}</span>${escapeHtml(pick(p, 'leader') || '—')}</p>
-          <p class="party-desc">${escapeHtml(pick(p, 'description') || '')}</p>
-          <div class="party-foot">${strongholdText}</div>
-        </article>`;
-    })
-    .join('');
+    const baseGroups = voterBaseMap[p.id] || [];
+    const voterBaseHtml = baseGroups.length
+      ? `<div class="party-voter-base">
+           <span class="party-vb-label">${escapeHtml(t('voterBase'))}</span>
+           <ul class="party-vb-list">
+             ${baseGroups
+               .map(
+                 ({ group, pct }) => `
+                 <li class="party-vb-pill">
+                   <span class="swatch" style="width:9px;height:9px;background:${escapeHtml(group.color || 'var(--ink)')}"></span>
+                   <span>${escapeHtml(pick(group, 'name'))}</span>
+                   <strong>${pct}%</strong>
+                 </li>`
+               )
+               .join('')}
+           </ul>
+         </div>`
+      : '';
+
+    return `
+      <article class="party-card" style="--accent:${escapeHtml(p.color)}">
+        <div class="party-top">
+          <span class="party-badge">${escapeHtml(pick(p, 'shortName'))}</span>
+          ${ideology ? `<span class="ideology-tag">${escapeHtml(ideology)}</span>` : ''}
+        </div>
+        <h3 class="party-name">${escapeHtml(pick(p, 'name'))}</h3>
+        <p class="party-leader"><span class="label">${escapeHtml(t('leader'))}</span>${escapeHtml(pick(p, 'leader') || '—')}</p>
+        <p class="party-desc">${escapeHtml(pick(p, 'description') || '')}</p>
+        ${voterBaseHtml}
+        <div class="party-foot">${strongholdText}</div>
+      </article>`;
+  };
+
+  const isUnrepresented = (p) =>
+    Boolean(p.unrepresented || (p.nonVoting && !(statesLedMap[p.id]?.length > 0)));
+  const represented = state.data.parties.filter((p) => !isUnrepresented(p));
+  const unrepresented = state.data.parties.filter((p) => isUnrepresented(p));
+
+  representedGrid.innerHTML = represented.map(renderCard).join('');
+  unrepresentedGrid.innerHTML = unrepresented.map(renderCard).join('');
+}
+
+function showIdeologyHoverCard(ideologyId, anchorEl) {
+  const card = $('ideologyHoverCard');
+  const iconEl = $('ideologyHoverIcon');
+  const titleEl = $('ideologyHoverTitle');
+  const hintEl = $('ideologyHoverHint');
+  const ideology = getIdeology(ideologyId);
+  if (!card || !anchorEl || !ideology) return;
+
+  if (iconEl) iconEl.textContent = ideology.icon || '◆';
+  if (titleEl) titleEl.textContent = pick(ideology, 'name');
+  if (hintEl) hintEl.textContent = t('clickForMoreInfo');
+
+  card.hidden = false;
+
+  // Position centered above the hovered pill (or below if near the top edge)
+  const rect = anchorEl.getBoundingClientRect();
+  const cardRect = card.getBoundingClientRect();
+  const gap = 8;
+
+  let left = rect.left + rect.width / 2 - cardRect.width / 2;
+  left = Math.max(12, Math.min(left, window.innerWidth - cardRect.width - 12));
+
+  let top = rect.top - cardRect.height - gap;
+  if (top < 12) {
+    top = rect.bottom + gap;
+  }
+
+  card.style.left = `${Math.round(left)}px`;
+  card.style.top = `${Math.round(top)}px`;
+}
+
+function hideIdeologyHoverCard() {
+  const card = $('ideologyHoverCard');
+  if (card && !card.hidden) {
+    card.hidden = true;
+  }
 }
 
 /* ---------------- NEWS & MODAL ---------------- */
@@ -925,39 +1898,23 @@ function closeArticleModal() {
 /* ---------------- READER COMMENTS ---------------- */
 
 function renderComments() {
-  const list = $('commentList');
-  if (!list || !state.data?.comments) return;
+  const img = $('liveFeedPhoto');
+  if (!img) return;
 
-  const comments = state.data.comments;
-  const avatarColors = ['#1A7DB1', '#2E6F40', '#B45309', '#991B1B', '#4338CA', '#3F3F46'];
+  const sources = (state.data?.feedPictures || [])
+    .map((src) => String(src || '').trim())
+    .filter(Boolean);
 
-  if ($('commentCount')) {
-    $('commentCount').textContent = t('recentMessages', { count: comments.length });
+  if (!sources.length) {
+    img.hidden = true;
+    return;
   }
 
-  list.innerHTML = comments
-    .map((c, idx) => {
-      const authorName = pick(c, 'author') || t('readerFallback');
-      const initials = authorName
-        .split(/\s+/)
-        .map((w) => w[0])
-        .join('')
-        .slice(0, 2)
-        .toUpperCase();
-      const bg = avatarColors[idx % avatarColors.length];
-      return `
-        <li class="comment">
-          <div class="avatar" style="background:${bg}" aria-hidden="true">${escapeHtml(initials)}</div>
-          <div>
-            <div class="comment-meta">
-              <span class="comment-author">${escapeHtml(authorName)}</span>
-              ${pick(c, 'time') ? `<time>${escapeHtml(pick(c, 'time'))}</time>` : ''}
-            </div>
-            <p class="comment-text">${escapeHtml(pick(c, 'text') || '')}</p>
-          </div>
-        </li>`;
-    })
-    .join('');
+  img.src = sources[Math.floor(Math.random() * sources.length)];
+  img.hidden = false;
+  img.onerror = () => {
+    img.hidden = true;
+  };
 }
 /* ---------------- BOOTSTRAP ---------------- */
 
@@ -988,6 +1945,64 @@ async function init() {
         document.documentElement.classList.remove('modal-open');
       });
     }
+
+// --- Ideology Modal, Hover Card & Keyboard Events ---
+const scopeSwitch = $('cloutScopeSwitch');
+if (scopeSwitch) {
+  scopeSwitch.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-clout-scope]');
+    if (!btn) return;
+    const nextScope = btn.dataset.cloutScope;
+    if (nextScope && nextScope !== state.cloutScope) {
+      state.cloutScope = nextScope;
+      renderInterestGroups();
+    }
+  });
+}
+
+    const igGrid = $('interestGroupsGrid');
+    if (igGrid) {
+      igGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ideology-id]');
+        if (btn) openIdeologyModal(btn.dataset.ideologyId);
+      });
+
+      igGrid.addEventListener('mouseover', (e) => {
+        const btn = e.target.closest('[data-ideology-id]');
+        if (!btn || btn.contains(e.relatedTarget)) return;
+        showIdeologyHoverCard(btn.dataset.ideologyId, btn);
+      });
+
+      igGrid.addEventListener('mouseout', (e) => {
+        const btn = e.target.closest('[data-ideology-id]');
+        if (!btn || btn.contains(e.relatedTarget)) return;
+        hideIdeologyHoverCard();
+      });
+
+      igGrid.addEventListener('focusin', (e) => {
+        const btn = e.target.closest('[data-ideology-id]');
+        if (btn) showIdeologyHoverCard(btn.dataset.ideologyId, btn);
+      });
+
+      igGrid.addEventListener('focusout', (e) => {
+        const btn = e.target.closest('[data-ideology-id]');
+        if (btn && !btn.contains(e.relatedTarget)) hideIdeologyHoverCard();
+      });
+    }
+
+    window.addEventListener('scroll', hideIdeologyHoverCard, { passive: true });
+
+    if ($('ideologyModalClose')) {
+      $('ideologyModalClose').addEventListener('click', closeIdeologyModal);
+    }
+    if ($('ideologyModal')) {
+      $('ideologyModal').addEventListener('click', (e) => {
+        if (e.target === $('ideologyModal')) closeIdeologyModal();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeIdeologyModal();
+    });
   } catch (err) {
     console.error('Failed to initialize app:', err);
     const errBox = $('loadError');

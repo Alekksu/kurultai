@@ -285,26 +285,26 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 
 .lang-btn {
   background: transparent;
-  border: 1px solid var(--line, #d6d2c4);
+  border: 1px solid var(--line);
   border-radius: 4px;
   padding: 2px 7px;
   font: inherit;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: var(--muted, #6b685f);
+  color: var(--muted);
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .lang-btn:hover {
-  color: var(--ink, #1c1b18);
-  border-color: var(--ink, #1c1b18);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 .lang-btn.is-active {
-  background: var(--ink, #1c1b18);
-  border-color: var(--ink, #1c1b18);
+  background: var(--ink);
+  border-color: var(--ink);
   color: #fff;
 }
 
@@ -354,7 +354,220 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   width: 8px; height: 8px; border-radius: 2px; background: var(--accent);
 }
 
+
+/* ---------- Parliament Section ---------- */
+.parliament-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.parliament-stat-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--ink);
+  color: #fff;
+}
+
+.parliament-stat-pill--outline {
+  background: var(--card);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
+.parliament-card {
+  position: relative;
+  padding: clamp(20px, 3vw, 30px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Hemicycle */
+.hemicycle-stage {
+  width: 100%;
+  max-width: 350px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.parliament-hemicycle {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hemicycle-seat {
+  stroke: rgba(24, 24, 27, 0.18);
+  stroke-width: 1;
+  cursor: pointer;
+  transition: opacity 0.16s ease, stroke-width 0.16s ease;
+}
+
+.hemicycle-seat.is-active {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.parliament-card.has-highlight .hemicycle-seat:not(.is-active) {
+  opacity: 0.28;
+}
+
+.hemicycle-total {
+  font-family: var(--font-sans);
+  font-size: 34px;
+  font-weight: 800;
+  fill: var(--ink);
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* Pie + Breakdown Grid */
+.parliament-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 370px) minmax(0, 1fr);
+  gap: clamp(24px, 3.5vw, 40px);
+  align-items: center;
+}
+
+.pie-stage {
+  width: 100%;
+  max-width: 400px;
+}
+
+.parliament-pie {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 18px rgba(24, 24, 27, 0.08));
+}
+
+.pie-slice {
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.16s ease;
+}
+
+.pie-slice.is-active {
+  transform: translate(var(--dx, 0px), var(--dy, 0px));
+}
+
+.parliament-card.has-highlight .pie-slice:not(.is-active) {
+  opacity: 0.68;
+}
+
+.pie-slice-shape {
+  stroke: var(--card);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.pie-slice-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Compact Party Breakdown */
+.parliament-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parliament-row {
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease, opacity 0.16s ease;
+}
+
+.parliament-row:focus-visible,
+.parliament-row.is-active {
+  background: var(--card);
+  border-color: var(--ink);
+  transform: translateX(3px);
+  outline: none;
+}
+
+.parliament-card.has-highlight .parliament-row:not(.is-active) {
+  opacity: 0.62;
+}
+
+.parliament-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 0.82rem;
+}
+
+.parliament-row-head .swatch {
+  width: 11px;
+  height: 11px;
+  box-shadow: inset 0 0 0 1px rgba(24, 24, 27, 0.16);
+}
+
+.parliament-row-seats {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.parliament-row-seats small {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.parliament-row .bar-track {
+  height: 7px;
+}
+
+.parliament-row-regions {
+  margin: 4px 0 0;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+@media (max-width: 767px) {
+  .parliament-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Parties ---------- */
+.party-group + .party-group {
+  margin-top: clamp(32px, 4.5vw, 48px);
+  padding-top: clamp(24px, 3.5vw, 36px);
+  border-top: 1px dashed var(--line);
+}
+
+.party-group-title {
+  margin: 0 0 18px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 .party-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
 
 .party-card {
@@ -420,6 +633,648 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .news-card--lead .news-title { font-size: clamp(1.65rem, 3.4vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; }
 .news-card--lead .news-summary { font-size: 1.02rem; max-width: 60ch; }
 
+/* ---------- State Panel 100% Interest Group Bar & Legend ---------- */
+.state-ig-block {
+  margin: 0 0 24px;
+}
+
+.state-ig-bar {
+  display: flex;
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #EFEDE7;
+  gap: 1.5px;
+  margin-bottom: 12px;
+}
+
+.state-ig-seg {
+  height: 100%;
+  min-width: 2px;
+  transition: opacity 0.15s ease;
+}
+
+.state-ig-bar:hover .state-ig-seg {
+  opacity: 0.78;
+}
+
+.state-ig-bar .state-ig-seg:hover {
+  opacity: 1;
+}
+
+.state-ig-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.state-ig-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.state-ig-legend-item .swatch {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+}
+
+.state-ig-legend-name {
+  font-weight: 600;
+}
+
+.state-ig-legend-val {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.state-ig-legend-val small {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ---------- 1. Population Tab & 100% Clout Bar ---------- */
+.population-panel {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.population-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+}
+
+.population-panel-title {
+  margin: 2px 0 0;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.population-panel-sub {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.overall-ig-box {
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.overall-ig-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.overall-ig-total {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.overall-ig-bar {
+  display: flex;
+  width: 100%;
+  height: 22px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #EFEDE7;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+
+.overall-ig-seg {
+  height: 100%;
+  min-width: 4px;
+  transition: opacity 0.15s ease;
+}
+
+.overall-ig-bar:hover .overall-ig-seg {
+  opacity: 0.78;
+}
+
+.overall-ig-bar .overall-ig-seg:hover {
+  opacity: 1;
+}
+
+.overall-ig-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.overall-ig-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.overall-ig-legend-name {
+  font-weight: 600;
+}
+
+.overall-ig-legend-val {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 2. Interest Group Cards & Ideology Badges ---------- */
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.ig-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--ig-color);
+  border-radius: 12px;
+  padding: 18px;
+  gap: 14px;
+}
+
+.ig-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ig-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ig-color-crest {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--ig-color);
+  flex-shrink: 0;
+}
+
+.ig-card-name {
+  margin: 0;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ig-clout-pill {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ig-color);
+  background: color-mix(in srgb, var(--ig-color) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ig-color) 28%, transparent);
+}
+
+.ig-card-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.ig-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.ig-ideology-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ig-ideology-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #FAF8F3;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.ig-ideology-btn:hover {
+  background: #F3EFE4;
+  border-color: var(--ig-color, var(--ink));
+  transform: translateY(-1px);
+}
+
+.ig-trait-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  background: color-mix(in srgb, var(--ig-color) 14%, #FFFFFF);
+  border: 1px solid color-mix(in srgb, var(--ig-color) 30%, transparent);
+}
+
+.ig-allegiance-wrap {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.ig-support-bar {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #EFEDE7;
+  gap: 1.5px;
+  margin-bottom: 8px;
+}
+
+.ig-support-seg {
+  height: 100%;
+  min-width: 3px;
+}
+
+.ig-support-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ig-support-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+.ig-support-chip strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Controlled / Global Clout Scope Switch ---------- */
+.overall-ig-top {
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.overall-ig-heading-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.overall-ig-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--ink-soft);
+  background: #F2EFE9;
+  border: 1px solid var(--border);
+}
+
+.overall-ig-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clout-scope-switch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: #F2EFE9;
+  border: 1px solid var(--border);
+}
+
+.clout-scope-btn {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.clout-scope-btn:hover {
+  color: var(--ink);
+}
+
+.clout-scope-btn.is-active {
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Victoria 3 Ideology Hover Preview Card ---------- */
+.v3-ideology-hover[hidden] {
+  display: none !important;
+}
+
+.v3-ideology-hover {
+  position: fixed;
+  z-index: 950;
+  min-width: 270px;
+  max-width: 340px;
+  pointer-events: none;
+  background: #231D20;
+  color: #EAE2D3;
+  border: 1px solid #4A3E42;
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+  animation: v3HoverFade 0.12s ease-out;
+}
+
+@keyframes v3HoverFade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.v3-ideology-hover-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #342B2F 0%, #262023 100%);
+  border-bottom: 1px solid #4A3E42;
+}
+
+.v3-ideology-hover-title-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.v3-ideology-emblem--sm {
+  width: 28px;
+  height: 28px;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.v3-ideology-hover-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #F5EFE2;
+  white-space: nowrap;
+}
+
+.v3-ideology-hover-foot {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #ABA093;
+  background: #211B1E;
+}
+/* ---------- 3. Victoria 3 Ideology Inspector Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(18, 15, 16, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+.v3-ideology-dialog {
+  max-width: 560px;
+  width: 92vw;
+  padding: 0;
+  background: #231D20;
+  color: #EAE2D3;
+  border: 1px solid #4A3E42;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.v3-ideology-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, #342B2F 0%, #262023 100%);
+  border-bottom: 1px solid #4A3E42;
+}
+
+.v3-ideology-title-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.v3-ideology-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  background: radial-gradient(circle at 30% 30%, #3E544C, #1D2925);
+  border: 2px solid #8A7A5E;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.6);
+}
+
+.v3-ideology-title {
+  margin: 0;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #F5EFE2;
+}
+
+.v3-ideology-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.v3-ideology-tag {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #A89C8E;
+}
+
+.v3-ideology-dialog .modal-close {
+  color: #C7BCB0;
+  background: transparent;
+  border: none;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.v3-ideology-dialog .modal-close:hover {
+  color: #FFFFFF;
+}
+
+.v3-ideology-body {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.v3-stance-cat {
+  font-size: 0.92rem;
+  color: #ABA093;
+  margin-bottom: 4px;
+}
+
+.v3-stance-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.v3-stance-row {
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+/* ---------- Ideology Modal Stance Verb Colors ---------- */
+.v3-stance-verb.is-strongly-endorse {
+  color: #6EE787;
+}
+
+.v3-stance-verb.is-endorse {
+  color: #A7F3A0;
+}
+
+.v3-stance-verb.is-neutral {
+  color: #C7BFB2;
+}
+
+.v3-stance-verb.is-oppose {
+  color: #F59E6C;
+}
+
+.v3-stance-verb.is-strongly-oppose {
+  color: #F87171;
+}
+.v3-ideology-desc {
+  margin: 4px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #3B3236;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #B4A89A;
+}
+
+.v3-ideology-holders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #3B3236;
+  font-size: 0.8rem;
+  color: #A89C8E;
+}
+
+.v3-holders-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.v3-holder-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid #4A3E42;
+  color: #EAE2D3;
+  font-weight: 600;
+}
+
 /* ---------- Comments ---------- */
 .comments-panel {
   display: flex; flex-direction: column; overflow: hidden;
@@ -429,6 +1284,18 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .live-pill {
   display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px;
   font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft);
+}
+
+.live-photo-stage {
+  padding: 16px;
+}
+
+.live-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
 }
 .live-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
 .live-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--live); animation: pulse 1.8s ease-out infinite; }
