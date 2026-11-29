@@ -627,86 +627,83 @@
         }
       }
     },
-    "popularStances": {
-      "national_liberation_war": {
-        "id": "national_liberation_war",
-        "isPopularStance": true,
-        "name": "National Liberation War",
-        "nameRu": "Национально-освободительная война",
-        "nameUz": "Milliy ozodlik uruşi",
-        "options": {
-          "support_total_war": {
-            "id": "support_total_war",
-            "name": "Support Total War",
-            "nameRu": "Поддержка тотальной войны",
-            "nameUz": "Yalpi uruşni qöllab-quvvatlaş",
-            "requires": "Popular Stance (Cannot be enacted manually)",
-            "requiresRu": "Общественная позиция (не принимается как закон)",
-            "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
-            "desc": "Demands full mobilization of all manpower, supplies, and territory for decisive military victory.",
-            "descRu": "Требует полной мобилизации всех сил, запасов и земель ради решающей военной победы.",
-            "descUz": "Hal qiluvçi harbiy ğalaba uçun barcha kuç, zaxira va hududlarni töliq safarbar etişni talab qiladi."
-          },
-          "basmachi_action": {
-            "id": "basmachi_action",
-            "name": "Basmachi Action",
-            "nameRu": "Басмаческое движение (партизанская борьба)",
-            "nameUz": "Bosmaçilik harakati (qörboşilar kuraşi)",
-            "requires": "Popular Stance (Cannot be enacted manually)",
-            "requiresRu": "Общественная позиция (не принимается как закон)",
-            "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
-            "desc": "Armed guerrilla warfare led by local korbashis raiding garrisons, rail lines, and requisition detachments.",
-            "descRu": "Партизанская война отрядов курбаши против гарнизонов, железных дорог и продотрядов.",
-            "descUz": "Qörboşi dastalarining qal’alar, temiryöllar va musodara otryadlariga qarşi partizanlik kuraşi."
-          },
-          "local_insubordination": {
-            "id": "local_insubordination",
-            "name": "Local Insubordination",
-            "nameRu": "Неповиновение на местах",
-            "nameUz": "Mahalliy böysunmaslik",
-            "requires": "Popular Stance (Cannot be enacted manually)",
-            "requiresRu": "Общественная позиция (не принимается как закон)",
-            "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
-            "desc": "Villages and bazaars quietly boycott drafts, hide grain stores, and ignore outside decrees.",
-            "descRu": "Кишлаки и базары саботируют призыв, прячут хлеб и игнорируют приказы центра.",
-            "descUz": "Qişloqlar va bozorlar safarbarlikni boykot qiladi, ğallani yaşiradi va markaz farmonlariga böysunmaydi."
-          },
-          "ignore_war": {
-            "id": "ignore_war",
-            "name": "Ignore / Non-Involvement",
-            "nameRu": "Уклонение и невмешательство",
-            "nameUz": "Aralaşmaslik va e’tiborsiz qoldiriş",
-            "requires": "Popular Stance (Cannot be enacted manually)",
-            "requiresRu": "Общественная позиция (не принимается как закон)",
-            "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
-            "desc": "Refuses to take sides in the conflict, focusing solely on daily survival and local commerce.",
-            "descRu": "Отказ занимать чью-либо сторону в войне ради сохранения мирной жизни и торговли.",
-            "descUz": "Tinç hayot va kundalik savdoni saqlab qoliş uçun uruşda heç bir tomonni qöllab-quvvatlamaslik."
-          },
-          "suppress_activists": {
-            "id": "suppress_activists",
-            "name": "Suppress Anti-State Activists",
-            "nameRu": "Подавление антигосударственных агитаторов",
-            "nameUz": "Davlatga qarşi faollarni bostiriş",
-            "requires": "Popular Stance (Cannot be enacted manually)",
-            "requiresRu": "Общественная позиция (не принимается как закон)",
-            "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
-            "desc": "Uses police surveillance, censorship, and preventive arrests to silence political agitators and rebels.",
-            "descRu": "Полицейский сыск, цензура и превентивные аресты против подрывных агитаторов и мятежников.",
-            "descUz": "Siyosiy tarğibotçilar va isyonçilarni töxtatiş uçun mirşab nazorati, senzura va hibsga olişlar."
-          },
-          "red_terror": {
-            "id": "red_terror",
-            "name": "Red Terror",
-            "nameRu": "Красный террор",
-            "nameUz": "Qizil terror",
-            "requires": "Popular Stance (Cannot be enacted manually)",
-            "requiresRu": "Общественная позиция (не принимается как закон)",
-            "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
-            "desc": "Extrajudicial Cheka reprisals, hostage seizures, and merciless class purges against counter-revolutionaries.",
-            "descRu": "Внесудебные расправы ЧК, взятие заложников и беспощадные классовые чистки против врагов революции.",
-            "descUz": "İnqilob duşmanlariga qarşi favqulodda komissiya qatağonlari, garovga oliş va ayovsiz sinfiy tozalovlar."
-          }
+    "public_stance": {
+      "id": "public_stance",
+      "name": "Public Stance",
+      "nameRu": "Общественная позиция",
+      "nameUz": "Ommaviy munosabat",
+      "options": {
+        "support_total_war": {
+          "id": "support_total_war",
+          "name": "Support Total War",
+          "nameRu": "Поддержка тотальной войны",
+          "nameUz": "Yalpi uruşni qöllab-quvvatlaş",
+          "requires": "Popular Stance (Cannot be enacted manually)",
+          "requiresRu": "Общественная позиция (не принимается как закон)",
+          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+          "desc": "Demands full mobilization of all manpower, supplies, and territory for decisive military victory.",
+          "descRu": "Требует полной мобилизации всех сил, запасов и земель ради решающей военной победы.",
+          "descUz": "Hal qiluvçi harbiy ğalaba uçun barcha kuç, zaxira va hududlarni töliq safarbar etişni talab qiladi."
+        },
+        "basmachi_action": {
+          "id": "basmachi_action",
+          "name": "Basmachi Action",
+          "nameRu": "Басмаческое движение (партизанская борьба)",
+          "nameUz": "Bosmaçilik harakati (qörboşilar kuraşi)",
+          "requires": "Popular Stance (Cannot be enacted manually)",
+          "requiresRu": "Общественная позиция (не принимается как закон)",
+          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+          "desc": "Armed guerrilla warfare led by local korbashis raiding garrisons, rail lines, and requisition detachments.",
+          "descRu": "Партизанская война отрядов курбаши против гарнизонов, железных дорог и продотрядов.",
+          "descUz": "Qörboşi dastalarining qal’alar, temiryöllar va musodara otryadlariga qarşi partizanlik kuraşi."
+        },
+        "local_insubordination": {
+          "id": "local_insubordination",
+          "name": "Local Insubordination",
+          "nameRu": "Неповиновение на местах",
+          "nameUz": "Mahalliy böysunmaslik",
+          "requires": "Popular Stance (Cannot be enacted manually)",
+          "requiresRu": "Общественная позиция (не принимается как закон)",
+          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+          "desc": "Villages and bazaars quietly boycott drafts, hide grain stores, and ignore outside decrees.",
+          "descRu": "Кишлаки и базары саботируют призыв, прячут хлеб и игнорируют приказы центра.",
+          "descUz": "Qişloqlar va bozorlar safarbarlikni boykot qiladi, ğallani yaşiradi va markaz farmonlariga böysunmaydi."
+        },
+        "ignore_war": {
+          "id": "ignore_war",
+          "name": "Ignore / Non-Involvement",
+          "nameRu": "Уклонение и невмешательство",
+          "nameUz": "Aralaşmaslik va e’tiborsiz qoldiriş",
+          "requires": "Popular Stance (Cannot be enacted manually)",
+          "requiresRu": "Общественная позиция (не принимается как закон)",
+          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+          "desc": "Refuses to take sides in the conflict, focusing solely on daily survival and local commerce.",
+          "descRu": "Отказ занимать чью-либо сторону в войне ради сохранения мирной жизни и торговли.",
+          "descUz": "Tinç hayot va kundalik savdoni saqlab qoliş uçun uruşda heç bir tomonni qöllab-quvvatlamaslik."
+        },
+        "suppress_activists": {
+          "id": "suppress_activists",
+          "name": "Suppress Anti-State Activists",
+          "nameRu": "Подавление антигосударственных агитаторов",
+          "nameUz": "Davlatga qarşi faollarni bostiriş",
+          "requires": "Popular Stance (Cannot be enacted manually)",
+          "requiresRu": "Общественная позиция (не принимается как закон)",
+          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+          "desc": "Uses police surveillance, censorship, and preventive arrests to silence political agitators and rebels.",
+          "descRu": "Полицейский сыск, цензура и превентивные аресты против подрывных агитаторов и мятежников.",
+          "descUz": "Siyosiy tarğibotçilar va isyonçilarni töxtatiş uçun mirşab nazorati, senzura va hibsga olişlar."
+        },
+        "red_terror": {
+          "id": "red_terror",
+          "name": "Red Terror",
+          "nameRu": "Красный террор",
+          "nameUz": "Qizil terror",
+          "requires": "Popular Stance (Cannot be enacted manually)",
+          "requiresRu": "Общественная позиция (не принимается как закон)",
+          "requiresUz": "Ommaviy munosabat (qonun sifatida qabul qilinmaydi)",
+          "desc": "Extrajudicial Cheka reprisals, hostage seizures, and merciless class purges against counter-revolutionaries.",
+          "descRu": "Внесудебные расправы ЧК, взятие заложников и беспощадные классовые чистки против врагов революции.",
+          "descUz": "İnqilob duşmanlariga qarşi favqulodda komissiya qatağonlari, garovga oliş va ayovsiz sinfiy tozalovlar."
         }
       }
     }
@@ -939,7 +936,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "stronglyEndorse": [
             "suppress_activists"
           ],
@@ -1190,7 +1187,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "stronglyEndorse": [
             "support_total_war"
           ],
@@ -1314,7 +1311,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "endorse": [
             "ignore_war",
             "local_insubordination"
@@ -1420,7 +1417,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "stronglyEndorse": [
             "local_insubordination"
           ],
@@ -1468,7 +1465,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "endorse": [
             "local_insubordination",
             "ignore_war"
@@ -1507,7 +1504,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "endorse": [
             "basmachi_action",
             "local_insubordination"
@@ -1582,7 +1579,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "endorse": [
             "suppress_activists",
             "support_total_war"
@@ -1647,7 +1644,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "stronglyEndorse": [
             "basmachi_action"
           ],
@@ -1695,7 +1692,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "endorse": [
             "local_insubordination",
             "basmachi_action"
@@ -1760,7 +1757,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "stronglyEndorse": [
             "basmachi_action",
             "support_total_war"
@@ -1852,7 +1849,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "stronglyEndorse": [
             "suppress_activists",
             "support_total_war"
@@ -1952,7 +1949,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "stronglyEndorse": [
             "red_terror",
             "support_total_war"
@@ -2020,7 +2017,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "stronglyEndorse": [
             "red_terror",
             "support_total_war"
@@ -2262,7 +2259,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "stronglyEndorse": [
             "local_insubordination",
             "basmachi_action"
@@ -2365,7 +2362,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "stronglyEndorse": [
             "red_terror"
           ],
@@ -2416,7 +2413,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "stronglyEndorse": [
             "suppress_activists"
           ],
@@ -2460,7 +2457,7 @@
           ]
         },
         {
-          "category": "national_liberation_war",
+          "category": "public_stance",
           "stronglyEndorse": [
             "support_total_war"
           ],
@@ -2471,7 +2468,7 @@
       ]
     }
   },
-  "interestGroups": [
+"interestGroups": [
     {
       "id": "ulema",
       "name": "Ulema",
@@ -2491,6 +2488,14 @@
         "unrecognized": 18,
         "basmach": 12,
         "liberty": 5
+      },
+      "alignment": {
+        "apolitical": 63.6,
+        "liberty": 3.2,
+        "alash": 1.1,
+        "civic": 7.7,
+        "unity": 21.6,
+        "green": 2.8
       }
     },
     {
@@ -2513,6 +2518,14 @@
         "civic": 14,
         "unity": 7,
         "green": 5
+      },
+      "alignment": {
+        "apolitical": 26.3,
+        "liberty": 21.9,
+        "alash": 16.1,
+        "civic": 13.8,
+        "unity": 12.1,
+        "green": 9.8
       }
     },
     {
@@ -2535,6 +2548,13 @@
         "unrecognized": 14,
         "green": 5,
         "basmach": 3
+      },
+      "alignment": {
+        "apolitical": 53.3,
+        "liberty": 17.1,
+        "alash": 4.4,
+        "unity": 9.4,
+        "green": 15.8
       }
     },
     {
@@ -2552,9 +2572,14 @@
       ],
       "support": {
         "liberty": 42,
-        "green": 32,
-        "unity": 18,
-        "unrecognized": 8
+        "green": 40,
+        "unity": 18
+      },
+      "alignment": {
+        "apolitical": 72.8,
+        "liberty": 9.7,
+        "green": 14.6,
+        "unity": 2.9
       }
     },
     {
@@ -2577,6 +2602,14 @@
         "basmach": 14,
         "liberty": 8,
         "green": 4
+      },
+      "alignment": {
+        "apolitical": 79.2,
+        "unity": 5.9,
+        "unrecognized": 6.9,
+        "basmach": 5.0,
+        "liberty": 1.0,
+        "green": 2.0
       }
     },
     {
@@ -2599,6 +2632,13 @@
         "basmach": 16,
         "unrecognized": 12,
         "civic": 6
+      },
+      "alignment": {
+        "apolitical": 85.9,
+        "unity": 3.0,
+        "unrecognized": 2.0,
+        "basmach": 8.1,
+        "liberty": 1.0
       }
     },
     {
@@ -2620,6 +2660,11 @@
         "unity": 14,
         "basmach": 6,
         "liberty": 4
+      },
+      "alignment": {
+        "apolitical": 93.4,
+        "unrecognized": 5.5,
+        "basmach": 1.1
       }
     },
     {
@@ -2642,6 +2687,14 @@
         "green": 10,
         "unity": 5,
         "alash": 3
+      },
+      "alignment": {
+        "apolitical": 70.3,
+        "civic": 14.9,
+        "liberty": 3.3,
+        "green": 8.3,
+        "unity": 0.8,
+        "alash": 2.4
       }
     },
     {
@@ -2659,10 +2712,16 @@
         "russian_imperialist"
       ],
       "support": {
-        "civic": 48,
-        "green": 44,
+        "civic": 40,
+        "green": 52,
         "liberty": 5,
         "unrecognized": 3
+      },
+      "alignment": {
+        "apolitical": 81.7,
+        "civic": 7.7,
+        "liberty": 1.0,
+        "green": 9.6
       }
     }
   ],
@@ -2752,6 +2811,7 @@
       "shortNameRu": "НП",
       "shortNameUz": "TO",
       "nonVoting": true,
+      "unrepresented": true,
       "color": "#EFE8D5",
       "ideology": "Autonomism, Dynastic & Tribal Loyalism",
       "ideologyRu": "Автономизм, династический и родоплеменной лоялизм",
@@ -2786,12 +2846,11 @@
     {
       "id": "apolitical",
       "unvotable": true,
-      
       "name": "Apolitical / Non-Aligned",
       "nameRu": "Аполитичные / Вне партий",
       "nameUz": "Siyosatga aralashmaydiganlar",
       "shortName": "AP",
-            "nonVoting": true,
+      "nonVoting": true,
       "leader": "—",
       "color": "#8E877D",
       "ideologies": [
@@ -2810,6 +2869,7 @@
       "shortName": "A",
       "shortNameRu": "A",
       "shortNameUz": "A",
+      "unrepresented": true,
       "nonVoting": true,
       "color": "#ffa200",
       "ideology": "Reformism, Nationalism",
