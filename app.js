@@ -6,8 +6,12 @@ const state = {
   igIdeologyOverrides: {},
   partyIdeologyOverrides: {},
   cloutScope: 'controlled',
+  activeLaws: {},
+  isLawAdmin: false,
+  inspectedLawCatId: null,
   selectedAlignmentPartyId: null,
-  displayedNews: []
+  displayedNews: [],
+  selectedRadicalStatus: null,
 };
 
 // 1. Track active language in state (defaults to saved choice or 'en')
@@ -24,6 +28,7 @@ function initLanguageSwitch() {
     });
     document.documentElement.lang = state.lang;
     applyLanguageUpdates();
+    renderRadicalsChart()
   };
 
   buttons.forEach((btn) => {
@@ -37,6 +42,45 @@ function initLanguageSwitch() {
   });
 
   syncButtons();
+}
+
+state.theme = localStorage.getItem('siteTheme') || 'light';
+
+function applyTheme(theme) {
+  state.theme = theme === 'dark' ? 'dark' : 'light';
+  const isDark = state.theme === 'dark';
+
+  if (isDark) {
+    document.documentElement.dataset.theme = 'dark';
+  } else {
+    delete document.documentElement.dataset.theme;
+  }
+
+  localStorage.setItem('siteTheme', state.theme);
+
+  const btn = $('themeToggle');
+  const icon = $('themeToggleIcon');
+  const label = $('themeToggleLabel');
+  if (btn) btn.setAttribute('aria-pressed', String(isDark));
+  if (icon) icon.textContent = isDark ? '☀' : '☾';
+  if (label) label.textContent = isDark ? 'Light' : 'Dark';
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#1A130F' : '#F8F7F4');
+}
+
+function initThemeSwitch() {
+  applyTheme(state.theme);
+  const btn = $('themeToggle');
+  if (!btn) return;
+
+  btn.addEventListener('click', () => {
+    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    if (state.data) {
+      initMap();
+      renderPopulationAlignmentCharts();
+    }
+  });
 }
 
 function applyStaticTranslations() {
@@ -60,6 +104,10 @@ function applyLanguageUpdates() {
   renderParliament();
   renderParties();
   renderInterestGroups();
+  renderLawsPage();
+  if (state.inspectedLawCatId) {
+    openLawCategoryModal(state.inspectedLawCatId);
+  }
   renderPopulationAlignmentCharts();
   renderNews(false, false);
   renderComments();
@@ -68,6 +116,43 @@ function applyLanguageUpdates() {
 
 const UI_STRINGS = {
   en: {
+    mostControversialLaw: 'Most Controversial Law',
+radicalsCaused: '+{pct}% Radicals',
+noControversialLaws: 'No enacted laws are currently generating radicals.',
+    radicalsEyebrow: 'Political Stability',
+radicalsHeading: 'Radicals & Loyalists',
+radicalsLabel: 'Radicals',
+loyalistsLabel: 'Loyalists',
+neutralActiveLabel: 'Neutral (Ideological)',
+igRadicalsEyebrow: 'Law Alignment by Stratum',
+igRadicalsHeading: 'Interest Group Radicalism & Loyalty',
+igRadicalsFilterHeading: '{status} — Interest Group Share',
+igRadicalsHint: 'Apolitical pops remain neutral. Ideological groups radicalize when active laws oppose their beliefs.',
+radicalizedByLaws: 'Opposes active: {laws}',
+pleasedByLaws: 'Endorses active: {laws}',
+noIdeologyNeutral: 'No active law friction',
+    allIdeologiesHeading: 'All Possible Ideologies',
+    lawGroupTag: 'Law Category',
+    otherOptionsHeading: 'Alternative Options',
+    viewOptionsHint: 'View {count} options',
+    alternativeOptionBadge: 'Alternative',
+    readOnlyLawNotice: 'Laws are set by the government and cannot be changed by visitors.',
+    navLaws: 'Laws',
+    lawsEyebrow: 'Governance & Institutions',
+    lawsHeading: 'Active Laws & Reforms',
+    lawsSubtitle: 'Inspect enacted laws, compare alternative reforms, and review prerequisites and interest group reactions.',
+    resetLawsBtn: 'Reset to Default Laws',
+    currentlyEnacted: 'Currently Enacted',
+    availableReforms: 'Available Reforms & Alternatives',
+    enactLawBtn: 'Enact Law',
+    enactedBadge: 'Active',
+    noPrerequisites: 'No special prerequisites',
+    igEndorseLabel: 'Endorsed by',
+    igOpposeLabel: 'Opposed by',
+    popularStancesEyebrow: 'Grassroots Attitudes',
+    popularStancesHeading: 'Popular Stances',
+    popularStancesSubtitle: 'Prevailing public and factional attitudes that cannot be enacted manually by decree.',
+    cannotEnactManually: 'Group Attitude · Cannot be enacted manually',
     socialComposition: 'Social Composition',
     voterBase: 'Voter Base',
     popularStancePrefix: 'Popular stance on {category}',
@@ -168,6 +253,43 @@ const UI_STRINGS = {
     close: 'Close'
   },
   ru: {
+    mostControversialLaw: 'Самый спорный закон',
+radicalsCaused: '+{pct}% радикалов',
+noControversialLaws: 'Действующие законы сейчас не вызывают радикализации.',
+    radicalsEyebrow: 'Политическая стабильность',
+radicalsHeading: 'Радикалы и лоялисты',
+radicalsLabel: 'Радикалы',
+loyalistsLabel: 'Лоялисты',
+neutralActiveLabel: 'Нейтральные (идейные)',
+igRadicalsEyebrow: 'Отношение слоёв к законам',
+igRadicalsHeading: 'Радикализм и лояльность групп интересов',
+igRadicalsFilterHeading: '{status} — доля по группам интересов',
+igRadicalsHint: 'Аполитичное население остаётся нейтральным. Идейные группы радикализируются, если действующие законы противоречат их взглядам.',
+radicalizedByLaws: 'Против законов: {laws}',
+pleasedByLaws: 'Поддерживают: {laws}',
+noIdeologyNeutral: 'Нет острых противоречий с законами',
+    allIdeologiesHeading: 'Все возможные идеологии',
+    lawGroupTag: 'Категория законов',
+    otherOptionsHeading: 'Альтернативные варианты',
+    viewOptionsHint: 'Вариантов: {count}',
+    alternativeOptionBadge: 'Альтернатива',
+    readOnlyLawNotice: 'Законы устанавливаются правительством и недоступны для изменения посетителям.',
+    navLaws: 'Законы',
+    lawsEyebrow: 'Управление и институты',
+    lawsHeading: 'Действующие законы и реформы',
+    lawsSubtitle: 'Текущее законодательство, доступные альтернативы, условия принятия и реакция групп интересов.',
+    resetLawsBtn: 'Сбросить к исходным законам',
+    currentlyEnacted: 'Действующий закон',
+    availableReforms: 'Доступные реформы и альтернативы',
+    enactLawBtn: 'Принять закон',
+    enactedBadge: 'Действует',
+    noPrerequisites: 'Особых условий нет',
+    igEndorseLabel: 'Поддерживают',
+    igOpposeLabel: 'Против',
+    popularStancesEyebrow: 'Общественные настроения',
+    popularStancesHeading: 'Общественные позиции',
+    popularStancesSubtitle: 'Позиции групп и населения, которые невозможно ввести или отменить указом.',
+    cannotEnactManually: 'Позиция групп · Не принимается указом',
     socialComposition: 'Социальный состав',
     voterBase: 'Электоральная база',
     popularStancePrefix: 'Народная позиция по вопросу: {category}',
@@ -268,6 +390,43 @@ const UI_STRINGS = {
     close: 'Закрыть'
   },
   uz: {
+    mostControversialLaw: 'Eng bahsli qonun',
+radicalsCaused: '+{pct}% radikal',
+noControversialLaws: 'Amaldagi qonunlar hozircha radikallashuv keltirib chiqarmayapti.',
+    radicalsEyebrow: 'Siyosiy barqarorlik',
+radicalsHeading: 'Radikallar va loyallar',
+radicalsLabel: 'Radikallar',
+loyalistsLabel: 'Loyallar',
+neutralActiveLabel: 'Betaraf (ğoyaviy)',
+igRadicalsEyebrow: 'Qatlamlarning qonunlarga munosabati',
+igRadicalsHeading: 'İjtimoiy qatlamlar radikalligi va sadoqati',
+igRadicalsFilterHeading: '{status} — qatlamlar uluşi',
+igRadicalsHint: 'Siyosatdan yiroq aholi betaraf qoladi. Ğoyaviy qatlamlar amaldagi qonunlar ularning qarashlariga zid bölsa, radikallaşadi.',
+radicalizedByLaws: 'Amaldagi qonunlarga qarşi: {laws}',
+pleasedByLaws: 'Qöllab-quvvatlaydi: {laws}',
+noIdeologyNeutral: 'Qonunlar bilan keskin ziddiyat yöq',
+    allIdeologiesHeading: 'Barcha mumkin bölgan ğoyalar',
+    lawGroupTag: 'Qonun toifasi',
+    otherOptionsHeading: 'Muqobil variantlar',
+    viewOptionsHint: '{count} ta variant',
+    alternativeOptionBadge: 'Muqobil',
+    readOnlyLawNotice: 'Qonunlar hukumat tomonidan belgilanadi va tashrif buyuruvchilar ularni o‘zgartira olmaydi.',
+    navLaws: 'Qonunlar',
+    lawsEyebrow: 'Boşqaruv va muassasalar',
+    lawsHeading: 'Amaldagi qonunlar va islohotlar',
+    lawsSubtitle: 'Joriy qonunlar, ularni almaştiriş imkoniyatlari, şartlari va ijtimoiy qatlamlar munosabati.',
+    resetLawsBtn: 'Dastlabki qonunlarga qaytiş',
+    currentlyEnacted: 'Amaldagi qonun',
+    availableReforms: 'Almashtirish mumkin bölgan qonunlar',
+    enactLawBtn: 'Qonunni qabul qiliş',
+    enactedBadge: 'Amalda',
+    noPrerequisites: 'Maxsus şartlar yöq',
+    igEndorseLabel: 'Qöllab-quvvatlaydi',
+    igOpposeLabel: 'Qarşi',
+    popularStancesEyebrow: 'Ommaviy kayfiyat',
+    popularStancesHeading: 'Ommaviy munosabatlar',
+    popularStancesSubtitle: 'Farmon bilan qabul qilib bölmaydigan ijtimoiy va partiyaviy munosabatlar.',
+    cannotEnactManually: 'Qatlam munosabati · Qonun sifatida qabul qilinmaydi',
     socialComposition: 'İjtimoiy tarkib',
     voterBase: 'Saylovçilar bazasi',
     popularStancePrefix: '{category} böyiça ommabop qarash',
@@ -579,7 +738,7 @@ function renderPopulationAlignmentCharts(focusPartyId = null) {
     .filter((s) => s.meta && s.pct > 0)
     .sort((a, b) => (a.meta.id === 'apolitical' ? -1 : b.meta.id === 'apolitical' ? 1 : b.pct - a.pct));
 
-// Build CSS conic-gradient pie chart
+  // Build CSS conic-gradient pie chart
   let cursor = 0;
   const gradientStops = slices.map((s, idx) => {
     const start = cursor;
@@ -656,7 +815,377 @@ function renderPopulationAlignmentCharts(focusPartyId = null) {
         </div>`;
     })
     .join('');
+  pieEl.style.background = gradientStops.length
+    ? `conic-gradient(${gradientStops.join(', ')})`
+    : (state.theme === 'dark' ? '#32261E' : '#ECE8E0');
 }
+
+function getGroupRadicalismBreakdown(group) {
+  const gAlign = getGroupAlignmentMap(group);
+  const apolitical = Number(gAlign.apolitical) || 0;
+  const activePool = Math.max(0, 100 - apolitical);
+  const ideologyIds = getGroupIdeologyIds(group);
+  const lawEntries = Object.entries(state.data?.laws || {});
+
+  if (!ideologyIds.length || !lawEntries.length || activePool <= 0) {
+    return {
+      radicals: 0,
+      loyalists: 0,
+      neutral: Number(activePool.toFixed(1)),
+      apolitical: Number(apolitical.toFixed(1)),
+      opposedLaws: [],
+      endorsedLaws: []
+    };
+  }
+
+  let endorsePoints = 0;
+  let opposePoints = 0;
+  const opposedLaws = [];
+  const endorsedLaws = [];
+
+  for (const [catId, cat] of lawEntries) {
+    const activeId = getActiveLawId(catId);
+    const activeOpt = activeId ? cat?.options?.[activeId] : null;
+    if (!activeId || !activeOpt) continue;
+
+    let lawScore = 0;
+    for (const id of ideologyIds) {
+      const ideo = getIdeology(id);
+      if (!ideo?.stances) continue;
+      for (const st of ideo.stances) {
+        if (st.category !== catId) continue;
+        if (Array.isArray(st.stronglyEndorse) && st.stronglyEndorse.includes(activeId)) lawScore += 2;
+        else if (Array.isArray(st.endorse) && st.endorse.includes(activeId)) lawScore += 1;
+        if (Array.isArray(st.stronglyOppose) && st.stronglyOppose.includes(activeId)) lawScore -= 2;
+        else if (Array.isArray(st.oppose) && st.oppose.includes(activeId)) lawScore -= 1;
+      }
+    }
+
+    if (lawScore < 0) {
+      opposePoints += Math.abs(lawScore);
+      opposedLaws.push(pick(activeOpt, 'name'));
+    } else if (lawScore > 0) {
+      endorsePoints += lawScore;
+      endorsedLaws.push(pick(activeOpt, 'name'));
+    }
+  }
+
+  const denom = Math.max(lawEntries.length, endorsePoints + opposePoints, 1);
+  const radicals = Number(((activePool * opposePoints) / denom).toFixed(1));
+  const loyalists = Number(((activePool * endorsePoints) / denom).toFixed(1));
+  const neutral = Number(Math.max(0, activePool - radicals - loyalists).toFixed(1));
+
+  return {
+    radicals,
+    loyalists,
+    neutral,
+    apolitical: Number(apolitical.toFixed(1)),
+    opposedLaws,
+    endorsedLaws
+  };
+}
+
+function getPopulationRadicalism(scope = state.cloutScope || 'controlled') {
+  const { shares: cloutMap, regionCount } = getOverallInterestGroupClout(scope);
+  const groups = state.data?.interestGroups || [];
+  const totals = { radicals: 0, loyalists: 0, neutral: 0, apolitical: 0 };
+  let totalWeight = 0;
+
+  groups.forEach((g) => {
+    const weight = Number(cloutMap[g.id]) || 0;
+    totalWeight += weight;
+    const b = getGroupRadicalismBreakdown(g);
+    totals.radicals += b.radicals * weight;
+    totals.loyalists += b.loyalists * weight;
+    totals.neutral += b.neutral * weight;
+    totals.apolitical += b.apolitical * weight;
+  });
+
+  if (totalWeight > 0) {
+    Object.keys(totals).forEach((k) => {
+      totals[k] = Number((totals[k] / totalWeight).toFixed(1));
+    });
+  } else {
+    totals.apolitical = 80;
+    totals.neutral = 20;
+  }
+
+  return { shares: totals, regionCount };
+}
+
+function getMostControversialLaw(scope = state.cloutScope || 'controlled') {
+  const { shares: cloutMap } = getOverallInterestGroupClout(scope);
+  const groups = state.data?.interestGroups || [];
+  const lawEntries = Object.entries(state.data?.laws || {});
+  if (!groups.length || !lawEntries.length) return null;
+
+  const lawTotals = {};
+  lawEntries.forEach(([catId, cat]) => {
+    const activeId = getActiveLawId(catId);
+    const activeOpt = activeId ? cat?.options?.[activeId] : null;
+    if (activeId && activeOpt) {
+      lawTotals[catId] = {
+        catId,
+        cat,
+        optionId: activeId,
+        option: activeOpt,
+        weightedRadicals: 0,
+        opposedGroups: []
+      };
+    }
+  });
+
+  let totalWeight = 0;
+
+  groups.forEach((g) => {
+    const weight = Number(cloutMap[g.id]) || 0;
+    totalWeight += weight;
+
+    const gAlign = getGroupAlignmentMap(g);
+    const apolitical = Number(gAlign.apolitical) || 0;
+    const activePool = Math.max(0, 100 - apolitical);
+    const ideologyIds = getGroupIdeologyIds(g);
+    if (!ideologyIds.length || activePool <= 0) return;
+
+    let endorsePoints = 0;
+    let opposePoints = 0;
+    const groupLawOppose = {};
+
+    for (const [catId] of lawEntries) {
+      const activeId = lawTotals[catId]?.optionId;
+      if (!activeId) continue;
+
+      let lawScore = 0;
+      for (const id of ideologyIds) {
+        const ideo = getIdeology(id);
+        if (!ideo?.stances) continue;
+        for (const st of ideo.stances) {
+          if (st.category !== catId) continue;
+          if (Array.isArray(st.stronglyEndorse) && st.stronglyEndorse.includes(activeId)) lawScore += 2;
+          else if (Array.isArray(st.endorse) && st.endorse.includes(activeId)) lawScore += 1;
+          if (Array.isArray(st.stronglyOppose) && st.stronglyOppose.includes(activeId)) lawScore -= 2;
+          else if (Array.isArray(st.oppose) && st.oppose.includes(activeId)) lawScore -= 1;
+        }
+      }
+
+      if (lawScore < 0) {
+        const absScore = Math.abs(lawScore);
+        opposePoints += absScore;
+        groupLawOppose[catId] = absScore;
+      } else if (lawScore > 0) {
+        endorsePoints += lawScore;
+      }
+    }
+
+    const denom = Math.max(lawEntries.length, endorsePoints + opposePoints, 1);
+
+    Object.entries(groupLawOppose).forEach(([catId, absScore]) => {
+      const groupRadPct = (activePool * absScore) / denom;
+      lawTotals[catId].weightedRadicals += groupRadPct * weight;
+      lawTotals[catId].opposedGroups.push({
+        name: pick(g, 'name'),
+        color: g.color || 'var(--ink)',
+        pct: Number(groupRadPct.toFixed(1)),
+        strong: absScore >= 2
+      });
+    });
+  });
+
+  const ranked = Object.values(lawTotals)
+    .map((entry) => ({
+      ...entry,
+      radicalPct: totalWeight > 0 ? Number((entry.weightedRadicals / totalWeight).toFixed(1)) : 0,
+      opposedGroups: entry.opposedGroups.sort((a, b) => b.pct - a.pct)
+    }))
+    .sort((a, b) => b.radicalPct - a.radicalPct || b.opposedGroups.length - a.opposedGroups.length);
+
+  return ranked[0] || null;
+}
+
+function getRadicalStatusMeta(statusId) {
+  const isDark = state.theme === 'dark';
+  const map = {
+    radicals: {
+      id: 'radicals',
+      name: t('radicalsLabel'),
+      color: isDark ? '#E05252' : '#DC2626'
+    },
+    loyalists: {
+      id: 'loyalists',
+      name: t('loyalistsLabel'),
+      color: isDark ? '#4ADE80' : '#16A34A'
+    },
+    neutral: {
+      id: 'neutral',
+      name: t('neutralActiveLabel'),
+      color: isDark ? '#D4AF6A' : '#D97706'
+    },
+    apolitical: {
+      id: 'apolitical',
+      name: t('apoliticalLabel'),
+      color: '#8E877D'
+    }
+  };
+  return map[statusId] || null;
+}
+
+function renderRadicalsChart(focusStatus = null) {
+  const pieEl = $('radicalsPie');
+  const legendEl = $('radicalsLegend');
+  const centerValEl = $('radicalsCenterVal');
+  const centerLblEl = $('radicalsCenterLbl');
+  const scopeTagEl = $('radicalsScopeTag');
+  const igBarsEl = $('igRadicalsBars');
+  const igTitleEl = $('igRadicalsTitle');
+  const clearBtn = $('clearRadicalsFilterBtn');
+  if (!pieEl || !legendEl || !igBarsEl) return;
+
+  const scope = state.cloutScope || 'controlled';
+  const { shares, regionCount } = getPopulationRadicalism(scope);
+  const activeStatus = focusStatus || state.selectedRadicalStatus;
+
+  if (scopeTagEl) {
+    scopeTagEl.textContent = `${t(scope === 'controlled' ? 'scopeControlled' : 'scopeGlobal')} · ${t('regionsCounted', { count: regionCount })}`;
+  }
+
+  const centerStatus = activeStatus || 'radicals';
+  const centerMeta = getRadicalStatusMeta(centerStatus);
+  if (centerValEl) centerValEl.textContent = `${shares[centerStatus] ?? 0}%`;
+  if (centerLblEl && centerMeta) centerLblEl.textContent = centerMeta.name;
+
+  const order = ['radicals', 'loyalists', 'neutral', 'apolitical'];
+  const slices = order
+    .map((id) => ({ meta: getRadicalStatusMeta(id), pct: shares[id] || 0 }))
+    .filter((s) => s.meta && s.pct > 0);
+
+  let cursor = 0;
+  const stops = slices.map((s, idx) => {
+    const start = cursor;
+    const end = idx === slices.length - 1 ? 100 : Math.min(100, cursor + s.pct);
+    cursor = end;
+    return `${s.meta.color} ${start.toFixed(2)}% ${end.toFixed(2)}%`;
+  });
+
+  pieEl.style.background = stops.length
+    ? `conic-gradient(${stops.join(', ')})`
+    : (state.theme === 'dark' ? '#32261E' : '#ECE8E0');
+
+  legendEl.innerHTML = order
+    .map((id) => {
+      const meta = getRadicalStatusMeta(id);
+      const pct = shares[id] || 0;
+      const isSelected = state.selectedRadicalStatus === id;
+      const isDimmed = activeStatus && activeStatus !== id;
+      return `
+        <li class="pop-pie-legend-item ${isSelected ? 'is-selected' : ''} ${isDimmed ? 'is-dimmed' : ''}"
+            data-radical-status="${escapeHtml(id)}">
+          <span class="swatch" style="background:${escapeHtml(meta.color)}"></span>
+          <span class="pop-pie-legend-name">${escapeHtml(meta.name)}</span>
+          <span class="pop-pie-legend-pct">${pct}%</span>
+        </li>`;
+    })
+    .join('');
+
+  if (clearBtn) clearBtn.hidden = !state.selectedRadicalStatus;
+  if (igTitleEl) {
+    if (activeStatus) {
+      const m = getRadicalStatusMeta(activeStatus);
+      igTitleEl.textContent = t('igRadicalsFilterHeading', { status: m?.name || activeStatus });
+    } else {
+      igTitleEl.textContent = t('igRadicalsHeading');
+    }
+  }
+
+  const groups = (state.data?.interestGroups || [])
+    .map((g) => ({ group: g, breakdown: getGroupRadicalismBreakdown(g) }))
+    .sort((a, b) => b.breakdown.radicals - a.breakdown.radicals);
+
+  igBarsEl.innerHTML = groups
+    .map(({ group: g, breakdown }) => {
+      const stackedHtml = order
+        .map((id) => {
+          const meta = getRadicalStatusMeta(id);
+          const val = breakdown[id] || 0;
+          if (val <= 0) return '';
+          const dimmed = activeStatus && activeStatus !== id ? 'is-dimmed' : '';
+          const highlighted = activeStatus === id ? 'is-highlighted' : '';
+          return `<span class="ig-align-seg ${dimmed} ${highlighted}"
+                        style="width:${val}%;background:${escapeHtml(meta.color)}"
+                        title="${escapeHtml(meta.name)}: ${val}%"></span>`;
+        })
+        .join('');
+
+      const focusKey = activeStatus || 'radicals';
+      const focusMeta = getRadicalStatusMeta(focusKey);
+      const focusVal = breakdown[focusKey] || 0;
+
+      const lawReason = breakdown.opposedLaws.length
+        ? t('radicalizedByLaws', { laws: breakdown.opposedLaws.join(', ') })
+        : breakdown.endorsedLaws.length
+          ? t('pleasedByLaws', { laws: breakdown.endorsedLaws.join(', ') })
+          : t('noIdeologyNeutral');
+
+      return `
+        <div class="ig-align-row">
+          <div class="ig-align-row-top">
+            <span class="ig-align-group-name">
+              <span class="swatch" style="background:${escapeHtml(g.color || 'var(--ink)')}"></span>
+              ${escapeHtml(pick(g, 'name'))}
+            </span>
+            <span class="ig-align-stat">${escapeHtml(focusMeta.name)}: ${focusVal}%</span>
+          </div>
+          <div class="ig-align-track" aria-hidden="true">${stackedHtml}</div>
+          <div class="ig-radical-reason">${escapeHtml(lawReason)}</div>
+        </div>`;
+    })
+    .join('');
+    const controversialBox = $('mostControversialLawBox');
+if (controversialBox) {
+  const topLaw = getMostControversialLaw(scope);
+  if (!topLaw || topLaw.radicalPct <= 0) {
+    controversialBox.innerHTML = `
+      <div class="controversial-law-kicker">${escapeHtml(t('mostControversialLaw'))}</div>
+      <p class="controversial-law-empty">${escapeHtml(t('noControversialLaws'))}</p>
+    `;
+  } else {
+    const icon = topLaw.option.icon || topLaw.cat.icon || '⚖';
+    const chipsHtml = topLaw.opposedGroups
+      .map(
+        (g) => `
+          <span class="law-reaction-chip ${g.strong ? 'is-strong' : ''}">
+            <span class="swatch" style="background:${escapeHtml(g.color)}"></span>
+            <span>${escapeHtml(g.name)}</span>
+          </span>`
+      )
+      .join('');
+
+    controversialBox.innerHTML = `
+      <div class="controversial-law-top">
+        <span class="controversial-law-kicker">${escapeHtml(t('mostControversialLaw'))}</span>
+        <span class="controversial-law-badge">${escapeHtml(t('radicalsCaused', { pct: topLaw.radicalPct }))}</span>
+      </div>
+      <button type="button" class="controversial-law-btn" data-open-law-cat="${escapeHtml(topLaw.catId)}">
+        <span class="v3-law-mini-emblem" aria-hidden="true">${escapeHtml(icon)}</span>
+        <div class="controversial-law-info">
+          <span class="controversial-law-cat">${escapeHtml(pick(topLaw.cat, 'name'))}</span>
+          <strong class="controversial-law-name">${escapeHtml(pick(topLaw.option, 'name'))}</strong>
+        </div>
+        <span class="v3-law-slot-chevron" aria-hidden="true">›</span>
+      </button>
+      <div class="controversial-law-groups">
+        <span class="law-reaction-lbl">${escapeHtml(t('igOpposeLabel'))}:</span>
+        <div class="law-reaction-chips">${chipsHtml}</div>
+      </div>
+    `;
+
+    const openBtn = controversialBox.querySelector('[data-open-law-cat]');
+    if (openBtn) {
+      openBtn.addEventListener('click', () => openLawCategoryModal(topLaw.catId));
+    }
+  }
+}
+}
+
 
 /* ---------------- SITE CHROME ---------------- */
 
@@ -696,6 +1225,28 @@ function getIdeology(id) {
   return registry[id] || null;
 }
 
+function getAllIdeologies() {
+  const registry = state.data?.ideologies;
+  if (!registry) return [];
+  const list = Array.isArray(registry)
+    ? registry
+    : Object.entries(registry).map(([id, item]) => ({ id, ...item }));
+  return list
+    .filter((item) => item && item.id)
+    .sort((a, b) => pick(a, 'name').localeCompare(pick(b, 'name')));
+}
+
+function getAllIdeologies() {
+  const registry = state.data?.ideologies;
+  if (!registry) return [];
+  const list = Array.isArray(registry)
+    ? registry
+    : Object.entries(registry).map(([id, item]) => ({ id, ...item }));
+  return list
+    .filter((item) => item && item.id)
+    .sort((a, b) => pick(a, 'name').localeCompare(pick(b, 'name')));
+}
+
 function getGroupIdeologyIds(group) {
   if (!group) return [];
   const override = state.igIdeologyOverrides?.[group.id];
@@ -716,6 +1267,8 @@ function getVotableParties() {
 function setGroupIdeologies(groupId, ideologyIds) {
   state.igIdeologyOverrides[groupId] = [...ideologyIds];
   renderInterestGroups();
+  renderLawsPage();
+  renderRadicalsChart()
 }
 
 function addGroupIdeology(groupId, ideologyId) {
@@ -857,6 +1410,7 @@ function getPartyIdeologyIds(party) {
 function setPartyIdeologies(partyId, ideologyIds) {
   state.partyIdeologyOverrides[partyId] = [...ideologyIds];
   renderParties();
+  renderLawsPage();
 }
 
 function addPartyIdeology(partyId, ideologyId) {
@@ -987,6 +1541,322 @@ function closeIdeologyModal() {
   modal.hidden = true;
   document.documentElement.classList.remove('modal-open');
 }
+
+/* ---------------- LAWS & REFORMS PAGE ---------------- */
+
+function getActiveLawId(catId) {
+  const cat = state.data?.laws?.[catId];
+  if (!cat?.options) return null;
+  const chosen = state.activeLaws?.[catId] || state.data?.activeLaws?.[catId];
+  if (chosen && cat.options[chosen]) return chosen;
+  return Object.keys(cat.options)[0] || null;
+}
+
+// Admin-ready helpers for dynamic law updates
+function setLawAdminMode(enabled) {
+  state.isLawAdmin = Boolean(enabled);
+  const resetBtn = $('resetLawsBtn');
+  if (resetBtn) resetBtn.hidden = !state.isLawAdmin;
+  renderLawsPage();
+  if (state.inspectedLawCatId) {
+    openLawCategoryModal(state.inspectedLawCatId);
+  }
+}
+
+function setActiveLaw(catId, optionId) {
+  const cat = state.data?.laws?.[catId];
+  if (!cat?.options?.[optionId]) return false;
+
+  state.activeLaws[catId] = optionId;
+  renderLawsPage();
+
+  if (state.inspectedLawCatId === catId) {
+    openLawCategoryModal(catId);
+  }
+
+  window.dispatchEvent(
+    new CustomEvent('turkestan:lawChanged', {
+      detail: {
+        categoryId: catId,
+        lawId: optionId,
+        activeLaws: getResolvedActiveLaws()
+      }
+    })
+  );
+  return true;
+}
+
+function setActiveLaws(lawsMap = {}) {
+  if (!lawsMap || typeof lawsMap !== 'object') return;
+  Object.entries(lawsMap).forEach(([catId, optionId]) => {
+    if (state.data?.laws?.[catId]?.options?.[optionId]) {
+      state.activeLaws[catId] = optionId;
+    }
+  });
+  renderLawsPage();
+  if (state.inspectedLawCatId) {
+    openLawCategoryModal(state.inspectedLawCatId);
+  }
+}
+
+function resetActiveLaws() {
+  state.activeLaws = {};
+  renderLawsPage();
+  if (state.inspectedLawCatId) {
+    openLawCategoryModal(state.inspectedLawCatId);
+  }
+}
+
+function getResolvedActiveLaws() {
+  const resolved = {};
+  Object.keys(state.data?.laws || {}).forEach((catId) => {
+    resolved[catId] = getActiveLawId(catId);
+  });
+  return resolved;
+}
+
+function getLawReactionBreakdown(catId, optionId) {
+  const endorse = [];
+  const oppose = [];
+
+  const scoreIdeologies = (ideologyIds) => {
+    let score = 0;
+    for (const id of ideologyIds) {
+      const ideo = getIdeology(id);
+      if (!ideo?.stances) continue;
+      for (const st of ideo.stances) {
+        if (st.category !== catId) continue;
+        if (Array.isArray(st.stronglyEndorse) && st.stronglyEndorse.includes(optionId)) score += 2;
+        else if (Array.isArray(st.endorse) && st.endorse.includes(optionId)) score += 1;
+        if (Array.isArray(st.stronglyOppose) && st.stronglyOppose.includes(optionId)) score -= 2;
+        else if (Array.isArray(st.oppose) && st.oppose.includes(optionId)) score -= 1;
+      }
+    }
+    return score;
+  };
+
+  (state.data?.interestGroups || []).forEach((g) => {
+    const score = scoreIdeologies(getGroupIdeologyIds(g));
+    if (score > 0) endorse.push({ name: pick(g, 'name'), color: g.color || 'var(--ink)', strong: score >= 2 });
+    else if (score < 0) oppose.push({ name: pick(g, 'name'), color: g.color || 'var(--ink)', strong: score <= -2 });
+  });
+
+  (state.data?.parties || [])
+    .filter((p) => !isUnvotableParty(p))
+    .forEach((p) => {
+      const score = scoreIdeologies(getPartyIdeologyIds(p));
+      if (score > 0) endorse.push({ name: pick(p, 'shortName') || pick(p, 'name'), color: p.color || 'var(--ink)', strong: score >= 2 });
+      else if (score < 0) oppose.push({ name: pick(p, 'shortName') || pick(p, 'name'), color: p.color || 'var(--ink)', strong: score <= -2 });
+    });
+
+  return { endorse, oppose };
+}
+
+function renderReactionChipsHtml(catId, optionId) {
+  const { endorse, oppose } = getLawReactionBreakdown(catId, optionId);
+  if (!endorse.length && !oppose.length) return '';
+
+  const renderGroup = (items, label, cls) =>
+    items.length
+      ? `<div class="law-reaction-row ${cls}">
+           <span class="law-reaction-lbl">${escapeHtml(label)}:</span>
+           <div class="law-reaction-chips">
+             ${items
+        .map(
+          (item) => `
+                 <span class="law-reaction-chip ${item.strong ? 'is-strong' : ''}">
+                   <span class="swatch" style="background:${escapeHtml(item.color)}"></span>
+                   <span>${escapeHtml(item.name)}</span>
+                 </span>`
+        )
+        .join('')}
+           </div>
+         </div>`
+      : '';
+
+  return `
+    <div class="law-reactions">
+      ${renderGroup(endorse, t('igEndorseLabel'), 'is-endorse')}
+      ${renderGroup(oppose, t('igOpposeLabel'), 'is-oppose')}
+    </div>`;
+}
+
+function renderLawsPage() {
+  const lawsGrid = $('lawsGrid');
+  const stancesGrid = $('popularStancesGrid');
+  const resetBtn = $('resetLawsBtn');
+  if (resetBtn) resetBtn.hidden = !state.isLawAdmin;
+  if (!lawsGrid || !state.data?.laws) return;
+
+  lawsGrid.innerHTML = Object.entries(state.data.laws)
+    .map(([catId, cat]) => {
+      const activeId = getActiveLawId(catId);
+      const activeOpt = activeId ? cat.options[activeId] : null;
+      const totalOptions = Object.keys(cat.options || {}).length;
+      const icon = activeOpt?.icon || cat.icon || '⚖';
+      const { endorse, oppose } = activeId
+        ? getLawReactionBreakdown(catId, activeId)
+        : { endorse: [], oppose: [] };
+
+      const dotsHtml = [
+        ...endorse.map((i) => `<span class="v3-slot-dot is-endorse" style="background:${escapeHtml(i.color)}" title="${escapeHtml(t('igEndorseLabel'))}: ${escapeHtml(i.name)}"></span>`),
+        ...oppose.map((i) => `<span class="v3-slot-dot is-oppose" style="background:${escapeHtml(i.color)}" title="${escapeHtml(t('igOpposeLabel'))}: ${escapeHtml(i.name)}"></span>`)
+      ].join('');
+
+      return `
+        <button type="button"
+                class="v3-law-slot"
+                data-open-law-cat="${escapeHtml(catId)}"
+                aria-haspopup="dialog">
+          <div class="v3-law-slot-emblem" aria-hidden="true">${escapeHtml(icon)}</div>
+          <div class="v3-law-slot-body">
+            <div class="v3-law-slot-top">
+              <span class="v3-law-slot-cat">${escapeHtml(pick(cat, 'name'))}</span>
+              <span class="v3-law-slot-badge">${escapeHtml(t('enactedBadge'))}</span>
+            </div>
+            <div class="v3-law-slot-name">
+              ${escapeHtml(activeOpt ? pick(activeOpt, 'name') : '—')}
+            </div>
+            <div class="v3-law-slot-foot">
+              <span class="v3-law-slot-hint">${escapeHtml(t('viewOptionsHint', { count: totalOptions }))}</span>
+              ${dotsHtml ? `<span class="v3-slot-dots">${dotsHtml}</span>` : ''}
+            </div>
+          </div>
+          <span class="v3-law-slot-chevron" aria-hidden="true">›</span>
+        </button>`;
+    })
+    .join('');
+
+  if (stancesGrid && state.data?.popularStances) {
+    stancesGrid.innerHTML = Object.entries(state.data.popularStances)
+      .map(([catId, cat]) => {
+        const optionsHtml = Object.entries(cat.options || {})
+          .map(
+            ([optId, opt]) => `
+            <div class="law-alt-item">
+              <div class="law-alt-head">
+                <strong class="law-alt-title">${escapeHtml(pick(opt, 'name'))}</strong>
+                <span class="law-req-pill has-req">${escapeHtml(t('cannotEnactManually'))}</span>
+              </div>
+              <p class="law-opt-desc">${escapeHtml(pick(opt, 'desc'))}</p>
+              ${renderReactionChipsHtml(catId, optId)}
+            </div>`
+          )
+          .join('');
+
+        return `
+          <article class="law-category-card law-category-card--stance">
+            <div class="law-cat-header">
+              <h3 class="law-cat-title">${escapeHtml(pick(cat, 'name'))}</h3>
+            </div>
+            <div class="law-alt-list">${optionsHtml}</div>
+          </article>`;
+      })
+      .join('');
+  }
+  renderRadicalsChart()
+}
+
+function openLawCategoryModal(catId) {
+  hideIdeologyHoverCard();
+  hideLawHoverCard();
+
+  const modal = $('lawInspectorModal');
+  const titleEl = $('lawModalTitle');
+  const iconEl = $('lawModalIcon');
+  const countEl = $('lawModalCount');
+  const bodyEl = $('lawInspectorModalBody');
+  const cat = state.data?.laws?.[catId];
+  if (!modal || !bodyEl || !cat) return;
+
+  state.inspectedLawCatId = catId;
+
+  const activeId = getActiveLawId(catId);
+  const activeOpt = activeId ? cat.options[activeId] : null;
+  const allEntries = Object.entries(cat.options || {});
+  const otherEntries = allEntries.filter(([optId]) => optId !== activeId);
+
+  if (titleEl) titleEl.textContent = pick(cat, 'name');
+  if (iconEl) iconEl.textContent = activeOpt?.icon || cat.icon || '⚖';
+  if (countEl) countEl.textContent = t('viewOptionsHint', { count: allEntries.length });
+
+  const activeReq = activeOpt ? pick(activeOpt, 'requires') : '';
+  const activeHtml = activeOpt
+    ? `<div class="v3-law-enacted-card">
+         <div class="law-active-top">
+           <span class="law-status-pill is-active">${escapeHtml(t('currentlyEnacted'))}</span>
+           <span class="law-req-pill ${activeReq ? 'has-req' : ''}">
+             ${escapeHtml(activeReq || t('noPrerequisites'))}
+           </span>
+         </div>
+         <div class="v3-law-option-title-row">
+           <span class="v3-law-mini-emblem" aria-hidden="true">${escapeHtml(activeOpt.icon || cat.icon || '⚖')}</span>
+           <h4 class="law-active-title">${escapeHtml(pick(activeOpt, 'name'))}</h4>
+         </div>
+         <p class="law-opt-desc">${escapeHtml(pick(activeOpt, 'desc'))}</p>
+         ${renderReactionChipsHtml(catId, activeId)}
+       </div>`
+    : '';
+
+  const alternativesHtml = otherEntries.length
+    ? `<div class="v3-law-options-section">
+         <div class="v3-law-options-head">
+           <span class="law-alt-heading">${escapeHtml(t('otherOptionsHeading'))}</span>
+           ${!state.isLawAdmin ? `<span class="v3-law-readonly-note">${escapeHtml(t('readOnlyLawNotice'))}</span>` : ''}
+         </div>
+         <div class="law-alt-list">
+           ${otherEntries
+      .map(([optId, opt]) => {
+        const reqText = pick(opt, 'requires');
+        const actionHtml = state.isLawAdmin
+          ? `<button type="button"
+                            class="btn-secondary law-enact-btn"
+                            data-enact-cat="${escapeHtml(catId)}"
+                            data-enact-law="${escapeHtml(optId)}">
+                      ${escapeHtml(t('enactLawBtn'))}
+                    </button>`
+          : `<span class="v3-law-alt-badge">${escapeHtml(t('alternativeOptionBadge'))}</span>`;
+
+        return `
+                 <div class="law-alt-item v3-law-option-card">
+                   <div class="law-alt-head">
+                     <div class="v3-law-option-title-row">
+                       <span class="v3-law-mini-emblem" aria-hidden="true">${escapeHtml(opt.icon || cat.icon || '⚖')}</span>
+                       <div>
+                         <strong class="law-alt-title">${escapeHtml(pick(opt, 'name'))}</strong>
+                         <div class="law-req-pill ${reqText ? 'has-req' : ''}">
+                           ${escapeHtml(reqText || t('noPrerequisites'))}
+                         </div>
+                       </div>
+                     </div>
+                     ${actionHtml}
+                   </div>
+                   <p class="law-opt-desc">${escapeHtml(pick(opt, 'desc'))}</p>
+                   ${renderReactionChipsHtml(catId, optId)}
+                 </div>`;
+      })
+      .join('')}
+         </div>
+       </div>`
+    : '';
+
+  bodyEl.innerHTML = `${activeHtml}${alternativesHtml}`;
+  modal.hidden = false;
+  document.documentElement.classList.add('modal-open');
+}
+
+function closeLawCategoryModal() {
+  const modal = $('lawInspectorModal');
+  state.inspectedLawCatId = null;
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  if ($('ideologyModal')?.hidden !== false) {
+    document.documentElement.classList.remove('modal-open');
+  }
+}
+
+
+
 
 function getOverallInterestGroupClout(scope = state.cloutScope || 'controlled') {
   const sums = {};
@@ -1140,7 +2010,23 @@ function renderInterestGroups() {
         </article>`;
     })
     .join('');
+    const allIdeoList = $('allIdeologiesList');
+const allIdeoCount = $('allIdeologiesCount');
+if (allIdeoList) {
+  const allIdeologies = getAllIdeologies();
+  if (allIdeoCount) allIdeoCount.textContent = allIdeologies.length;
+  allIdeoList.innerHTML = allIdeologies
+    .map(
+      (ideo) => `
+        <button type="button" class="ig-ideology-btn" data-ideology-id="${escapeHtml(ideo.id)}">
+          <span class="ig-trait-icon" aria-hidden="true">${escapeHtml(ideo.icon || '◆')}</span>
+          <span class="ig-trait-title">${escapeHtml(pick(ideo, 'name'))}</span>
+        </button>`
+    )
+    .join('');
+}
   renderPopulationAlignmentCharts()
+  renderRadicalsChart()
 }
 
 /* ---------------- PARLIAMENT PIE CHART ---------------- */
@@ -1457,6 +2343,8 @@ function renderParliament() {
     .join('');
 }
 
+
+
 /* ---------------- INTERACTIVE MAP ---------------- */
 
 function initMap() {
@@ -1561,6 +2449,8 @@ function initMap() {
     });
   });
   renderOccupationOutlines();
+  const noDataFill = state.theme === 'dark' ? '#2B211A' : '#DEDBD2';
+  // use noDataFill in place of '#DEDBD2'
 }
 
 function renderOccupationOutlines() {
@@ -1929,6 +2819,8 @@ function renderStateDetails(region) {
     });
   });
 }
+
+
 /* ---------------- POLITICAL PARTIES ---------------- */
 
 function renderParties() {
@@ -2218,11 +3110,46 @@ async function init() {
     }
     state.data = await response.json();
 
+    initThemeSwitch();
     initLanguageSwitch();
 
     const pieEl = $('popAlignmentPie');
     const legendEl = $('popAlignmentLegend');
     const clearAlignBtn = $('clearAlignmentFilterBtn');
+
+    const lawsGrid = $('lawsGrid');
+    if (lawsGrid) {
+      lawsGrid.addEventListener('click', (e) => {
+        const slot = e.target.closest('[data-open-law-cat]');
+        if (!slot) return;
+        openLawCategoryModal(slot.dataset.openLawCat);
+      });
+    }
+
+    const lawModal = $('lawInspectorModal');
+    if (lawModal) {
+      lawModal.addEventListener('click', (e) => {
+        if (e.target === lawModal) {
+          closeLawCategoryModal();
+          return;
+        }
+        const enactBtn = e.target.closest('[data-enact-cat][data-enact-law]');
+        if (enactBtn && state.isLawAdmin) {
+          setActiveLaw(enactBtn.dataset.enactCat, enactBtn.dataset.enactLaw);
+        }
+      });
+    }
+
+    if ($('lawInspectorModalClose')) {
+      $('lawInspectorModalClose').addEventListener('click', closeLawCategoryModal);
+    }
+
+    const resetLawsBtn = $('resetLawsBtn');
+    if (resetLawsBtn) {
+      resetLawsBtn.addEventListener('click', () => {
+        if (state.isLawAdmin) resetActiveLaws();
+      });
+    }
 
     if (legendEl) {
       legendEl.addEventListener('click', (e) => {
@@ -2324,6 +3251,7 @@ async function init() {
     bindIdeologyTriggers($('interestGroupsGrid'));
     bindIdeologyTriggers($('representedPartyGrid'));
     bindIdeologyTriggers($('unrepresentedPartyGrid'));
+    bindIdeologyTriggers($('allIdeologiesList'));
 
     window.addEventListener('scroll', hideIdeologyHoverCard, { passive: true });
 
@@ -2336,7 +3264,10 @@ async function init() {
       });
     }
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeIdeologyModal();
+      if (e.key === 'Escape') {
+        closeIdeologyModal();
+        closeLawCategoryModal();
+      }
     });
 
     const ideologyModalBody = $('ideologyModalBody');
@@ -2388,7 +3319,43 @@ async function init() {
       errBox.innerHTML = `<strong>Unable to load election data:</strong> ${escapeHtml(err.message)}. Make sure you are serving this folder over HTTP rather than opening <code>index.html</code> directly via <code>file://</code>.`;
     }
   }
+const radicalsLegend = $('radicalsLegend');
+const radicalsPie = $('radicalsPie');
+const clearRadicalsBtn = $('clearRadicalsFilterBtn');
 
+if (radicalsLegend) {
+  radicalsLegend.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-radical-status]');
+    if (!item) return;
+    const sid = item.dataset.radicalStatus;
+    state.selectedRadicalStatus = state.selectedRadicalStatus === sid ? null : sid;
+    renderRadicalsChart();
+  });
+
+  radicalsLegend.addEventListener('mouseover', (e) => {
+    const item = e.target.closest('[data-radical-status]');
+    if (item) renderRadicalsChart(item.dataset.radicalStatus);
+  });
+
+  radicalsLegend.addEventListener('mouseleave', () => {
+    renderRadicalsChart();
+  });
+}
+
+if (radicalsPie) {
+  radicalsPie.addEventListener('click', () => {
+    state.selectedRadicalStatus =
+      state.selectedRadicalStatus === 'radicals' ? null : 'radicals';
+    renderRadicalsChart();
+  });
+}
+
+if (clearRadicalsBtn) {
+  clearRadicalsBtn.addEventListener('click', () => {
+    state.selectedRadicalStatus = null;
+    renderRadicalsChart();
+  });
+}
 }
 
 document.addEventListener('DOMContentLoaded', init);

@@ -708,7 +708,78 @@
       }
     }
   },
+  "activeLaws": {
+    "governance_system": "federative",
+    "representation": "free_association",
+    "judicial_system": "sharia_law",
+    "education": "religious_education",
+    "economy": "free_trade",
+    "land_ownership": "tenant_farmers",
+    "army_mobilization": "militia",
+    "state_stance": "part_of_russian_republic",
+    "diplomatic_stance": "diplomatic_neutral",
+    "bolshevism_stance": "cautious_bolshevism"
+  },
   "ideologies": {
+    "anti_bolshevism": {
+      "id": "anti_bolshevism",
+      "icon": "☭⃠",
+      "name": "Anti-Bolshevism",
+      "nameRu": "Антибольшевизм",
+      "nameUz": "Aksilbolşevizm",
+      "description": "United by opposition to Soviet decrees, expropriation, and militant atheism, this coalition defends private property, religious institutions, and local autonomy against Bolshevik rule.",
+      "descriptionRu": "Объединённое неприятием советских декретов, экспроприаций и воинствующего безбожия, это течение защищает частную собственность, веру и местный уклад от власти большевиков.",
+      "descriptionUz": "Şöro farmonlari, mol-mulk musodarasi va dinsizlik siyosatiga qarşi birlaşgan bu oqim xususiy mulkni, diniy qadriyatlarni va mahalliy tartibni bolşeviklar hokimiyatidan himoya qiladi.",
+      "stances": [
+        {
+          "category": "judicial_system",
+          "stronglyOppose": [
+            "revolutionary_tribunals",
+            "military_tribunals"
+          ]
+        },
+        {
+          "category": "land_ownership",
+          "Endorse": [
+            "privatized_land"
+          ],
+          "oppose": [
+            "communalism"
+          ],
+          "stronglyOppose": [
+            "kolkhoz_system"
+          ]
+        },
+        {
+          "category": "economy",
+          "stronglyEndorse": [
+            "free_trade"
+          ],
+          "stronglyOppose": [
+            "war_communism"
+          ]
+        },
+        {
+          "category": "education",
+          "stronglyOppose": [
+            "atheist_education"
+          ]
+        },
+        {
+          "category": "state_stance",
+          "stronglyOppose": [
+            "recognizes_red_authority",
+            "recognizes_tashkent_soviet"
+          ]
+        },
+        {
+          "category": "public_stance",
+          "stronglyOppose": [
+            "red_terror"
+          ]
+        }
+      ]
+    },
     "sharia_jurisprudence": {
       "id": "sharia_jurisprudence",
       "icon": "☪",
@@ -2083,19 +2154,22 @@
         }
       ]
     },
-    "garrison_chauvinist": {
-      "id": "garrison_chauvinist",
+    "velikorusskiy_chauvinism": {
+      "id": "velikorusskiy_chauvinism",
       "icon": "🎖",
-      "name": "Garrison Chauvinist",
-      "nameRu": "Гарнизонный шовинист",
-      "nameUz": "Qal’a şovinisti",
-      "description": "This faction backs the Tashkent Soviet, military tribunals, and at most a limited minority quota for Muslims.",
-      "descriptionRu": "Эта фракция опирается на Ташкентский Совет, военные трибуналы и допускает лишь ограниченную квоту для мусульман.",
-      "descriptionUz": "Uşbu oqim Toşkent Şörosi, harbiy tribunallar va musulmonlar uçun faqat çeglangan kvotani yoqlaydi.",
+      "name": "Velikorusskiy Chauvinism",
+      "nameRu": "Великорусский шовинизм",
+      "nameUz": "Uluğrus şovinizmi",
+      "description": "A pan-nationalist imperial doctrine, inherited by the Soviets, placing an artificial Eastern Slavic nation (the Velikorusskiy Narod) above both the native peoples of imperial holdings and Ukrainian, Belarusian, and Cossack nationalists.",
+      "descriptionRu": "Паннационалистическая имперская доктрина, унаследованная Советами и ставящая искусственную восточнославянскую общность («великорусский народ») выше коренных народов имперских окраин, а также украинских, белорусских и казачьих националистов.",
+      "descriptionUz": "Şörolar tomonidan meros qilib olingan umummillatçi imperiya aqidasi bölib, sun’iy şarqiy slavyan «uluğrus xalqi»ni ham imperiya mustamlakalaridagi yerli xalqlardan, ham ukrain, belarus va kazak millatçilaridan ustun qöyadi.",
       "stances": [
         {
           "category": "representation",
-          "endorse": [
+          "stronglyEndorse": [
+            "no_muslim_representation"
+          ],
+          "neutral": [
             "muslim_quota"
           ],
           "oppose": [
@@ -2106,21 +2180,31 @@
           ]
         },
         {
+          "category": "education",
+          "stronglyOppose": [
+            "religious_education"
+          ]
+        },
+        {
           "category": "judicial_system",
-          "stronglyEndorse": [
-            "military_tribunals"
-          ],
-          "endorse": [
-            "revolutionary_tribunals"
+          "stronglyOppose": [
+            "sharia_law"
           ]
         },
         {
           "category": "state_stance",
-          "stronglyEndorse": [
+          "stronglyOppose": [
+            "neutral_state_stance",
             "recognizes_tashkent_soviet"
           ],
+          "oppose": [
+            "recognize_russian_empire",
+            "recognize_russian_republic"
+          ],
           "endorse": [
-            "recognizes_red_authority"
+            "part_of_russian_empire",
+            "recognizes_red_authority",
+            "part_of_russian_republic"
           ]
         }
       ]
@@ -2468,7 +2552,7 @@
       ]
     }
   },
-"interestGroups": [
+  "interestGroups": [
     {
       "id": "ulema",
       "name": "Ulema",
@@ -2593,8 +2677,8 @@
       "descriptionUz": "Yirik qişloq boylari, boğ-roğ egalari va el-yurt oqsoqollari — xususiy yer mulki va suv taqsimoti huquqlarini himoya qiluvçilar.",
       "ideologies": [
         "monarchist_loyalist",
-        "aristocratic_republican",
-        "waqf_guardian"
+        "waqf_guardian",
+        "anti_bolshevism"
       ],
       "support": {
         "unity": 46,
@@ -2679,7 +2763,7 @@
       "ideologies": [
         "proletarian_egalitarian",
         "bolshevik_vanguard",
-        "garrison_chauvinist"
+        "velikorusskiy_chauvinism"
       ],
       "support": {
         "civic": 68,
@@ -2709,7 +2793,8 @@
       "ideologies": [
         "settler_tenure",
         "cossack_host_tradition",
-        "russian_imperialist"
+        "russian_imperialist",
+        "velikorusskiy_chauvinism"
       ],
       "support": {
         "civic": 40,

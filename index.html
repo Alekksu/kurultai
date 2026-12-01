@@ -26,6 +26,11 @@
     rel="stylesheet">
 
   <!-- Relative paths only, so the site works inside a GitHub Pages subfolder. -->
+  <script>
+    if (localStorage.getItem('siteTheme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
 </head>
@@ -39,15 +44,21 @@
     <div class="container dateline">
       <span id="todayDate">&nbsp;</span>
       <span class="dateline-edition" data-i18n="datelineEdition">Politics &middot; Elections &middot; Analysis</span>
-      <div class="lang-switch" role="group" aria-label="Language selection">
-        <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="ru">RU</button>
-        <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+      <div class="dateline-controls">
+        <button type="button" id="themeToggle" class="theme-toggle-btn" aria-pressed="false" title="Toggle dark mode">
+          <span id="themeToggleIcon" aria-hidden="true">☾</span>
+          <span id="themeToggleLabel">Dark</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+        </div>
       </div>
-    </div>
-    <div class="container masthead-main">
-      <h1 class="site-title" id="siteTitle">Ulug' Turkiston</h1>
-    </div>
+      <div class="container masthead-main">
+        <h1 class="site-title" id="siteTitle">Ulug' Turkiston</h1>
+      </div>
   </header>
 
   <nav class="site-nav" aria-label="Sections">
@@ -56,6 +67,8 @@
         <li><a href="#parliament" data-i18n="navParliament">Parliament</a></li>
         <li><a href="#parties" data-i18n="navParties">Parties</a></li>
         <li><a href="#populationTab" data-i18n="navPopulation">Population</a></li>
+        <li><a href="#lawsTab" class="nav-link" data-tab="lawsTab" data-i18n="navLaws">Laws</a>
+        <li>
         <li><a href="#map" data-i18n="navMap">Map</a></li>
         <li><a href="#news" data-i18n="navNews">News</a></li>
         <li><a href="#comments" data-i18n="navComments">Comments</a></li>
@@ -154,16 +167,19 @@
             </p>
           </div>
 
-<div class="overall-ig-box">
+          <div class="overall-ig-box">
             <div class="overall-ig-top">
               <div class="overall-ig-heading-group">
-                <span id="overallIgLabel" class="overall-ig-label" data-i18n="overallCloutLabelControlled">Controlled Territories Clout</span>
+                <span id="overallIgLabel" class="overall-ig-label" data-i18n="overallCloutLabelControlled">Controlled
+                  Territories Clout</span>
                 <span id="overallIgRegionCount" class="overall-ig-count"></span>
               </div>
               <div class="overall-ig-controls">
                 <div id="cloutScopeSwitch" class="clout-scope-switch" role="group" aria-label="Clout calculation scope">
-                  <button type="button" class="clout-scope-btn is-active" data-clout-scope="controlled" data-i18n="scopeControlled">Controlled</button>
-                  <button type="button" class="clout-scope-btn" data-clout-scope="global" data-i18n="scopeGlobal">Global</button>
+                  <button type="button" class="clout-scope-btn is-active" data-clout-scope="controlled"
+                    data-i18n="scopeControlled">Controlled</button>
+                  <button type="button" class="clout-scope-btn" data-clout-scope="global"
+                    data-i18n="scopeGlobal">Global</button>
                 </div>
                 <span class="overall-ig-total">100%</span>
               </div>
@@ -185,7 +201,8 @@
 
               <div class="pop-pie-layout">
                 <div class="pop-pie-wrap">
-                  <div id="popAlignmentPie" class="pop-pie-chart" role="img" aria-label="Population party alignment pie chart"></div>
+                  <div id="popAlignmentPie" class="pop-pie-chart" role="img"
+                    aria-label="Population party alignment pie chart"></div>
                   <div class="pop-pie-center">
                     <span id="popApoliticalPct" class="pop-pie-center-val">80%</span>
                     <span class="pop-pie-center-lbl" data-i18n="apoliticalLabel">Apolitical</span>
@@ -200,20 +217,95 @@
               <div class="pop-chart-head">
                 <div>
                   <span class="eyebrow" data-i18n="igAlignmentEyebrow">Social Strata Breakdown</span>
-                  <h3 class="pop-chart-title" id="igAlignmentTitle" data-i18n="igAlignmentHeading">Interest Groups by Party & Apolitical Share</h3>
+                  <h3 class="pop-chart-title" id="igAlignmentTitle" data-i18n="igAlignmentHeading">Interest Groups by
+                    Party & Apolitical Share</h3>
                 </div>
-                <button type="button" id="clearAlignmentFilterBtn" class="btn-secondary pop-clear-btn" hidden data-i18n="showAllGroups">Show all</button>
+                <button type="button" id="clearAlignmentFilterBtn" class="btn-secondary pop-clear-btn" hidden
+                  data-i18n="showAllGroups">Show all</button>
               </div>
 
-              <p class="pop-chart-hint" data-i18n="igAlignmentHint">Click or hover a slice on the party pie chart to see which interest groups are apolitical or back that party.</p>
+              <p class="pop-chart-hint" data-i18n="igAlignmentHint">Click or hover a slice on the party pie chart to see
+                which interest groups are apolitical or back that party.</p>
               <div id="igAlignmentBars" class="ig-alignment-list"></div>
             </div>
           </div>
+          <div class="pop-alignment-grid radicals-grid">
+            <!-- Left Card: Donut + Legend + Most Controversial Law -->
+            <div class="pop-chart-card">
+              <div class="pop-chart-head">
+                <div>
+                  <span class="eyebrow" data-i18n="radicalsEyebrow">Political Stability</span>
+                  <h3 class="pop-chart-title" data-i18n="radicalsHeading">Radicals &amp; Loyalists</h3>
+                </div>
+                <span id="radicalsScopeTag" class="overall-ig-count"></span>
+              </div>
 
-          <div id="interestGroupsGrid" class="ig-grid"></div>
-        </div>
+              <div class="pop-pie-layout">
+                <div class="pop-pie-wrap">
+                  <div id="radicalsPie" class="pop-pie-chart" role="img" aria-label="Radicals and loyalists chart">
+                  </div>
+                  <div class="pop-pie-center">
+                    <span id="radicalsCenterVal" class="pop-pie-center-val">0%</span>
+                    <span id="radicalsCenterLbl" class="pop-pie-center-lbl" data-i18n="radicalsLabel">Radicals</span>
+                  </div>
+                </div>
+                <ul id="radicalsLegend" class="pop-pie-legend"></ul>
+              </div>
+
+              <div id="mostControversialLawBox" class="controversial-law-box"></div>
+            </div>
+
+            <!-- Right Card: Interest Group Radicalism Bars -->
+            <div class="pop-chart-card">
+              <div class="pop-chart-head">
+                <div>
+                  <span class="eyebrow" data-i18n="igRadicalsEyebrow">Law Alignment by Stratum</span>
+                  <h3 class="pop-chart-title" id="igRadicalsTitle" data-i18n="igRadicalsHeading">Interest Group
+                    Radicalism &amp; Loyalty</h3>
+                </div>
+                <button type="button" id="clearRadicalsFilterBtn" class="btn-secondary pop-clear-btn" hidden
+                  data-i18n="showAllGroups">Show all</button>
+              </div>
+
+              <p class="pop-chart-hint" data-i18n="igRadicalsHint">
+                Apolitical pops remain neutral. Ideological groups radicalize when active laws oppose their beliefs.
+              </p>
+              <div id="igRadicalsBars" class="ig-alignment-list"></div>
+            </div>
+          </div>
       </section>
 
+      <!-- ============ LAWS & REFORMS ============ -->
+      <section id="lawsTab" class="section">
+        <div class="container">
+          <header class="section-head laws-page-head">
+            <div>
+              <p class="kicker" data-i18n="lawsEyebrow">Governance &amp; Institutions</p>
+              <h2 class="section-title" data-i18n="lawsHeading">Active Laws &amp; Reforms</h2>
+              <p class="section-dek" data-i18n="lawsSubtitle">
+                Click any enacted law to inspect its effects and compare alternative reforms in that category.
+              </p>
+            </div>
+            <button type="button" id="resetLawsBtn" class="btn-secondary" data-i18n="resetLawsBtn" hidden>
+              Reset to Default Laws
+            </button>
+          </header>
+
+          <div id="lawsGrid" class="v3-laws-slots-grid"></div>
+
+          <header class="section-head laws-sub-head">
+            <div>
+              <p class="kicker" data-i18n="popularStancesEyebrow">Grassroots Attitudes</p>
+              <h3 class="section-title" data-i18n="popularStancesHeading">Popular Stances</h3>
+              <p class="section-dek" data-i18n="popularStancesSubtitle">
+                Prevailing public and factional attitudes that cannot be enacted manually by decree.
+              </p>
+            </div>
+          </header>
+
+          <div id="popularStancesGrid" class="laws-grid"></div>
+        </div>
+      </section>
 
       <!-- ============ INTERACTIVE MAP ============ -->
       <section class="section container" id="map" aria-labelledby="mapHeading">
@@ -461,17 +553,37 @@
         <div id="ideologyModalBody" class="v3-ideology-body"></div>
       </div>
     </div>
-    <!-- Victoria 3 Ideology Hover Preview Card -->
-  <div id="ideologyHoverCard" class="v3-ideology-hover" role="tooltip" hidden>
-    <div class="v3-ideology-hover-head">
-      <div class="v3-ideology-hover-title-group">
-        <span id="ideologyHoverIcon" class="v3-ideology-emblem v3-ideology-emblem--sm" aria-hidden="true"></span>
-        <span id="ideologyHoverTitle" class="v3-ideology-hover-title"></span>
+    <!-- Victoria 3 Style Law Category Inspector Modal -->
+    <div id="lawInspectorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lawModalTitle"
+      hidden>
+      <div class="modal-dialog v3-ideology-dialog v3-law-dialog">
+        <div class="v3-ideology-header">
+          <div class="v3-ideology-title-group">
+            <span id="lawModalIcon" class="v3-ideology-emblem" aria-hidden="true">⚖</span>
+            <div>
+              <span class="v3-law-modal-kicker" data-i18n="lawGroupTag">Law Category</span>
+              <h3 id="lawModalTitle" class="v3-ideology-title"></h3>
+            </div>
+          </div>
+          <div class="v3-ideology-header-right">
+            <span id="lawModalCount" class="v3-ideology-tag"></span>
+            <button type="button" id="lawInspectorModalClose" class="modal-close" aria-label="Close">✕</button>
+          </div>
+        </div>
+        <div id="lawInspectorModalBody" class="v3-ideology-body"></div>
       </div>
-      <span class="v3-ideology-tag" data-i18n="ideologyTag">Ideology</span>
     </div>
-    <div class="v3-ideology-hover-foot" id="ideologyHoverHint">Click for more info</div>
-  </div>
+    <!-- Victoria 3 Ideology Hover Preview Card -->
+    <div id="ideologyHoverCard" class="v3-ideology-hover" role="tooltip" hidden>
+      <div class="v3-ideology-hover-head">
+        <div class="v3-ideology-hover-title-group">
+          <span id="ideologyHoverIcon" class="v3-ideology-emblem v3-ideology-emblem--sm" aria-hidden="true"></span>
+          <span id="ideologyHoverTitle" class="v3-ideology-hover-title"></span>
+        </div>
+        <span class="v3-ideology-tag" data-i18n="ideologyTag">Ideology</span>
+      </div>
+      <div class="v3-ideology-hover-foot" id="ideologyHoverHint">Click for more info</div>
+    </div>
 </body>
 
 </html>

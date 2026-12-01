@@ -970,6 +970,865 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- Laws & Reforms Page ---------- */
+.laws-page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.laws-sub-head {
+  margin-top: 32px;
+}
+
+.laws-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .laws-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.law-category-card {
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.law-category-card--stance {
+  border-color: #D7C39A;
+}
+
+.law-cat-title {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.law-active-box {
+  background: #F6F3EC;
+  border: 1px solid #D9D1C3;
+  border-left: 4px solid #2F6F4E;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.law-active-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.law-status-pill.is-active {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #2F6F4E;
+  color: #FFFFFF;
+}
+
+.law-active-title {
+  margin: 2px 0 6px;
+  font-size: 1.02rem;
+}
+
+.law-opt-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.law-req-pill {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #ECE7DC;
+  color: var(--muted);
+}
+
+.law-req-pill.has-req {
+  background: #FBF1DD;
+  border: 1px solid #E2C58A;
+  color: #7A5212;
+  font-weight: 600;
+}
+
+.law-alt-heading {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.law-alt-list {
+  display: grid;
+  gap: 10px;
+}
+
+.law-alt-item {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px;
+  background: #FCFBF8;
+}
+
+.law-alt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.law-alt-title {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.law-enact-btn {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  padding: 5px 10px;
+}
+
+.law-reactions {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  display: grid;
+  gap: 6px;
+}
+
+.law-reaction-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+}
+
+.law-reaction-lbl {
+  font-weight: 700;
+}
+
+.law-reaction-row.is-endorse .law-reaction-lbl {
+  color: #2F6F4E;
+}
+
+.law-reaction-row.is-oppose .law-reaction-lbl {
+  color: #B43C3C;
+}
+
+.law-reaction-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.law-reaction-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+}
+
+.law-reaction-chip.is-strong {
+  font-weight: 700;
+}
+
+/* ---------- Theme Toggle Button ---------- */
+.dateline-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--ink);
+}
+
+/* ---------- Victoria 3 Dark Brown Theme ---------- */
+:root[data-theme="dark"] {
+  --bg: #1A130F;
+  --paper: #1A130F;
+  --card: #241B15;
+  --surface: #241B15;
+  --surface-alt: #2F231B;
+  --ink: #EFE6D5;
+  --ink-soft: #CBBFA9;
+  --muted: #988872;
+  --line: rgba(212, 175, 106, 0.18);
+  --line-strong: rgba(212, 175, 106, 0.36);
+  --v3-gold: #D4AF6A;
+  --v3-gold-dim: rgba(212, 175, 106, 0.14);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+[data-theme="dark"] body {
+  background: radial-gradient(circle at 50% 0%, #261C15 0%, #1A130F 65%);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .masthead,
+[data-theme="dark"] .site-nav {
+  background: rgba(26, 19, 15, 0.94);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .site-title,
+[data-theme="dark"] .section-title,
+[data-theme="dark"] .panel-title,
+[data-theme="dark"] .party-name,
+[data-theme="dark"] .law-cat-title,
+[data-theme="dark"] .law-active-title {
+  color: #F5ECD9;
+}
+
+[data-theme="dark"] .kicker,
+[data-theme="dark"] .eyebrow {
+  color: var(--v3-gold);
+}
+
+/* Surfaces & Cards */
+[data-theme="dark"] .parliament-card,
+[data-theme="dark"] .party-card,
+[data-theme="dark"] .population-panel,
+[data-theme="dark"] .overall-ig-box,
+[data-theme="dark"] .pop-chart-card,
+[data-theme="dark"] .ig-card,
+[data-theme="dark"] .law-category-card,
+[data-theme="dark"] .map-card,
+[data-theme="dark"] .state-panel,
+[data-theme="dark"] .news-card,
+[data-theme="dark"] .comments-panel {
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .law-active-box,
+[data-theme="dark"] .law-alt-item,
+[data-theme="dark"] .stat,
+[data-theme="dark"] .lead-badge,
+[data-theme="dark"] .party-vb-pill,
+[data-theme="dark"] .ig-support-chip,
+[data-theme="dark"] .law-reaction-chip,
+[data-theme="dark"] .v3-holder-chip,
+[data-theme="dark"] .v3-stance-block {
+  background: var(--surface-alt);
+  border-color: var(--line);
+}
+
+/* Donut Center, Progress Tracks & Swatches */
+[data-theme="dark"] .pop-pie-center {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+[data-theme="dark"] .bar-track,
+[data-theme="dark"] .ig-align-track,
+[data-theme="dark"] .ig-support-bar,
+[data-theme="dark"] .overall-ig-bar,
+[data-theme="dark"] .state-ig-bar {
+  background: #140E0B;
+}
+
+[data-theme="dark"] .swatch {
+  box-shadow: 0 0 0 1px rgba(239, 230, 213, 0.25);
+}
+
+/* Buttons, Pills & Switches */
+[data-theme="dark"] .lang-switch,
+[data-theme="dark"] .clout-scope-switch {
+  background: #150F0C;
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .lang-btn.is-active,
+[data-theme="dark"] .clout-scope-btn.is-active {
+  background: var(--v3-gold);
+  color: #1A130F;
+}
+
+[data-theme="dark"] .chip,
+[data-theme="dark"] .btn-secondary,
+[data-theme="dark"] .btn--ghost,
+[data-theme="dark"] .law-enact-btn,
+[data-theme="dark"] .ig-ideology-btn,
+[data-theme="dark"] .ideology-tag,
+[data-theme="dark"] .ig-clout-pill,
+[data-theme="dark"] .parliament-stat-pill {
+  background: var(--surface-alt);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .chip[aria-pressed="true"],
+[data-theme="dark"] .law-enact-btn:hover,
+[data-theme="dark"] .ig-ideology-btn:hover,
+[data-theme="dark"] .btn--ink {
+  background: var(--v3-gold);
+  border-color: var(--v3-gold);
+  color: #1A130F;
+}
+
+[data-theme="dark"] .law-status-pill {
+  background: var(--v3-gold);
+  color: #1A130F;
+}
+
+[data-theme="dark"] .law-req-pill.has-req {
+  color: #E5A95C;
+}
+
+[data-theme="dark"] .law-reaction-row.is-endorse .law-reaction-lbl {
+  color: #6EE7B7;
+}
+
+[data-theme="dark"] .law-reaction-row.is-oppose .law-reaction-lbl {
+  color: #FCA5A5;
+}
+
+/* Interactive Map */
+[data-theme="dark"] .map-stage {
+  background: #140E0B;
+}
+
+[data-theme="dark"] #gridPattern path {
+  stroke: #D4AF6A;
+  stroke-opacity: 0.07;
+}
+
+[data-theme="dark"] #stateShapes .state {
+  stroke: #1A130F;
+}
+
+[data-theme="dark"] #stateShapes .state--no-data {
+  fill: #2B211A !important;
+}
+
+[data-theme="dark"] .outline-selected {
+  stroke: var(--v3-gold);
+}
+
+[data-theme="dark"] .outline-hover {
+  stroke: #F5ECD9;
+}
+
+
+/* ---------- Victoria 3 Law Slots & Inspector ---------- */
+.v3-laws-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.v3-law-slot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid #B58938;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.v3-law-slot:hover,
+.v3-law-slot:focus-visible {
+  transform: translateY(-2px);
+  border-color: #B58938;
+  box-shadow: var(--shadow-md);
+}
+
+.v3-law-slot-emblem,
+.v3-law-mini-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid #B58938;
+  background: rgba(181, 137, 56, 0.14);
+  color: #8A621C;
+}
+
+.v3-law-slot-emblem {
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+}
+
+.v3-law-mini-emblem {
+  width: 30px;
+  height: 30px;
+  font-size: 0.92rem;
+}
+
+.v3-law-slot-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.v3-law-slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.v3-law-slot-cat {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.v3-law-slot-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(181, 137, 56, 0.18);
+  color: #7C5616;
+}
+
+.v3-law-slot-name {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.v3-law-slot-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.v3-law-slot-hint {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.v3-slot-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.v3-slot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.v3-law-slot-chevron {
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--muted);
+  transition: transform 0.14s ease;
+}
+
+.v3-law-slot:hover .v3-law-slot-chevron {
+  transform: translateX(3px);
+}
+
+/* Inspector Modal Details */
+.v3-law-dialog {
+  max-width: 680px;
+}
+
+.v3-law-modal-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.v3-law-enacted-card {
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border-radius: var(--radius);
+  border: 1.5px solid #B58938;
+  background: rgba(181, 137, 56, 0.08);
+}
+
+.v3-law-option-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.v3-law-option-title-row .law-active-title {
+  margin: 0;
+}
+
+.v3-law-options-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.v3-law-readonly-note {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.v3-law-alt-badge {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+}
+
+/* ---------- Enlarge Only the Radicals & Loyalists Donut ---------- */
+.radicals-grid .pop-pie-layout {
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.radicals-grid .pop-pie-wrap {
+  width: min(340px, 100%);
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.radicals-grid .pop-pie-center {
+  inset: 15%;
+  padding: 12px;
+}
+
+.radicals-grid .pop-pie-center-val {
+  font-size: 2rem;
+}
+
+.radicals-grid .pop-pie-center-lbl {
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.radicals-grid .pop-pie-legend {
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.radicals-grid .pop-pie-legend-item {
+  padding: 6px 10px;
+  font-size: 0.88rem;
+}
+
+/* ---------- Most Controversial Law Callout ---------- */
+.radicals-grid > .pop-chart-card:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.controversial-law-box {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.controversial-law-box > .controversial-law-top,
+.controversial-law-box > .controversial-law-btn,
+.controversial-law-box > .controversial-law-groups,
+.controversial-law-box > .controversial-law-empty {
+  background: var(--paper);
+}
+
+.controversial-law-box {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(220, 38, 38, 0.28);
+  border-left: 4px solid #DC2626;
+  background: rgba(220, 38, 38, 0.04);
+}
+
+.controversial-law-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  background: transparent !important;
+}
+
+.controversial-law-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.controversial-law-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: rgba(220, 38, 38, 0.12);
+  color: #B91C1C;
+}
+
+.controversial-law-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--card) !important;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.controversial-law-btn:hover {
+  border-color: #DC2626;
+  transform: translateY(-1px);
+}
+
+.controversial-law-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.controversial-law-cat {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.controversial-law-name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.controversial-law-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  font-size: 0.76rem;
+  background: transparent !important;
+}
+
+.controversial-law-groups .law-reaction-lbl {
+  color: #B91C1C;
+}
+
+.controversial-law-empty {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  background: transparent !important;
+}
+
+/* Victoria 3 Dark Brown Theme */
+[data-theme="dark"] .controversial-law-box {
+  background: linear-gradient(180deg, rgba(224, 82, 82, 0.1) 0%, rgba(34, 25, 19, 0.9) 100%);
+  border-color: rgba(224, 82, 82, 0.32);
+  border-left-color: #E05252;
+}
+
+[data-theme="dark"] .controversial-law-badge {
+  background: rgba(224, 82, 82, 0.18);
+  color: #FCA5A5;
+}
+
+[data-theme="dark"] .controversial-law-btn {
+  background: var(--surface-alt) !important;
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .controversial-law-btn:hover {
+  border-color: #E05252;
+}
+
+[data-theme="dark"] .controversial-law-groups .law-reaction-lbl {
+  color: #FCA5A5;
+}
+
+/* ---------- All Possible Ideologies Box ---------- */
+.all-ideologies-box {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.all-ideologies-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.all-ideologies-head .ig-section-label {
+  margin: 0;
+}
+
+/* Victoria 3 Dark Brown Theme Overrides */
+[data-theme="dark"] .v3-law-slot {
+  background: linear-gradient(180deg, #2A2019 0%, #221913 100%);
+  border-color: var(--line-strong);
+  border-left-color: var(--v3-gold);
+}
+
+[data-theme="dark"] .v3-law-slot:hover,
+[data-theme="dark"] .v3-law-slot:focus-visible {
+  border-color: var(--v3-gold);
+  background: linear-gradient(180deg, #32261D 0%, #261C15 100%);
+}
+
+[data-theme="dark"] .v3-law-slot-emblem,
+[data-theme="dark"] .v3-law-mini-emblem {
+  border-color: var(--v3-gold);
+  background: var(--v3-gold-dim);
+  color: var(--v3-gold);
+}
+
+[data-theme="dark"] .v3-law-slot-badge {
+  background: var(--v3-gold-dim);
+  color: var(--v3-gold);
+}
+
+[data-theme="dark"] .v3-law-enacted-card {
+  background: linear-gradient(180deg, #31251C 0%, #271D16 100%);
+  border-color: var(--v3-gold);
+}
+
+[data-theme="dark"] .v3-law-alt-badge {
+  background: #1A130F;
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+/* Tooltips, Modals & Footer */
+[data-theme="dark"] .map-tooltip,
+[data-theme="dark"] .v3-ideology-hover,
+[data-theme="dark"] .modal,
+[data-theme="dark"] .v3-ideology-dialog {
+  background: #221913;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .v3-ideology-header {
+  background: linear-gradient(180deg, #2E2219 0%, #221913 100%);
+  border-bottom-color: var(--line-strong);
+}
+
+[data-theme="dark"] .v3-ideology-emblem,
+[data-theme="dark"] .v3-ideology-tag {
+  background: var(--v3-gold-dim);
+  border-color: var(--line-strong);
+  color: var(--v3-gold);
+}
+
+[data-theme="dark"] .hemicycle-total {
+  fill: var(--ink);
+}
+
+[data-theme="dark"] .site-footer {
+  background: #120D0A;
+  border-top: 1px solid var(--line);
+}
+
+
 /* ---------- Controlled / Global Clout Scope Switch ---------- */
 .overall-ig-top {
   flex-wrap: wrap;
