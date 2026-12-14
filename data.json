@@ -76,7 +76,7 @@
           "requiresUz": "Faqat oqlar yoki şöro mafkuralari uçun",
           "desc": "A fixed minority share of seats is allotted to native Muslim delegates under European executive oversight.",
           "descRu": "Коренному мусульманскому населению выделяется фиксированная доля мест при сохранении европейского руководства.",
-          "descUz": "Yevropalik rahbariyat nazorati ostida yerli musulmon vakillarga cheklangan örinlar uluşi ajratiladi."
+          "descUz": "Yevropalik rahbariyat nazorati ostida yerli musulmon vakillarga çeklangan örinlar uluşi ajratiladi."
         },
         "free_association": {
           "id": "free_association",
@@ -298,7 +298,7 @@
           "nameUz": "Erkin savdo va bozor",
           "desc": "Open bazaars, unrestricted rail and caravan freight, and private enterprise with minimal state intervention.",
           "descRu": "Открытые базары, свободные перевозки и частное предпринимательство при минимуме вмешательства государства.",
-          "descUz": "Oçiq bozorlar, tösiqsiz temiryöl va karvon savdosi hamda davlat aralashuvisiz xususiy tadbirkorlik."
+          "descUz": "Oçiq bozorlar, tösiqsiz temiryöl va karvon savdosi hamda davlat aralaşuvisiz xususiy tadbirkorlik."
         },
         "extraordinary_ukaz": {
           "id": "extraordinary_ukaz",
@@ -721,6 +721,24 @@
     "bolshevism_stance": "cautious_bolshevism"
   },
   "ideologies": {
+
+    "separatist": {
+  "id": "separatist",
+  "icon": "⚑",
+  "name": "Separatists",
+  "nameRu": "Сепаратисты",
+  "nameUz": "Separatistlar",
+  "description": "Opposes centralizing legislation and union-wide integration while abstaining on other state laws.",
+  "descriptionRu": "Выступает против централизующих законов и общесоюзной интеграции, воздерживаясь по остальным вопросам.",
+  "descriptionUz": "Markazlaştiruvçi qonunlar va umumittifoq integratsiyasiga qarşi çiqadi, boşqa qonunlarda betaraf qoladi.",
+  "stances": [
+    {
+      "category": "governance_system",
+      "stronglyOppose": ["unitary_centralism"],
+      "oppose": ["federative_autonomy"]
+    }
+  ]
+},
     "anti_bolshevism": {
       "id": "anti_bolshevism",
       "icon": "☭⃠",
@@ -740,7 +758,7 @@
         },
         {
           "category": "land_ownership",
-          "Endorse": [
+          "endorse": [
             "privatized_land"
           ],
           "oppose": [
@@ -780,11 +798,11 @@
         }
       ]
     },
-    "sharia_jurisprudence": {
-      "id": "sharia_jurisprudence",
+    "sharia_law_supporters": {
+      "id": "sharia_law_supporters",
       "icon": "☪",
-      "name": "Sharia Jurisprudence",
-      "nameRu": "Шариатское право",
+      "name": "Supporters of Sharia",
+      "nameRu": "Приверженцы Шариата",
       "nameUz": "Şariat huquqi",
       "description": "This group believes society must be governed by Islamic law administered by qadi courts and religious scholars.",
       "descriptionRu": "Эта группа убеждена, что общество должно жить по законам шариата под судом кадиев и богословов.",
@@ -839,15 +857,15 @@
         }
       ]
     },
-    "waqf_guardian": {
-      "id": "waqf_guardian",
-      "icon": "🕌",
-      "name": "Waqf Guardian",
-      "nameRu": "Защитник вакуфов",
-      "nameUz": "Vaqf himoyaçisi",
-      "description": "This group insists that charitable religious endowments (waqfs) and traditional land tenures remain inviolable.",
-      "descriptionRu": "Эта группа настаивает на неприкосновенности вакуфных владений и традиционного землевладения.",
-      "descriptionUz": "Uşbu qatlam masjid va madrasalarning vaqf mulklari hamda an’anaviy yer egaligi daxlsiz bölişini talab qiladi.",
+    "ulemist_traditionalist": {
+      "id": "ulemist_traditionalist",
+      "icon": "📿",
+      "name": "Ulemist Traditionalist",
+      "nameRu": "Улемист-традиционалист",
+      "nameUz": "Ulamoçi an’anaparast",
+      "description": "This faction demands Muslim-only political representation, Sharia courts, and traditional madrasah education.",
+      "descriptionRu": "Эта фракция требует представительства только мусульман, шариатских судов и традиционного медресе-образования.",
+      "descriptionUz": "Uşbu oqim faqat musulmonlar vakilligi, şariat sudlari va an’anaviy madrasa ta’limini talab qiladi.",
       "stances": [
         {
           "category": "land_ownership",
@@ -865,65 +883,6 @@
           ],
           "stronglyOppose": [
             "kolkhoz_system"
-          ]
-        },
-        {
-          "category": "education",
-          "stronglyEndorse": [
-            "religious_education"
-          ],
-          "endorse": [
-            "private_education"
-          ],
-          "stronglyOppose": [
-            "atheist_education"
-          ]
-        },
-        {
-          "category": "bolshevism_stance",
-          "stronglyEndorse": [
-            "anti_communist"
-          ],
-          "oppose": [
-            "tolerant_bolshevism"
-          ],
-          "stronglyOppose": [
-            "socialist_bolshevism"
-          ]
-        }
-      ]
-    },
-    "ulemist_traditionalist": {
-      "id": "ulemist_traditionalist",
-      "icon": "📿",
-      "name": "Ulemist Traditionalist",
-      "nameRu": "Улемист-традиционалист",
-      "nameUz": "Ulamoçi an’anaparast",
-      "description": "This faction demands Muslim-only political representation, Sharia courts, and traditional madrasah education.",
-      "descriptionRu": "Эта фракция требует представительства только мусульман, шариатских судов и традиционного медресе-образования.",
-      "descriptionUz": "Uşbu oqim faqat musulmonlar vakilligi, şariat sudlari va an’anaviy madrasa ta’limini talab qiladi.",
-      "stances": [
-        {
-          "category": "representation",
-          "stronglyEndorse": [
-            "muslims_only"
-          ],
-          "oppose": [
-            "free_association",
-            "muslim_quota"
-          ],
-          "stronglyOppose": [
-            "no_muslim_representation"
-          ]
-        },
-        {
-          "category": "judicial_system",
-          "stronglyEndorse": [
-            "sharia_law"
-          ],
-          "stronglyOppose": [
-            "secular_central_court",
-            "revolutionary_tribunals"
           ]
         },
         {
@@ -951,7 +910,7 @@
       "icon": "🏰",
       "name": "Monarchist Loyalist",
       "nameRu": "Монархист-лоялист",
-      "nameUz": "Podşohlik va amirlik tarafdori",
+      "nameUz": "Xonlik va amirlik tarafdori",
       "description": "This group upholds sovereign monarch authority, hand-picked court appointments, crown land domains, and suppression of agitators.",
       "descriptionRu": "Эта группа отстаивает верховную власть монарха, назначение сановников, казённые земли и подавление смуты.",
       "descriptionUz": "Uşbu qatlam oliy hukmdor hokimiyati, tayinlanadigan amaldorlar, mamlaka yerlari va isyonçilarni bostirişni yoqlaydi.",
@@ -978,7 +937,6 @@
             "aristocratic_republic"
           ],
           "stronglyOppose": [
-            "free_association",
             "no_muslim_representation"
           ]
         },
@@ -1009,9 +967,9 @@
         {
           "category": "public_stance",
           "stronglyEndorse": [
-            "suppress_activists"
+            "basmachi_action"
           ],
-          "oppose": [
+          "endorse": [
             "local_insubordination"
           ],
           "stronglyOppose": [
@@ -1122,6 +1080,16 @@
           ]
         },
         {
+          "category": "diplomatic_stance",
+          "stronglyEndorse": [
+            "diplomatic_neutral",
+            "pro_triple_alliance"
+          ],
+          "neutral": [
+            "pro_entente"
+          ]
+        },
+        {
           "category": "state_stance",
           "endorse": [
             "recognize_russian_empire",
@@ -1220,7 +1188,7 @@
       "nameUz": "Milliy uygonişçi",
       "description": "This group seeks a unified, independent Turkestan defended by mass mobilization and an all-out liberation effort.",
       "descriptionRu": "Эта группа стремится объединить независимый Туркестан, опираясь на массовую мобилизацию и всеобщую освободительную борьбу.",
-      "descriptionUz": "Uşbu qatlam ommaviy safarbarlik va umumiy ozodlik kuraşiga tayangan mustaqil Turkistonni birlaştirishga intiladi.",
+      "descriptionUz": "Uşbu qatlam ommaviy safarbarlik va umumiy ozodlik kuraşiga tayangan mustaqil Turkistonni birlaştirişga intiladi.",
       "stances": [
         {
           "category": "state_stance",
@@ -1346,7 +1314,7 @@
       "nameUz": "Bozor erkin savdogari",
       "description": "This group believes prosperity depends on open bazaars, free trade, diplomatic neutrality, and staying out of ruinous war.",
       "descriptionRu": "Эта группа считает, что процветание зависит от открытых базаров, свободной торговли, нейтралитета и уклонения от разорительной войны.",
-      "descriptionUz": "Uşbu qatlam farovonlik oçiq bozorlar, erkin savdo, betaraflik va vayronkor uruşga aralashmaslikka boğliq deb biladi.",
+      "descriptionUz": "Uşbu qatlam farovonlik oçiq bozorlar, erkin savdo, betaraflik va vayronkor uruşga aralaşmaslikka boğliq deb biladi.",
       "stances": [
         {
           "category": "economy",
@@ -1507,7 +1475,7 @@
       "nameUz": "Odat va dasht udumi",
       "description": "This group upholds customary steppe law (adat) adjudicated by biys and manaps, decentralized courts, and non-alignment in outside wars.",
       "descriptionRu": "Эта группа чтит обычное степное право биев и манапов, децентрализованные суды и невмешательство во внешние распри.",
-      "descriptionUz": "Uşbu qatlam biy va manaplar sudidagi odat huquqi, markazlaşmagan sudlar va taşqi nizolarga aralashmaslikni yoqlaydi.",
+      "descriptionUz": "Uşbu qatlam biy va manaplar sudidagi odat huquqi, markazlaşmagan sudlar va taşqi nizolarga aralaşmaslikni yoqlaydi.",
       "stances": [
         {
           "category": "judicial_system",
@@ -1779,10 +1747,10 @@
       "icon": "🪓",
       "name": "Reactionary Dehqon",
       "nameRu": "Реакционный дехканин",
-      "nameUz": "An’anaparast dehqon",
+      "nameUz": "Eskilik tarafdori dehqon",
       "description": "This traditionalist peasant wing supports landowners and the monarchy, fiercely opposes socialists, and backs armed action against the Reds.",
       "descriptionRu": "Это консервативное крестьянское крыло поддерживает землевладельцев и монархию, ненавидит социалистов и выступает за вооружённую борьбу.",
-      "descriptionUz": "Uşbu an’anaparast dehqonlar qanoti yer egalari va hukmdorni qöllab-quvvatlaydi, sotsialistlarga qattiq qarşi va qurolli harakatni yoqlaydi.",
+      "descriptionUz": "Uşbu Eskilik tarafdori dehqonlar qanoti yer egalari va hukmdorni qöllab-quvvatlaydi, sotsialistlarga qattiq qarşi va qurolli harakatni yoqlaydi.",
       "stances": [
         {
           "category": "land_ownership",
@@ -2563,9 +2531,9 @@
       "descriptionRu": "Богословы медресе, имамы, кадии и старейшины мечетей, отстаивающие шариатские суды, вакуфные владения и традиционные устои.",
       "descriptionUz": "Madrasa mudarrislari, imomlar, qozilar va masjid oqsoqollari — şariat mahkamalari, vaqf mulklari va ota-bobo udumlarini himoya qiluvçilar.",
       "ideologies": [
-        "sharia_jurisprudence",
-        "waqf_guardian",
-        "ulemist_traditionalist"
+        "sharia_law_supporters",
+        "ulemist_traditionalist",
+        "anti_bolshevism"
       ],
       "support": {
         "unity": 65,
@@ -2593,7 +2561,6 @@
       "descriptionUz": "Jadid muallimlari, muharrirlar, tabiblar, talabalar hamda yangi usul maktablari va qonuniy muxtoriyat tarafdori bölgan islohotçilar.",
       "ideologies": [
         "jadid_constitutionalist",
-        "left_jadid_reformist",
         "national_awakener"
       ],
       "support": {
@@ -2622,9 +2589,9 @@
       "descriptionRu": "Базарные купцы, торговые посредники и лавочники Коканда, Ташкента, Самарканда и Бухары, зависящие от свободы торговли.",
       "descriptionUz": "Qöqon, Toşkent, Samarqand va Buxoro bozorlaridagi savdogarlar, karvon dallollari va dökon egalari — oçiq savdo yöllaridan manfaatdor qatlam.",
       "ideologies": [
+        "anti_bolshevism",
         "bazaar_free_marketeer",
-        "anti_levy",
-        "aristocratic_republican"
+        "anti_levy"
       ],
       "support": {
         "unity": 40,
@@ -2649,10 +2616,10 @@
       "color": "#4F46E5",
       "description": "Owners of cotton-ginning mills, oil presses, banks, and mining enterprises concentrated in Fergana and Tashkent.",
       "descriptionRu": "Владельцы хлопкоочистительных и маслобойных заводов, банков и промыслов, сосредоточенных в Фергане и Ташкенте.",
-      "descriptionUz": "Farğona va Toşkentda joylaşgan paxta tozalash va yoğ zavodlari, banklar hamda kon korxonalari egalari.",
+      "descriptionUz": "Farğona va Toşkentda joylaşgan paxta tozalaş va yoğ zavodlari, banklar hamda kon korxonalari egalari.",
       "ideologies": [
         "laissez_faire",
-        "aristocratic_republican"
+        "anti_bolshevism"
       ],
       "support": {
         "liberty": 42,
@@ -2677,7 +2644,6 @@
       "descriptionUz": "Yirik qişloq boylari, boğ-roğ egalari va el-yurt oqsoqollari — xususiy yer mulki va suv taqsimoti huquqlarini himoya qiluvçilar.",
       "ideologies": [
         "monarchist_loyalist",
-        "waqf_guardian",
         "anti_bolshevism"
       ],
       "support": {
@@ -2706,7 +2672,6 @@
       "descriptionRu": "Оседлые земледельцы оазисов Ферганы, Зеравшана и Сырдарьи, выращивающие хлопок и зерно в условиях голода и реквизиций.",
       "descriptionUz": "Farğona, Zarafşon va Sirdaryo vohalarida paxta va ğalla yetiştiruvçi ötroq dehqonlar — oçarçilik va majburiy yiğimlardan eng köp qiynalayotgan köpçilik.",
       "ideologies": [
-        "kishlak_communalism",
         "anti_levy",
         "reactionary_dehqon"
       ],
@@ -2735,6 +2700,7 @@
       "descriptionRu": "Кочевые казахские, киргизские и туркменские роды во главе с биями и манапами в степях, Семиречье, Алае и Каракумах.",
       "descriptionUz": "Şimoliy dashtlar, Yettisuv, Olay va Qoraqumda biy va manaplar boşçiligida chorva boquvçi qozoq, qirğiz va turkman uruğlari.",
       "ideologies": [
+        "anti_levy",
         "adat_custom",
         "anti_colonization"
       ],
@@ -2762,7 +2728,6 @@
       "descriptionUz": "Asosan şahar Şörolariga uyuşgan yevropalik temiryölçilar, depo ustalari, neftçilar va qal’a soldatlari.",
       "ideologies": [
         "proletarian_egalitarian",
-        "bolshevik_vanguard",
         "velikorusskiy_chauvinism"
       ],
       "support": {
@@ -2792,7 +2757,6 @@
       "descriptionUz": "Yettisuv va Sirdaryoda podşoh köçiriş siyosati davrida berilgan yerlarni himoya qilayotgan rus-ukrain köçmançi mujiklari va kazak stanitsalari.",
       "ideologies": [
         "settler_tenure",
-        "cossack_host_tradition",
         "russian_imperialist",
         "velikorusskiy_chauvinism"
       ],
@@ -2828,13 +2792,13 @@
       "leaderUz": "Şerali Lapin",
       "description": "A socio-political organization in Turkestan formed during the 1917 Revolution after splitting from Shura-i-Islamiya. It unites representatives of the Muslim clergy, traditional elites, and the national bourgeoisie, advocating the preservation of Sharia law, traditional foundations, and customary land ownership.",
       "descriptionRu": "Общественно-политическая организация в Туркестане, возникшая в 1917 году после раскола с «Шура-и-Исламия». Объединяет представителей мусульманского духовенства, традиционной знати и национальной буржуазии, выступающих за сохранение норм шариата, традиционных устоев и обычного землевладения.",
-      "descriptionUz": "1917-yilgi özgarishlar davrida «Şöroyi İslomiya»dan ajralib çiqqan Turkistondagi ijtimoiy-siyosiy uyuşma. U musulmon ulamolari, eski el-yurt kattalari hamda milliy boylar vakillarini birlaştirib, şariat qoidalari, ota-bobo udumlari va an’anaviy yer egaligini saqlab qolişni yoqlaydi."
+      "descriptionUz": "1917-yilgi özgarişlar davrida «Şöroyi İslomiya»dan ajralib çiqqan Turkistondagi ijtimoiy-siyosiy uyuşma. U musulmon ulamolari, eski el-yurt kattalari hamda milliy boylar vakillarini birlaştirib, şariat qoidalari, ota-bobo udumlari va an’anaviy yer egaligini saqlab qolişni yoqlaydi."
     },
     {
       "id": "green",
-      "name": "Turkestan Military Organization (Turkestan Union for the Struggle Against Bolshevism)",
-      "nameRu": "Туркестанская военная организация (Туркестанский союз борьбы с большевизмом)",
-      "nameUz": "Turkiston Harbiy Taşkiloti (Bolşevizmga Qarşi Kuraş Turkiston İttifoqi)",
+      "name": "Turkestan Military Organization",
+      "nameRu": "Туркестанская военная организация",
+      "nameUz": "Turkiston Harbiy Taşkiloti",
       "shortName": "TMO",
       "shortNameRu": "ТВО",
       "shortNameUz": "THT",
@@ -2866,7 +2830,7 @@
       "leaderUz": "Fyodor İvanoviç Kolesov",
       "description": "The first Soviet in Turkestan was established during a workers' strike at the Central Asian Railway in Tashkent, forming the foundation of the Tashkent Soviet of Workers' and Soldiers' Deputies. Following its armed seizure of power in Tashkent in November 1917, it relies primarily on European railway workers and garrison soldiers while refusing to admit Muslim representatives into regional governance.",
       "descriptionRu": "Первый Совет в Туркестане возник во время забастовки рабочих Среднеазиатской железной дороги в Ташкенте, положив начало Ташкентскому Совету рабочих и солдатских депутатов. После вооружённого захвата власти в Ташкенте в ноябре 1917 года опирается преимущественно на европейских железнодорожников и солдат гарнизонов, отказывая коренному населению в участии в управлении краем.",
-      "descriptionUz": "Turkistondagi ilk Şöro Toşkentda Örta Osiyo temiryöl işcilarining iş taşlaşi paytida tuzilib, Toşkent İşçi va Soldat Deputatlari Şörosiga asos böldi. 1917-yil noyabrida Toşkentda qurolli yöl bilan hokimiyatni egallagandan söng, asosan yevropalik temiryölcilar va qal’a soldatlariga tayanadi hamda yerli musulmon vakillarini ölka boşqaruviga yaqinlaştirmaydi."
+      "descriptionUz": "Turkistondagi ilk Şöro Toşkentda Örta Osiyo temiryöl işçilarining iş taşlaşi paytida tuzilib, Toşkent İşçi va Soldat Deputatlari Şörosiga asos böldi. 1917-yil noyabrida Toşkentda qurolli yöl bilan hokimiyatni egallagandan söng, asosan yevropalik temiryölçilar va qal’a soldatlariga tayanadi hamda yerli musulmon vakillarini ölka boşqaruviga yaqinlaştirmaydi."
     },
     {
       "id": "liberty",
@@ -2898,15 +2862,13 @@
       "nonVoting": true,
       "unrepresented": true,
       "color": "#EFE8D5",
-      "ideology": "Autonomism, Dynastic & Tribal Loyalism",
-      "ideologyRu": "Автономизм, династический и родоплеменной лоялизм",
-      "ideologyUz": "Muxtoriyatçilik, sulola va uruğ-aymoq sadoqati",
+      "ideologies": ["separatist"],
       "leader": "Regional Authorities (Alash Orda, Emirate, Khanate, Biys)",
       "leaderRu": "Региональные власти (Алаш-Орда, Эмират, Ханство, бии)",
       "leaderUz": "Ölka hokimiyatlari (Alaş Örda, Amirlik, Xonlik, biylar)",
       "description": "Politically mobilized authorities and movements that recognize neither our Kokand Autonomy nor the Tashkent Soviet — including active Alash Orda committees in the steppe and Semirechye, court and dynastic loyalists of the Emir of Bukhara and Khan of Khiva, and autonomous tribal chiefs (such as the Alay biys and Yomud leaders), excluding apolitical rural and nomadic populations.",
       "descriptionRu": "Политически мобилизованные власти и движения, не признающие ни нашу Кокандскую автономию, ни Ташкентский Совет — включая активные комитеты Алаш-Орды в степи и Семиречье, придворных и династических лоялистов эмира Бухарского и хана Хивинского, а также самостоятельных родоплеменных вождей (таких как алайские бии и йомудские ханы), за исключением аполитичного сельского и кочевого населения.",
-      "descriptionUz": "Na Qöqon Muxtoriyatimizni, na Toşkent Şörosini tan oladigan siyosiy faol kuchlar va hokimiyatlar: çul va Yettisuvdagi Alaş Örda qömitlari, Buxoro amiri hamda Xiva xonining saroy va sulola tarafdorlari, şuningdek mustaqil uruğ boşliqlari (Olay biylari va yovmut sardorlari kabi). Siyosatdan çetda turgan qişloq va köçmançi aholi bunga kirmaydi."
+      "descriptionUz": "Na Qöqon Muxtoriyatimizni, na Toşkent Şörosini tan oladigan siyosiy faol kuchlar va hokimiyatlar: çöl va Yettisuvdagi Alaş Örda qömitlari, Buxoro amiri hamda Xiva xonining saroy va sulola tarafdorlari, şuningdek mustaqil uruğ boşliqlari (Olay biylari va yovmut sardorlari kabi). Siyosatdan çetda turgan qişloq va köçmançi aholi bunga kirmaydi."
     },
     {
       "id": "basmach",
@@ -2926,7 +2888,7 @@
       "leaderUz": "Katta Ergash",
       "description": "People living across Turkestan have not enjoyed the best quality of life in Russian Empire for a long time, but latest imperial lawmaking and Red's crimes have forced many people to become bandits all across the region. Led by ulema mebers, local Bays or just criminal gangs already existing became a major power in the region, some of which are siding with us. However, the Basmachis are an uncontrollable force with little regard to conventional politics, so we must be careful with them. They mostly support Shura-i-Ulema.",
       "descriptionRu": "Жители Туркестана долгое время не могли похвастаться высоким уровнем жизни в составе Российской империи, однако недавние имперские законы и преступления «красных» вынудили многих из них встать на путь бандитизма. Под предводительством представителей духовенства (улемов), местных баев или же просто в составе уже существовавших преступных группировок эти люди превратились в значительную силу в регионе — причем некоторые из них выступают на нашей стороне. Впрочем, басмачи — стихийная сила, мало считающаяся с традиционной политикой, поэтому нам следует проявлять в отношениях с ними осторожность. В большинстве своем они поддерживают организацию «Шура-и-Улема».",
-      "descriptionUz": "Turkiston xalqi Rusiya imperiyasi qöl ostida uzoq yillar davomida oğir turmuş keçirdi; sönggi podşoh farmonlari va «qizillar»ning zulmi esa köpçilikni qölga qurol olib bosmaçilik yöliga kirishga majbur etdi. Ulamolar, mahalliy boylar yoinki avvaldan mavjud bölgan qaroqçi tödalar boşçiligidagi bu kishilar ölkada katta kuchga aylandi — ularning ayrimlari biz tomonda turibdi. Biroq bosmaçilar odatiy siyosatga böysunmaydigan özboşimça kuchdir, şu bois ular bilan ehtiyotkor bölmoq lozim. Ular köpinça «Şöroyi Ulamo»ni qöllab-quvvatlaydilar."
+      "descriptionUz": "Turkiston xalqi Rusiya imperiyasi qöl ostida uzoq yillar davomida oğir turmuş keçirdi; sönggi podşoh farmonlari va «qizillar»ning zulmi esa köpçilikni qölga qurol olib bosmaçilik yöliga kirişga majbur etdi. Ulamolar, mahalliy boylar yoinki avvaldan mavjud bölgan qaroqçi tödalar boşçiligidagi bu kishilar ölkada katta kuchga aylandi — ularning ayrimlari biz tomonda turibdi. Biroq bosmaçilar odatiy siyosatga böysunmaydigan özboşimça kuchdir, şu bois ular bilan ehtiyotkor bölmoq lozim. Ular köpinça «Şöroyi Ulamo»ni qöllab-quvvatlaydilar."
     },
     {
       "id": "apolitical",
@@ -2957,15 +2919,13 @@
       "unrepresented": true,
       "nonVoting": true,
       "color": "#ffa200",
-      "ideology": "Reformism, Nationalism",
-      "ideologyRu": "Реформизм, Национализм",
-      "ideologyUz": "İslohotçilik, millatparvarlik",
+      "ideologies": ["separatist"],
       "leader": "Alikhan Bukeikhanov",
       "leaderRu": "Алихан Букейханов",
       "leaderUz": "Alixon Bökeyxonov",
       "description": "Alash is a political party and liberation movement in the Russian Republic and the ruling party of Alash Autonomy on the territory of Kazakhstan and Russia. They advocated for equal treatment between Kazakhs and Russians and the cessation of Russian settlement on the Kazakh lands. It was notably the first modern organized political Kazakh and Kyrgyz elite group.",
       "descriptionRu": "«Алаш» — политическая партия и освободительное движение в Российской Республике, а также правящая партия Алашской автономии на территории Казахстана и России. Её участники выступали за равноправие казахов и русских, а также за прекращение переселения русских на казахские земли. Примечательно, что это было первое современное организованное политическое объединение казахской и киргизской элиты.",
-      "descriptionUz": "«Alaş» — Rusiya Jumhuriyatidagi siyosiy partiya va ozodlik harakati bölib, Qozogiston va Rusiya hududidagi Alaş Muxtoriyatining hukmron partiyasidir. Ular qozoqlar va ruslar örtasida teng huquqlilikni hamda qozoq yerlariga rus köçmançilarini joylaştirishni töxtatishni talab qildilar. Bu qozoq va qirğiz ziyolilarining ilk zamonaviy uyuşgan siyosiy birlaşmasi edi."
+      "descriptionUz": "«Alaş» — Rusiya Jumhuriyatidagi siyosiy partiya va ozodlik harakati bölib, Qozoğiston va Rusiya hududidagi Alaş Muxtoriyatining hukmron partiyasidir. Ular qozoqlar va ruslar örtasida teng huquqlilikni hamda qozoq yerlariga rus köçmançilarini joylaştirişni töxtatişni talab qildilar. Bu qozoq va qirğiz ziyolilarining ilk zamonaviy uyuşgan siyosiy birlaşmasi edi."
     }
   ],
   "states": {
@@ -3168,7 +3128,7 @@
       ],
       "factsUz": [
         "Kaspiyorti viloyatining bir qismi bölib, uyezd Şörolari, aksilbolşevik ofitserlar va turkman uruğ sardorlari örtasida talashda!",
-        "Uyezdning katta qismini Qoraqum çuli va quruq dashtlar egallagan, aholi esa Kaspiyorti temiryöli böyidagi tarqoq vohalarda töplangan.",
+        "Uyezdning katta qismini Qoraqum çöli va quruq dashtlar egallagan, aholi esa Kaspiyorti temiryöli böyidagi tarqoq vohalarda töplangan.",
         "Vohalar böylab turkman uruğ otliqlari harakat qilmoqda, Qöqondagi hukumatimiz bilan aloqalar esa hanuz sust."
       ],
       "results": {
@@ -3216,7 +3176,7 @@
         "Закаспийская область направила на наш Кокандский съезд лишь одного делегата, из-за чего уезд остаётся практически оторванным от нашей прямой власти."
       ],
       "factsUz": [
-        "Kaspiyorti viloyatining bir qismi; bu yerda mahalliy Şöro va temiryölcilar turkman uruğ boşliqlari hamda aksilbolşevik ofitserlar bilan hokimiyat talashmoqda!",
+        "Kaspiyorti viloyatining bir qismi; bu yerda mahalliy Şöro va temiryölçilar turkman uruğ boşliqlari hamda aksilbolşevik ofitserlar bilan hokimiyat talashmoqda!",
         "Uyezd markazi Marv şahrida (8 533 aholi) har ming nafar erkakka bor-yöği 229 nafar ayol töğri keladi.",
         "Kaspiyorti viloyati Qöqon qurultoyimizga atigi bitta vakil yuborgani sababli uyezd bevosita boşqaruvimizdan uzilib qolgan."
       ],
@@ -3267,7 +3227,7 @@
       "factsUz": [
         "Kaspiyorti viloyatining ma’muriy markazi; 1917-yil dekabr boşida Şörolarning IV viloyat qurultoyi Asxobodda Şöro hokimiyatini e’lon qildi, Turkman milliy qömitasi esa öz otliq qöşinini tuzdi.",
         "Uyezd hududidagi Qizil-Arvot şahrida butun Kaspiyorti temiryölining asosiy ustaxonalari joylaşgan.",
-        "Uyezd bolşevik tarafdori bölgan temiryölcilar hamda turkman oqsoqollari bilan hamkorlik qilayotgan aksilbolşevik ofitserlar örtasida ikki qutbga bölingan."
+        "Uyezd bolşevik tarafdori bölgan temiryölçilar hamda turkman oqsoqollari bilan hamkorlik qilayotgan aksilbolşevik ofitserlar örtasida ikki qutbga bölingan."
       ],
       "results": {
         "unity": 7.5,
@@ -3513,7 +3473,7 @@
       ],
       "factsUz": [
         "1917-yil dekabrida mahalliy Şörolar Petro-Aleksandrovskda hokimiyatni egalladi, çegara yerlari uçun esa Xiva va yovmut kuchlari kurashmoqda!",
-        "Bölim Sirdaryo viloyatining qolgan qismidan Qizilqum va Qoraqum çullari bilan ajralib qolgan bölib, Amudaryo uning yagona işonçli qatnov yöli edi.",
+        "Bölim Sirdaryo viloyatining qolgan qismidan Qizilqum va Qoraqum çöllari bilan ajralib qolgan bölib, Amudaryo uning yagona işonçli qatnov yöli edi.",
         "Hudud çetda qolgan va keskin kayfiyatdagi Yoş xivalik muhojirlarga boşpana bölib xizmat qilmoqda, bizga bölgan tayanç esa kam."
       ],
       "results": {
@@ -3788,7 +3748,7 @@
       ],
       "factsUz": [
         "Samarqand şahri va temiryöl mahalliy Şöro qölida, uyezdning asosiy qismini esa biz boşqarmoqdamiz.",
-        "1917-yil noyabrida tört kun davomida köça janglari bölgan Toşkentdan farqli ölaroq, Samarqandda hokimiyat mahalliy qal’a soldatlari va temiryölcilar qöllovi bilan deyarli qon tökilmasdan Samarqand İşçi va Soldat Deputatlari Şörosi qöliga ötdi.",
+        "1917-yil noyabrida tört kun davomida köça janglari bölgan Toşkentdan farqli ölaroq, Samarqandda hokimiyat mahalliy qal’a soldatlari va temiryölçilar qöllovi bilan deyarli qon tökilmasdan Samarqand İşçi va Soldat Deputatlari Şörosi qöliga ötdi.",
         "Kunduzi dehqonlar Şöro hokimiyati ostida işlab uning buyruqlarini bajaradi, keçalari esa bizning tarafdorlarimizga oziq-ovqat va boşpana yetkazib beradi.",
         "Butun uyezd böylab biz bilan chambarchas boğlangan kuchli musulmon muxtoriyat harakati mavjud."
       ],
@@ -3882,7 +3842,7 @@
       ],
       "factsUz": [
         "Bizning boşkentimiz, töliq öz nazoratimizda.",
-        "Qöqon «Örta Osiyo Manchesteri» va ölkaning «bank poytaxti» sifatida tanilgan bölib, bu yerda yirik rus banklarining bölimlari, paxta birjasi hamda önlab paxta tozalash va yoğ zavodlari joylaşgan edi.",
+        "Qöqon «Örta Osiyo Manchesteri» va ölkaning «bank poytaxti» sifatida tanilgan bölib, bu yerda yirik rus banklarining bölimlari, paxta birjasi hamda önlab paxta tozalaş va yoğ zavodlari joylaşgan edi.",
         "1917-yil 26–28-noyabr (yangi hisobda 9–11-dekabr) kunlari butun Turkistondan kelgan 200 ga yaqin vakil ölkani Rusiya Demokratik Federativ Jumhuriyati tarkibida hududiy muxtor deb e’lon qildi.",
         "Bevosita bizga böysunadigan kuchli milliy mirşablar va mahalliy qurolli qismlar mavjud."
       ],
@@ -4210,7 +4170,7 @@
         "Переселенцы поддерживают местные Советы ради защиты занятых земель, тогда как киргизские лидеры всё больше ориентируются на Алаш-Орду."
       ],
       "factsUz": [
-        "Biz bilan bevosita aloqalari cheklangan, qurollangan rus köçmançi dehqonlari qömitlari va Alaş Örda hokimiyatlari örtasida bölinib qolgan chekka uyezd.",
+        "Biz bilan bevosita aloqalari çeklangan, qurollangan rus köçmançi dehqonlari qömitlari va Alaş Örda hokimiyatlari örtasida bölinib qolgan chekka uyezd.",
         "1916-yil yozida bu yerda şiddatli qözğolon kötarilib, özaro qirğinlar, yuzlab köçmançi dehqonlarning halok bölişi va qoşinning şafqatsiz jazo yurishlari bilan kechdi.",
         "Köçmançilar egallab olgan yerlarini saqlab qoliş uçun mahalliy Şörolarni qöllaydi, qirğiz oqsoqollari esa tobora Alaş Ördaga yuz tutmoqda."
       ],
@@ -4313,7 +4273,7 @@
         "Yettisuv kazak qöşini, mahalliy «Alaş» qömitlari va Jarkent Şörosi örtasida talashda; biz uyezdga da’vogarmiz.",
         "Xitoyning İli (Ğulja) ölkasi bilan çegaradoş bölgan bu uyezdda Yettisuvdagi eng yirik İli uyğurlari (tarançilar) va dungan jamoalari, şuningdek qozoq uruğlari (asosan suvon va olbon) hamda Yettisuv kazak stanitsalari joylaşgan edi.",
         "1916-yil iyul–avgust oylarida uyezd mardikorlikka qarşi qözğolonning asosiy öçoqlaridan biriga aylandi: 17 096 köçmançi xöjalikdan 12 700 dan ortiği Şinjonga qoçib ketdi, xonavayron bölgan omon qolganlar esa 1917-yil davomida oğir yer va oziq-ovqat tanqisligi şaroitida ortga qayta boşladi.",
-        "Qişloq joylar va çegara ötiş yöllarini Alaş Örda hamda Yettisuv kazaklari nazorat qilmoqda, bizga bölgan tayanç esa cheklangan."
+        "Qişloq joylar va çegara ötiş yöllarini Alaş Örda hamda Yettisuv kazaklari nazorat qilmoqda, bizga bölgan tayanç esa çeklangan."
       ],
       "results": {
         "unity": 1.8,
@@ -4461,7 +4421,7 @@
       "summaryUz": "Toşkentda ön minglab aholining tinç namoyişi qal’a yaqinida Şöro askarlari öq uzişi oqibatida qon tökilişi bilan tugadi.",
       "content": "TASHKENT — On December 13 (December 26, New Style), 1917, tens of thousands of residents marched from Old Tashkent in a peaceful procession timed to the Prophet's birthday (Mawlid) to express public support for the newly proclaimed Kokand Autonomy.\n\nAs demonstrators approached the perimeter between the Old and New cities to demand the release of political prisoners, armed Red Guards and garrison units opened fire, leaving dozens dead and wounded in the streets.\n\nLeaders of Shura-i-Islamiya and Shura-i-Ulema condemned the shootings, warning that the Tashkent Soviet has severed all prospects for peaceful power-sharing across Syr Darya and Fergana.",
       "contentRu": "ТАШКЕНТ — 13 (26) декабря 1917 года десятки тысяч жителей вышли из Старого Ташкента на мирное шествие, приуроченное ко дню рождения Пророка (Мавлид), чтобы выразить поддержку провозглашённой Кокандской автономии.\n\nКогда участники шествия приблизились к границе между Старым и Новым городом с требованием освободить политических заключённых, вооружённые красногвардейцы и части гарнизона открыли огонь, оставив на улицах десятки убитых и раненых.\n\nЛидеры «Шура-и-Исламия» и «Шура-и-Улема» осудили расстрел, заявив, что Ташкентский Совет перечеркнул возможность мирного разделения власти в Сырдарьинской и Ферганской областях.",
-      "contentUz": "TOŞKENT — 1917-yil 13 (26)-dekabr kuni ön minglab aholi Payğambarimiz tavallud kuni (Mavlud) munosabati bilan yangi e’lon qilingan Qöqon Muxtoriyatini qöllab-quvvatlaş uçun Eski Toşkentdan tinç yurishga çiqdi.\n\nNamoyişçilar siyosiy mahbuslarni ozod qiliş talabi bilan Eski va Yangi şahar çegarasiga yaqinlaşganda qurollangan qizil gvardiyaçilar va qal’a qismlari öq uzdi; natijada köçalarda önlab odamlar halok böldi va yaralandi.\n\n«Şöroyi İslomiya» va «Şöroyi Ulamo» yetakçilari bu qonli voqeani qattiq qoralab, Toşkent Şörosi Sirdaryo va Farğona viloyatlarida hokimiyatni tinç yöl bilan bölişiş umidini yöqqa çiqarganini bildirdilar."
+      "contentUz": "TOŞKENT — 1917-yil 13 (26)-dekabr kuni ön minglab aholi Payğambarimiz tavallud kuni (Mavlud) munosabati bilan yangi e’lon qilingan Qöqon Muxtoriyatini qöllab-quvvatlaş uçun Eski Toşkentdan tinç yurişga çiqdi.\n\nNamoyişçilar siyosiy mahbuslarni ozod qiliş talabi bilan Eski va Yangi şahar çegarasiga yaqinlaşganda qurollangan qizil gvardiyaçilar va qal’a qismlari öq uzdi; natijada köçalarda önlab odamlar halok böldi va yaralandi.\n\n«Şöroyi İslomiya» va «Şöroyi Ulamo» yetakçilari bu qonli voqeani qattiq qoralab, Toşkent Şörosi Sirdaryo va Farğona viloyatlarida hokimiyatni tinç yöl bilan bölişiş umidini yöqqa çiqarganini bildirdilar."
     },
     {
       "id": 3,
@@ -4493,7 +4453,7 @@
       "summaryUz": "Buxorolik islohotçilar Qöqon bilan yaqinlaşişni istagan mötadil jadidlar hamda Kogon Şörosi bilan birga harakat qilişga tayyorlanayotgan keskin qanotga bölinib ketdi.",
       "content": "KAGAN — Sharp tactical divisions have split the Young Bukharan movement following months of repression by Emir Sayyid Mir Muhammad Alim Khan's officials and conservative clergy.\n\nWhile moderate constitutionalists around Mukhitdin Mansurov favor gradual reform and alignment with the Kokand Autonomy, a younger radical wing led by Fayzulla Khodjaev has opened negotiations with Russian railway workers and the Soviet garrison in New Bukhara (Kagan) to topple the Emirate by force.\n\nMeanwhile, inside Old Bukhara, palace dignitaries and the ulema maintain tight control over the bazaars, madrasas, and provincial begs.",
       "contentRu": "КАГАН — Острые тактические разногласия раскололи движение младобухарцев после месяцев репрессий со стороны чиновников эмира Сеида Мир Мухаммада Алим-хана и консервативного духовенства.\n\nВ то время как умеренные конституционалисты во главе с Мухитдином Мансуровым выступают за постепенные реформы и сближение с Кокандской автономией, молодое радикальное крыло под руководством Файзуллы Ходжаева вступило в переговоры с русскими железнодорожниками и советским гарнизоном Новой Бухары (Кагана) о вооружённом свержении эмирата.\n\nТем временем в Старой Бухаре дворцовые сановники и улемы сохраняют полный контроль над базарами, медресе и провинциальными беками.",
-      "contentUz": "KOGON — Amir Sayyid Mir Muhammad Olimxon amaldorlari va qadimçi ulamolarning bir neça oylik ta’qiblaridan söng Yoş buxoroliklar harakati keskin ichki kelishmovçiliklar tufayli ikkiga bölindi.\n\nMuhiddin Mansurov atrofidagi mötadil qonunçilar tadrijiy islohotlar va Qöqon Muxtoriyati bilan yaqinlaşişni yoqlayotgan bir paytda, Fayzulla Xöjayev boşçiligidagi yoş keskin qanot amirlikni qurol kuchi bilan ağdariş uçun Yangi Buxoro (Kogon)dagi rus temiryölcilari va Şöro qal’a askarlari bilan muzokara boşladi.\n\nŞu orada Eski Buxoro ichida saroy amaldorlari va ulamolar bozorlar, madrasalar hamda viloyat beklari ustidan qattiq nazoratni saqlab turibdi."
+      "contentUz": "KOGON — Amir Sayyid Mir Muhammad Olimxon amaldorlari va qadimçi ulamolarning bir neça oylik ta’qiblaridan söng Yoş buxoroliklar harakati keskin ichki kelishmovçiliklar tufayli ikkiga bölindi.\n\nMuhiddin Mansurov atrofidagi mötadil qonunçilar tadrijiy islohotlar va Qöqon Muxtoriyati bilan yaqinlaşişni yoqlayotgan bir paytda, Fayzulla Xöjayev boşçiligidagi yoş keskin qanot amirlikni qurol kuchi bilan ağdariş uçun Yangi Buxoro (Kogon)dagi rus temiryölçilari va Şöro qal’a askarlari bilan muzokara boşladi.\n\nŞu orada Eski Buxoro ichida saroy amaldorlari va ulamolar bozorlar, madrasalar hamda viloyat beklari ustidan qattiq nazoratni saqlab turibdi."
     },
     {
       "id": 5,
@@ -4506,10 +4466,10 @@
       "categoryUz": "Kaspiyorti",
       "summary": "Railway workers and garrison delegates declared Soviet authority in Askhabad while the Turkmen National Committee organized its own cavalry.",
       "summaryRu": "Делегаты железнодорожников и гарнизонов объявили советскую власть в Асхабаде, тогда как Туркменский национальный комитет приступил к формированию собственной конницы.",
-      "summaryUz": "Temiryölcilar va qal’a soldatlari vakillari Asxobodda Şöro hokimiyatini e’lon qildi, Turkman milliy qömitasi esa öz otliq qöşinini tuza boşladi.",
+      "summaryUz": "temiryölçilar va qal’a soldatlari vakillari Asxobodda Şöro hokimiyatini e’lon qildi, Turkman milliy qömitasi esa öz otliq qöşinini tuza boşladi.",
       "content": "ASKHABAD — At the Fourth Transcaspian Oblast Congress of Soviets held November 30 to December 2 (December 13–15, New Style), 1917, Bolshevik and Left SR delegates proclaimed Soviet power across Zakaspiyskaya Oblast and elected a regional Council of People's Commissars.\n\nHowever, real authority outside the railway depots of Askhabad, Kyzyl-Arvat, and Krasnovodsk remains fiercely contested. The Turkmen National Executive Committee and former imperial officers have begun organizing Turkmen cavalry squadrons in the oases.\n\nCut off by the Karakum Desert and Bukhara, Transcaspia sent only a single representative to the Kokand Congress.",
       "contentRu": "АСХАБАД — На IV Закаспийском областном съезде Советов, проходившем 30 ноября — 2 декабря (13–15 декабря по новому стилю) 1917 года, делегаты большевиков и левых эсеров провозгласили советскую власть в Закаспийской области и избрали областной Совет народных комиссаров.\n\nОднако за пределами железнодорожных депо Асхабада, Кизыл-Арвата и Красноводска реальная власть остаётся предметом острого соперничества: Туркменский национальный исполнительный комитет и бывшие офицеры приступили к формированию туркменских конных дивизионов в оазисах.\n\nОтрезанная пустыней Каракумы и Бухарой, Закаспийская область направила на Кокандский съезд лишь одного представителя.",
-      "contentUz": "ASXOBOD — 1917-yil 30-noyabr – 2-dekabr (yangi hisobda 13–15-dekabr) kunlari ötgan IV Kaspiyorti viloyat Şörolar qurultoyida bolşevik va söl eser vakillari Kaspiyorti viloyatida Şöro hokimiyatini e’lon qilib, viloyat Xalq Komissarlari Şörosini sayladilar.\n\nBiroq Asxobod, Qizil-Arvot va Krasnovodsk temiryöl bekatlaridan taşqarida haqiqiy hokimiyat uçun keskin kuraş davom etmoqda: Turkman milliy ijroiya qömitasi va sobiq podşoh ofitserlari vohalarda turkman otliq qismlarini tuza boşladilar.\n\nQoraqum çuli va Buxoro bilan ajralib qolgan Kaspiyorti viloyati Qöqon qurultoyiga atigi bir nafar vakil yubordi."
+      "contentUz": "ASXOBOD — 1917-yil 30-noyabr – 2-dekabr (yangi hisobda 13–15-dekabr) kunlari ötgan IV Kaspiyorti viloyat Şörolar qurultoyida bolşevik va söl eser vakillari Kaspiyorti viloyatida Şöro hokimiyatini e’lon qilib, viloyat Xalq Komissarlari Şörosini sayladilar.\n\nBiroq Asxobod, Qizil-Arvot va Krasnovodsk temiryöl bekatlaridan taşqarida haqiqiy hokimiyat uçun keskin kuraş davom etmoqda: Turkman milliy ijroiya qömitasi va sobiq podşoh ofitserlari vohalarda turkman otliq qismlarini tuza boşladilar.\n\nQoraqum çöli va Buxoro bilan ajralib qolgan Kaspiyorti viloyati Qöqon qurultoyiga atigi bir nafar vakil yubordi."
     },
     {
       "id": 6,

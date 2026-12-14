@@ -10,8 +10,15 @@
   --ink: #18181B;
   --ink-soft: #3F3F46;
   --muted: #62626B;
-  --line: rgba(24, 24, 27, 0.12);
+--line: rgba(24, 24, 27, 0.12);
   --line-strong: rgba(24, 24, 27, 0.85);
+  --border: var(--line);
+  --surface: var(--card);
+  --surface-alt: #F2EFE9;
+  --hover-bg: #F2EFE9;
+  --on-ink: #FFFFFF;
+  --close-bg: rgba(255, 255, 255, 0.92);
+  --ring: rgba(24, 24, 27, 0.18);
   --tg: #1A7DB1;
   --tg-dark: #146690;
   --live: #D92D20;
@@ -64,7 +71,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 100;
-  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--ink); color: var(--on-ink); padding: 10px 16px; border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   font-weight: 700; text-decoration: none; transition: top 0.2s;
 }
 .skip-link:focus { top: 0; }
@@ -344,7 +351,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .bar-short { color: var(--muted); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; }
 .bar-pct { font-variant-numeric: tabular-nums; font-weight: 800; }
 .bar-track { position: relative; height: 12px; border-radius: 99px; background: #EFEDE7; overflow: hidden; }
-.bar-track::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(24, 24, 27, 0.22); }
+.bar-track::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
 .bar-fill { height: 100%; width: 0; border-radius: 99px; transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
 .facts { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -402,7 +409,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 
 .hemicycle-seat {
-  stroke: rgba(24, 24, 27, 0.18);
+  stroke: var(--ring);
   stroke-width: 1;
   cursor: pointer;
   transition: opacity 0.16s ease, stroke-width 0.16s ease;
@@ -922,7 +929,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   height: 20px;
   border-radius: 5px;
   font-size: 0.78rem;
-  background: color-mix(in srgb, var(--ig-color) 14%, #FFFFFF);
+  background: color-mix(in srgb, var(--ig-color) 14%, var(--card));
   border: 1px solid color-mix(in srgb, var(--ig-color) 30%, transparent);
 }
 
@@ -1062,7 +1069,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   font-size: 0.74rem;
   padding: 2px 8px;
   border-radius: 6px;
-  background: #ECE7DC;
+  background: var(--surface-alt);
   color: var(--muted);
 }
 
@@ -1202,8 +1209,12 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   --muted: #988872;
   --line: rgba(212, 175, 106, 0.18);
   --line-strong: rgba(212, 175, 106, 0.36);
-  --v3-gold: #D4AF6A;
+--v3-gold: #D4AF6A;
   --v3-gold-dim: rgba(212, 175, 106, 0.14);
+  --hover-bg: #32261E;
+  --on-ink: #1A130F;
+  --close-bg: rgba(36, 27, 21, 0.92);
+  --ring: rgba(239, 230, 213, 0.28);
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
@@ -1323,6 +1334,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 
 [data-theme="dark"] .law-req-pill.has-req {
+  background: rgba(229, 169, 92, 0.14);
+  border-color: rgba(229, 169, 92, 0.4);
   color: #E5A95C;
 }
 
@@ -1604,18 +1617,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 
 .controversial-law-box {
   margin-top: auto;
-  padding-top: 16px;
-}
-
-.controversial-law-box > .controversial-law-top,
-.controversial-law-box > .controversial-law-btn,
-.controversial-law-box > .controversial-law-groups,
-.controversial-law-box > .controversial-law-empty {
-  background: var(--paper);
-}
-
-.controversial-law-box {
-  margin-top: auto;
   padding: 14px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(220, 38, 38, 0.28);
@@ -1850,7 +1851,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   letter-spacing: 0.02em;
   text-transform: none;
   color: var(--ink-soft);
-  background: #F2EFE9;
+  background: var(--hover-bg);
   border: 1px solid var(--border);
 }
 
@@ -1977,6 +1978,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 
 .v3-ideology-dialog {
+  --ink: #EAE2D3; --ink-soft: #CBBFA9; --muted: #A89C8E;
+  --paper: #1A130F; --card: #2F231B; --surface-alt: #2F231B; --hover-bg: #3A2C22;
+  --line: rgba(212, 175, 106, 0.18); --line-strong: rgba(212, 175, 106, 0.36); --border: rgba(212, 175, 106, 0.18);
   max-width: 560px;
   width: 92vw;
   padding: 0;
@@ -2243,7 +2247,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 
 .pop-pie-legend-item:hover,
 .pop-pie-legend-item.is-selected {
-  background: #F2EFE9;
+  background: var(--hover-bg);
   font-weight: 600;
 }
 
@@ -2366,10 +2370,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .modal-close {
   position: absolute; top: 12px; right: 12px; z-index: 2; display: grid; place-items: center;
   width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.92); color: var(--ink); cursor: pointer;
+  background: var(--close-bg); color: var(--ink); cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
-.modal-close:hover { background: var(--ink); color: #fff; }
+.modal-close:hover { background: var(--ink); color: var(--on-ink); }
 .modal-title {
   margin: 0 0 14px; padding-right: 36px; font-family: var(--font-serif); font-weight: 700;
   font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em;
@@ -2384,6 +2388,31 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   font-size: 3.4em; line-height: 0.82; color: var(--ink);
 }
 .modal-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+/* ---------- Missing base styles ---------- */
+.btn-secondary { font: inherit; font-size: 0.8rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); cursor: pointer; }
+.eyebrow { margin: 0; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); }
+.party-vb-label { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.party-vb-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.party-vb-pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; background: var(--paper); border: 1px solid var(--line); }
+.ig-radical-reason { margin-top: 3px; font-size: 0.72rem; color: var(--muted); }
+.v3-law-term { border-bottom: 1px dotted currentColor; cursor: help; }
+.v3-ideology-dialog .law-alt-item,
+.v3-ideology-dialog .law-reaction-chip { background: var(--surface-alt); }
+
+/* ---------- Dark-mode contrast rings & SVG hatch veils ---------- */
+[data-theme="dark"] .bar-fill,
+[data-theme="dark"] .ig-support-seg,
+[data-theme="dark"] .overall-ig-seg,
+[data-theme="dark"] .state-ig-seg,
+[data-theme="dark"] .ig-align-seg:not(.is-highlighted),
+[data-theme="dark"] .pop-pie-chart { box-shadow: inset 0 0 0 1px var(--ring); }
+[data-theme="dark"] .facts li::before,
+[data-theme="dark"] .party-badge { box-shadow: 0 0 0 1px var(--ring); }
+[data-theme="dark"] #nonVotingHatch-independent rect,
+[data-theme="dark"] #nonVotingHatch-reds rect,
+[data-theme="dark"] #nonVotingHatch-alash rect { fill: #2B211A; }
+[data-theme="dark"] #nonVotingHatch-whites rect { fill: #2B3A2C; }
 
 /* ---------- Animations ---------- */
 @keyframes spin { to { transform: rotate(360deg); } }

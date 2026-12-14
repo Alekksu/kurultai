@@ -12,11 +12,8 @@
     content="Interactive election map, political parties, and regional analysis for Ulug' Turkiston.">
   <meta property="og:image" content="https://alekksu.github.io/kurultai/preview.png">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="Do goyim have souls?">
-  <meta property="og:title" content="Ulug' Turkiston">
-  <meta property="og:description" content="Do goyim have souls?">
-  <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Interactive election map, political parties, and regional analysis for Ulug' Turkiston.">
   <meta name="theme-color" content="#F8F7F4">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,12 +50,13 @@
         <div class="lang-switch" role="group" aria-label="Language selection">
           <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="ru">RU</button>
-          <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+<button type="button" class="lang-btn" data-lang="uz">UZ</button>
         </div>
       </div>
-      <div class="container masthead-main">
-        <h1 class="site-title" id="siteTitle">Ulug' Turkiston</h1>
-      </div>
+    </div>
+    <div class="container masthead-main">
+      <h1 class="site-title" id="siteTitle">Ulug' Turkiston</h1>
+    </div>
   </header>
 
   <nav class="site-nav" aria-label="Sections">
@@ -66,9 +64,8 @@
       <ul class="nav-links">
         <li><a href="#parliament" data-i18n="navParliament">Parliament</a></li>
         <li><a href="#parties" data-i18n="navParties">Parties</a></li>
-        <li><a href="#populationTab" data-i18n="navPopulation">Population</a></li>
-        <li><a href="#lawsTab" class="nav-link" data-tab="lawsTab" data-i18n="navLaws">Laws</a>
-        <li>
+<li><a href="#populationTab" data-i18n="navPopulation">Population</a></li>
+        <li><a href="#lawsTab" data-i18n="navLaws">Laws</a></li>
         <li><a href="#map" data-i18n="navMap">Map</a></li>
         <li><a href="#news" data-i18n="navNews">News</a></li>
         <li><a href="#comments" data-i18n="navComments">Comments</a></li>
@@ -93,10 +90,8 @@
     </div>
   </noscript>
 
-  <main>
-
-    <main>
-      <!-- ============ PARLIAMENT ============ -->
+<main>
+    <!-- ============ PARLIAMENT ============ -->
       <section class="section container" id="parliament" aria-labelledby="parliamentHeading">
         <header class="section-head">
           <div>
@@ -145,11 +140,7 @@
           <div class="party-grid" id="representedPartyGrid"></div>
         </div>
 
-        <div class="party-group">
-          <h3 class="party-group-title" data-i18n="unrepresentedHeading">Unrepresented</h3>
-          <div class="party-grid" id="unrepresentedPartyGrid"></div>
-        </div>
-        <div class="party-group">
+<div class="party-group">
           <h3 class="party-group-title" data-i18n="unrepresentedHeading">Unrepresented</h3>
           <div class="party-grid" id="unrepresentedPartyGrid"></div>
         </div>
@@ -270,9 +261,19 @@
               <p class="pop-chart-hint" data-i18n="igRadicalsHint">
                 Apolitical pops remain neutral. Ideological groups radicalize when active laws oppose their beliefs.
               </p>
-              <div id="igRadicalsBars" class="ig-alignment-list"></div>
+<div id="igRadicalsBars" class="ig-alignment-list"></div>
             </div>
           </div>
+          <div id="interestGroupsGrid" class="ig-grid"></div>
+
+          <div class="all-ideologies-box">
+            <div class="all-ideologies-head">
+              <span class="ig-section-label" data-i18n="allIdeologiesHeading">All Possible Ideologies</span>
+              <span id="allIdeologiesCount" class="overall-ig-count"></span>
+            </div>
+            <div id="allIdeologiesList" class="ig-ideology-pills"></div>
+          </div>
+        </div>
       </section>
 
       <!-- ============ LAWS & REFORMS ============ -->
@@ -572,6 +573,14 @@
         </div>
         <div id="lawInspectorModalBody" class="v3-ideology-body"></div>
       </div>
+    </div>
+<div id="lawHoverCard" class="v3-ideology-hover" role="tooltip" hidden>
+      <div class="v3-ideology-hover-head">
+        <span id="lawHoverTitle" class="v3-ideology-hover-title"></span>
+        <span id="lawHoverCat" class="v3-ideology-tag"></span>
+      </div>
+      <div id="lawHoverDesc" class="v3-ideology-hover-foot"></div>
+      <div id="lawHoverReq" class="v3-ideology-hover-foot" hidden></div>
     </div>
     <!-- Victoria 3 Ideology Hover Preview Card -->
     <div id="ideologyHoverCard" class="v3-ideology-hover" role="tooltip" hidden>

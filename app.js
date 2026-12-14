@@ -27,8 +27,7 @@ function initLanguageSwitch() {
       btn.classList.toggle('is-active', btn.dataset.lang === state.lang);
     });
     document.documentElement.lang = state.lang;
-    applyLanguageUpdates();
-    renderRadicalsChart()
+    applyLanguageUpdates()
   };
 
   buttons.forEach((btn) => {
@@ -79,6 +78,7 @@ function initThemeSwitch() {
     if (state.data) {
       initMap();
       renderPopulationAlignmentCharts();
+      renderRadicalsChart();
     }
   });
 }
@@ -87,7 +87,7 @@ function applyStaticTranslations() {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
     const text = t(key);
-    if (text) el.textContent = text;
+    if (text && text !== key) el.textContent = text;
   });
 }
 
@@ -108,7 +108,6 @@ function applyLanguageUpdates() {
   if (state.inspectedLawCatId) {
     openLawCategoryModal(state.inspectedLawCatId);
   }
-  renderPopulationAlignmentCharts();
   renderNews(false, false);
   renderComments();
 
@@ -117,20 +116,20 @@ function applyLanguageUpdates() {
 const UI_STRINGS = {
   en: {
     mostControversialLaw: 'Most Controversial Law',
-radicalsCaused: '+{pct}% Radicals',
-noControversialLaws: 'No enacted laws are currently generating radicals.',
+    radicalsCaused: '+{pct}% Radicals',
+    noControversialLaws: 'No enacted laws are currently generating radicals.',
     radicalsEyebrow: 'Political Stability',
-radicalsHeading: 'Radicals & Loyalists',
-radicalsLabel: 'Radicals',
-loyalistsLabel: 'Loyalists',
-neutralActiveLabel: 'Neutral (Ideological)',
-igRadicalsEyebrow: 'Law Alignment by Stratum',
-igRadicalsHeading: 'Interest Group Radicalism & Loyalty',
-igRadicalsFilterHeading: '{status} — Interest Group Share',
-igRadicalsHint: 'Apolitical pops remain neutral. Ideological groups radicalize when active laws oppose their beliefs.',
-radicalizedByLaws: 'Opposes active: {laws}',
-pleasedByLaws: 'Endorses active: {laws}',
-noIdeologyNeutral: 'No active law friction',
+    radicalsHeading: 'Radicals & Loyalists',
+    radicalsLabel: 'Radicals',
+    loyalistsLabel: 'Loyalists',
+    neutralActiveLabel: 'Neutral (Ideological)',
+    igRadicalsEyebrow: 'Law Alignment by Stratum',
+    igRadicalsHeading: 'Interest Group Radicalism & Loyalty',
+    igRadicalsFilterHeading: '{status} — Interest Group Share',
+    igRadicalsHint: 'Apolitical pops remain neutral. Ideological groups radicalize when active laws oppose their beliefs.',
+    radicalizedByLaws: 'Opposes active: {laws}',
+    pleasedByLaws: 'Endorses active: {laws}',
+    noIdeologyNeutral: 'No active law friction',
     allIdeologiesHeading: 'All Possible Ideologies',
     lawGroupTag: 'Law Category',
     otherOptionsHeading: 'Alternative Options',
@@ -254,102 +253,102 @@ noIdeologyNeutral: 'No active law friction',
   },
   ru: {
     mostControversialLaw: 'Самый спорный закон',
-radicalsCaused: '+{pct}% радикалов',
-noControversialLaws: 'Действующие законы сейчас не вызывают радикализации.',
+    radicalsCaused: '+{pct}% радикалов',
+    noControversialLaws: 'Действующие законы сейчас не порождают радикалов.',
     radicalsEyebrow: 'Политическая стабильность',
-radicalsHeading: 'Радикалы и лоялисты',
-radicalsLabel: 'Радикалы',
-loyalistsLabel: 'Лоялисты',
-neutralActiveLabel: 'Нейтральные (идейные)',
-igRadicalsEyebrow: 'Отношение слоёв к законам',
-igRadicalsHeading: 'Радикализм и лояльность групп интересов',
-igRadicalsFilterHeading: '{status} — доля по группам интересов',
-igRadicalsHint: 'Аполитичное население остаётся нейтральным. Идейные группы радикализируются, если действующие законы противоречат их взглядам.',
-radicalizedByLaws: 'Против законов: {laws}',
-pleasedByLaws: 'Поддерживают: {laws}',
-noIdeologyNeutral: 'Нет острых противоречий с законами',
+    radicalsHeading: 'Радикалы и лоялисты',
+    radicalsLabel: 'Радикалы',
+    loyalistsLabel: 'Лоялисты',
+    neutralActiveLabel: 'Нейтральные (идеологические)',
+    igRadicalsEyebrow: 'Отношение к законам по слоям',
+    igRadicalsHeading: 'Радикализм и лояльность групп интересов',
+    igRadicalsFilterHeading: '{status} — доля групп интересов',
+    igRadicalsHint: 'Аполитичное население остаётся нейтральным. Идеологические группы радикализируются, когда действующие законы противоречат их убеждениям.',
+    radicalizedByLaws: 'Против действующих: {laws}',
+    pleasedByLaws: 'Поддерживают действующие: {laws}',
+    noIdeologyNeutral: 'Нет трений из-за действующих законов',
     allIdeologiesHeading: 'Все возможные идеологии',
-    lawGroupTag: 'Категория законов',
+    lawGroupTag: 'Категория закона',
     otherOptionsHeading: 'Альтернативные варианты',
-    viewOptionsHint: 'Вариантов: {count}',
+    viewOptionsHint: 'Смотреть варианты ({count})',
     alternativeOptionBadge: 'Альтернатива',
-    readOnlyLawNotice: 'Законы устанавливаются правительством и недоступны для изменения посетителям.',
+    readOnlyLawNotice: 'Законы устанавливаются правительством и не могут быть изменены посетителями.',
     navLaws: 'Законы',
     lawsEyebrow: 'Управление и институты',
     lawsHeading: 'Действующие законы и реформы',
-    lawsSubtitle: 'Текущее законодательство, доступные альтернативы, условия принятия и реакция групп интересов.',
+    lawsSubtitle: 'Изучайте принятые законы, сравнивайте альтернативные реформы, а также проверяйте требования и реакцию групп интересов.',
     resetLawsBtn: 'Сбросить к исходным законам',
-    currentlyEnacted: 'Действующий закон',
+    currentlyEnacted: 'Действует сейчас',
     availableReforms: 'Доступные реформы и альтернативы',
     enactLawBtn: 'Принять закон',
     enactedBadge: 'Действует',
-    noPrerequisites: 'Особых условий нет',
+    noPrerequisites: 'Особых требований нет',
     igEndorseLabel: 'Поддерживают',
-    igOpposeLabel: 'Против',
-    popularStancesEyebrow: 'Общественные настроения',
-    popularStancesHeading: 'Общественные позиции',
-    popularStancesSubtitle: 'Позиции групп и населения, которые невозможно ввести или отменить указом.',
-    cannotEnactManually: 'Позиция групп · Не принимается указом',
+    igOpposeLabel: 'Выступают против',
+    popularStancesEyebrow: 'Народные настроения',
+    popularStancesHeading: 'Общественные установки',
+    popularStancesSubtitle: 'Преобладающие настроения в обществе и фракциях, которые нельзя ввести вручную декретом.',
+    cannotEnactManually: 'Групповая установка · Нельзя принять вручную',
     socialComposition: 'Социальный состав',
     voterBase: 'Электоральная база',
-    popularStancePrefix: 'Народная позиция по вопросу: {category}',
+    popularStancePrefix: 'Общественная позиция по: {category}',
     adoptedByParties: 'Разделяют партии',
-    popAlignmentEyebrow: 'Демография и симпатии',
-    popAlignmentHeading: 'Партийные симпатии населения',
+    popAlignmentEyebrow: 'Демография и предпочтения',
+    popAlignmentHeading: 'Партийная принадлежность населения',
     apoliticalLabel: 'Аполитичные',
-    igAlignmentEyebrow: 'Разрез по социальным слоям',
-    igAlignmentHeading: 'Группы интересов: партии и аполитичность',
-    igAlignmentFilterHeading: '{party} — доля по группам интересов',
-    igAlignmentHint: 'Наведите или нажмите на сектор диаграммы, чтобы увидеть, какие группы аполитичны или поддерживают партию.',
-    showAllGroups: 'Все группы',
-    scopeControlled: 'Под контролем',
-    scopeGlobal: 'Весь Туркестан',
-    overallCloutLabelControlled: 'Влияние в подконтрольных уездах',
-    overallCloutLabelGlobal: 'Общее влияние по всему Туркестану',
-    regionsCounted: '{count} уездов',
+    igAlignmentEyebrow: 'Разбивка по социальным слоям',
+    igAlignmentHeading: 'Группы интересов по партиям и аполитичной доле',
+    igAlignmentFilterHeading: '{party} — доля групп интересов',
+    igAlignmentHint: 'Нажмите или наведите на сектор круговой диаграммы партий, чтобы увидеть, какие группы интересов аполитичны или поддерживают эту партию.',
+    showAllGroups: 'Показать все',
+    scopeControlled: 'Подконтрольные',
+    scopeGlobal: 'Весь регион',
+    overallCloutLabelControlled: 'Влияние на подконтрольных территориях',
+    overallCloutLabelGlobal: 'Общее влияние в Туркестане',
+    regionsCounted: 'Уездов: {count}',
     navPopulation: 'Население',
     interestGroupsEyebrow: 'Население и социальные слои',
     interestGroupsHeading: 'Население и группы интересов',
-    interestGroupsSubtitle: 'Распределение политического влияния в Туркестане и идеологии каждого социального слоя.',
+    interestGroupsSubtitle: 'Распределение политического влияния в Туркестане и идеологии, определяющие каждый социальный слой.',
     avgClout: '{pct}% влияния',
-    partyAllegiance: 'Партийные симпатии',
+    partyAllegiance: 'Партийная приверженность',
     politicalInfluence: 'Политическое влияние',
     clickForMoreInfo: 'Нажмите для подробностей',
     ideologyTag: 'Идеология',
     ideologiesLabel: 'Идеологии',
-    stanceOn: 'Позиция по вопросу: {category}',
+    stanceOn: 'Позиция по: {category}',
     stronglyEndorse: 'Решительно поддерживают',
     endorse: 'Поддерживают',
     neutralTowards: 'Нейтральны к',
     oppose: 'Выступают против',
     stronglyOppose: 'Решительно против',
-    heldByGroups: 'Разделяют группы интересов',
+    heldByGroups: 'Придерживаются группы интересов',
     navParliament: 'Парламент',
     parliamentEyebrow: 'Законодательный орган',
     parliamentHeading: 'Состав парламента',
-    parliamentSubtitle: 'Каждый регион передаёт свои мандаты победившей партии.',
-    totalSeats: 'Всего мандатов: {count}',
+    parliamentSubtitle: 'Каждый уезд отдаёт свои голоса лидирующей в нём партии.',
+    totalSeats: 'Всего мест: {count}',
     majorityNeeded: 'Для большинства: {count}',
-    seatsShare: '{seats} манд. ({pct}%)',
-    regionsWonCount: 'Регионов: {count}',
+    seatsShare: '{seats} мест ({pct}%)',
+    regionsWonCount: 'Уездов: {count}',
     partiesEyebrow: 'Участники',
     partiesHeading: 'Политические партии',
     partiesSubtitle: 'Кто они, кто их возглавляет и где они наиболее сильны.',
     representedHeading: 'Представлены в парламенте',
-    unrepresentedHeading: 'Не представлены в парламенте',
+    unrepresentedHeading: 'Не представлены',
     representedPartiesHeading: 'Представлены в парламенте',
-    unrepresentedPartiesHeading: 'Не представлены в парламенте',
+    unrepresentedPartiesHeading: 'Не представлены',
     datelineEdition: 'Политика · Выборы · Аналитика',
     navMap: 'Карта',
     navParties: 'Партии',
     navNews: 'Новости',
     navComments: 'Комментарии',
     mapEyebrow: 'Интерактивная карта',
-    mapHeading: 'Кто лидирует в регионах',
-    mapSubtitle: 'Каждый регион окрашен в цвет партии с наибольшей долей голосов. Наведите курсор для просмотра или выберите регион.',
-    stateProfileEyebrow: 'Профиль региона',
-    selectStateTitle: 'Выберите регион',
-    selectStateBody: 'Нажмите на регион на карте или выберите его из списка ниже, чтобы увидеть столицу, население, результаты партий и ключевые факты.',
+    mapHeading: 'Кто и где лидирует',
+    mapSubtitle: 'Каждый уезд окрашен в цвет партии с наибольшей долей голосов. Наведите для краткой сводки или выберите уезд для полного разбора.',
+    stateProfileEyebrow: 'Профиль уезда',
+    selectStateTitle: 'Выберите уезд',
+    selectStateBody: 'Нажмите на уезд на карте или выберите его выше, чтобы увидеть столицу, население, результаты партий и ключевые факты.',
     capital: 'Столица',
     population: 'Население',
     voteShare: 'Доля голосов',
@@ -357,171 +356,172 @@ noIdeologyNeutral: 'Нет острых противоречий с закона
     keyFacts: 'Ключевые факты',
     clickForDetails: 'Нажмите для подробностей',
     clickForProfile: 'Нажмите, чтобы открыть профиль',
-    ofStates: '{count} из {total} регионов',
+    ofStates: '{count} из {total} уездов',
     nonVotingTerritory: 'Неголосующая территория',
     occupiedByWhites: 'Оккупировано белыми',
     occupiedByReds: 'Оккупировано красными',
-    occupiedByAlash: 'Оккупировано «Алаш»',
-    nonVotingReasonPrefix: 'Регион не голосует по причине:',
+    occupiedByAlash: 'Занято Алаш-Ордой',
+    nonVotingReasonPrefix: 'Уезд не голосует по причине:',
     noReasonSpecified: 'Причина не указана.',
-    leadsBy: '{party} лидирует с отрывом {margin} п.п.',
+    leadsBy: '{party} лидирует с отрывом в {margin} п.п.',
     leadsWith: '{party} лидирует с {pct}%',
     leader: 'Лидер',
     ideology: 'Идеология',
     strongholds: 'Оплоты',
-    leadsIn: 'Лидирует в:',
-    noStatePlurality: 'Нет большинства ни в одном регионе',
+    leadsIn: 'Лидирует в',
+    noStatePlurality: 'Нигде не лидирует',
     newsEyebrow: 'Чтение на сегодня',
     newsHeading: 'Главные новости',
-    newsSubtitle: 'Четыре случайные статьи из архива редакции.',
+    newsSubtitle: 'Четыре случайных сообщения из архива редакции.',
     shuffleNews: 'Обновить новости',
-    readDispatch: 'Читать материал →',
-    dispatch: 'Сводка',
-    newsLoadedStatus: 'Загружены четыре новые статьи.',
-    liveFeed: 'Прямой эфир',
+    readDispatch: 'Читать депешу →',
+    dispatch: 'Депеша',
+    newsLoadedStatus: 'Загружены четыре новые заметки.',
+    liveFeed: 'Предпросмотр ленты',
     commentsHeading: 'Голоса читателей',
-    recentMessages: '{count} последних сообщений из Telegram',
+    recentMessages: 'Последних сообщений из Telegram: {count}',
     readerFallback: 'Читатель',
     joinTelegram: 'Присоединиться и обсудить в Telegram',
-    commentsFoot: 'Только для чтения на сайте. Комментарии публикуются в нашем Telegram-канале.',
-    footerNote: 'Все партии, регионы, результаты и новости на этом сайте основаны на исторической реконструкции.',
+    commentsFoot: 'На сайте доступен только просмотр. Ответы публикуются в нашем Telegram-канале.',
+    footerNote: 'Все партии, регионы, результаты и новости на этом сайте являются художественным вымыслом.',
     followTelegram: 'Подписаться в Telegram',
     discussTelegram: 'Обсудить в Telegram',
     close: 'Закрыть'
   },
+
   uz: {
     mostControversialLaw: 'Eng bahsli qonun',
-radicalsCaused: '+{pct}% radikal',
-noControversialLaws: 'Amaldagi qonunlar hozircha radikallashuv keltirib chiqarmayapti.',
+    radicalsCaused: '+{pct}% radikal',
+    noControversialLaws: 'Amaldagi qonunlar hozirça radikallarni keltirib çiqarmayapti.',
     radicalsEyebrow: 'Siyosiy barqarorlik',
-radicalsHeading: 'Radikallar va loyallar',
-radicalsLabel: 'Radikallar',
-loyalistsLabel: 'Loyallar',
-neutralActiveLabel: 'Betaraf (ğoyaviy)',
-igRadicalsEyebrow: 'Qatlamlarning qonunlarga munosabati',
-igRadicalsHeading: 'İjtimoiy qatlamlar radikalligi va sadoqati',
-igRadicalsFilterHeading: '{status} — qatlamlar uluşi',
-igRadicalsHint: 'Siyosatdan yiroq aholi betaraf qoladi. Ğoyaviy qatlamlar amaldagi qonunlar ularning qarashlariga zid bölsa, radikallaşadi.',
-radicalizedByLaws: 'Amaldagi qonunlarga qarşi: {laws}',
-pleasedByLaws: 'Qöllab-quvvatlaydi: {laws}',
-noIdeologyNeutral: 'Qonunlar bilan keskin ziddiyat yöq',
-    allIdeologiesHeading: 'Barcha mumkin bölgan ğoyalar',
+    radicalsHeading: 'Radikallar va sodiqlar',
+    radicalsLabel: 'Radikallar',
+    loyalistsLabel: 'Sodiqlar',
+    neutralActiveLabel: 'Betaraf (mafkuraviy)',
+    igRadicalsEyebrow: 'Qatlamlar böyiça qonunlarga munosabat',
+    igRadicalsHeading: 'Manfaat guruhlarining radikalligi va sodiqligi',
+    igRadicalsFilterHeading: '{status} — manfaat guruhlari uluşi',
+    igRadicalsHint: 'Siyosatga befarq aholi betaraf qoladi. Mafkuraviy guruhlar amaldagi qonunlar ularning qarashlariga zid kelganda radikallaşadi.',
+    radicalizedByLaws: 'Amaldagi qonunlarga qarşi: {laws}',
+    pleasedByLaws: 'Amaldagi qonunlarni qöllaydi: {laws}',
+    noIdeologyNeutral: 'Amaldagi qonunlar böyiça ziddiyat yöq',
+    allIdeologiesHeading: 'Barça mumkin bölgan mafkuralar',
     lawGroupTag: 'Qonun toifasi',
     otherOptionsHeading: 'Muqobil variantlar',
-    viewOptionsHint: '{count} ta variant',
+    viewOptionsHint: '{count} ta variantni köriş',
     alternativeOptionBadge: 'Muqobil',
-    readOnlyLawNotice: 'Qonunlar hukumat tomonidan belgilanadi va tashrif buyuruvchilar ularni o‘zgartira olmaydi.',
+    readOnlyLawNotice: 'Qonunlar hukumat tomonidan belgilanadi va mehmonlar tomonidan özgartirilmaydi.',
     navLaws: 'Qonunlar',
-    lawsEyebrow: 'Boşqaruv va muassasalar',
+    lawsEyebrow: 'Boşqaruv va institutlar',
     lawsHeading: 'Amaldagi qonunlar va islohotlar',
-    lawsSubtitle: 'Joriy qonunlar, ularni almaştiriş imkoniyatlari, şartlari va ijtimoiy qatlamlar munosabati.',
-    resetLawsBtn: 'Dastlabki qonunlarga qaytiş',
-    currentlyEnacted: 'Amaldagi qonun',
-    availableReforms: 'Almashtirish mumkin bölgan qonunlar',
+    lawsSubtitle: 'Qabul qilingan qonunlarni közdan keçiring, muqobil islohotlarni taqqoslang hamda talablar va manfaat guruhlari munosabatini öqing.',
+    resetLawsBtn: 'Boshlanğiç qonunlarga qaytarish',
+    currentlyEnacted: 'Hozir amalda',
+    availableReforms: 'Mavjud islohotlar va muqobillar',
     enactLawBtn: 'Qonunni qabul qiliş',
     enactedBadge: 'Amalda',
-    noPrerequisites: 'Maxsus şartlar yöq',
+    noPrerequisites: 'Maxsus talablar yöq',
     igEndorseLabel: 'Qöllab-quvvatlaydi',
-    igOpposeLabel: 'Qarşi',
-    popularStancesEyebrow: 'Ommaviy kayfiyat',
-    popularStancesHeading: 'Ommaviy munosabatlar',
-    popularStancesSubtitle: 'Farmon bilan qabul qilib bölmaydigan ijtimoiy va partiyaviy munosabatlar.',
-    cannotEnactManually: 'Qatlam munosabati · Qonun sifatida qabul qilinmaydi',
+    igOpposeLabel: 'Qarşi çiqadi',
+    popularStancesEyebrow: 'Xalq kayfiyati',
+    popularStancesHeading: 'İjtimoiy qarashlar',
+    popularStancesSubtitle: 'Farmon bilan qölda joriy etib bölmaydigan, jamiyat va guruhlarda ustuvor bölgan qarashlar.',
+    cannotEnactManually: 'Guruh qarashi · Qölda qabul qilib bölmaydi',
     socialComposition: 'İjtimoiy tarkib',
     voterBase: 'Saylovçilar bazasi',
-    popularStancePrefix: '{category} böyiça ommabop qarash',
-    adoptedByParties: 'Uşbu ğoyani qabul qilgan partiyalar',
+    popularStancePrefix: '{category} böyiça umumiy qarash',
+    adoptedByParties: 'Qabul qilgan partiyalar',
     popAlignmentEyebrow: 'Demografiya va moyillik',
-    popAlignmentHeading: 'Aholining partiyalarga moyilligi',
-    apoliticalLabel: 'Siyosatdan yiroq',
+    popAlignmentHeading: 'Aholining partiyalarga mansubligi',
+    apoliticalLabel: 'Siyosatga befarq',
     igAlignmentEyebrow: 'İjtimoiy qatlamlar kesimi',
-    igAlignmentHeading: 'İjtimoiy qatlamlar: partiyalar va betaraflik',
-    igAlignmentFilterHeading: '{party} — qatlamlar uluşi',
-    igAlignmentHint: 'Qaysi ijtimoiy qatlamlar siyosatdan yiroqligini yoki partiyani qöllab-quvvatlaşini köriş uçun doiraviy diagrammani bosing.',
-    showAllGroups: 'Barçasini köriş',
-    scopeControlled: 'Nazoratdagi',
+    igAlignmentHeading: 'Partiyalar va befarq uluş böyiça manfaat guruhlari',
+    igAlignmentFilterHeading: '{party} — manfaat guruhlari uluşi',
+    igAlignmentHint: 'Qaysi manfaat guruhlari siyosatga befarq ekanini yoki uşbu partiyani qöllab-quvvatlaşini köriş uçun doiraviy diagramma bölagini bosing yoki ustiga keling.',
+    showAllGroups: 'Barçasini körsatiş',
+    scopeControlled: 'Nazorat ostidagi',
     scopeGlobal: 'Umumiy',
-    overallCloutLabelControlled: 'Nazoratdagi uyezdlarda siyosiy ta’sir',
-    overallCloutLabelGlobal: 'Butun Turkiston böylab siyosiy ta’sir',
+    overallCloutLabelControlled: 'Nazorat ostidagi hududlardagi nufuz',
+    overallCloutLabelGlobal: 'Butun Turkistondagi nufuz',
     regionsCounted: '{count} ta uyezd',
     navPopulation: 'Aholi',
     interestGroupsEyebrow: 'Aholi va ijtimoiy qatlamlar',
-    interestGroupsHeading: 'Aholi va ijtimoiy qatlamlar',
-    interestGroupsSubtitle: 'Turkiston böylab siyosiy ta’sir taqsimoti va har bir ijtimoiy qatlamni belgilovçi ğoyalar.',
-    avgClout: '{pct}% ta’sir',
-    partyAllegiance: 'Partiyalarga moyillik',
+    interestGroupsHeading: 'Aholi va manfaat guruhlari',
+    interestGroupsSubtitle: 'Turkiston böylab siyosiy nufuz taqsimoti va har bir ijtimoiy qatlamni belgilovçi mafkuralar.',
+    avgClout: '{pct}% nufuz',
+    partyAllegiance: 'Partiyaviy sodiqlik',
     politicalInfluence: 'Siyosiy ta’sir',
     clickForMoreInfo: 'Batafsil ma’lumot uçun bosing',
-    ideologyTag: 'Ğoya',
-    ideologiesLabel: 'Ğoyalar',
-    stanceOn: '{category} böyiça munosabat',
+    ideologyTag: 'Mafkura',
+    ideologiesLabel: 'Mafkuralar',
+    stanceOn: '{category} böyiça pozitsiya',
     stronglyEndorse: 'Qat’iy qöllab-quvvatlaydi',
     endorse: 'Qöllab-quvvatlaydi',
-    neutralTowards: 'Betaraf',
-    oppose: 'Qarşi',
-    stronglyOppose: 'Qat’iy qarşi',
-    heldByGroups: 'Uşbu ğoyaga ega qatlamlar',
-    navParliament: 'Qurultoy',
-    parliamentEyebrow: 'El kengaşi',
-    parliamentHeading: 'Qurultoy tarkibi',
-    parliamentSubtitle: 'Har bir ölka öz ovoz kuçini eng köp ovoz olgan partiyaga beradi.',
+    neutralTowards: 'Betaraf munosabatda',
+    oppose: 'Qarşi çiqadi',
+    stronglyOppose: 'Qat’iy qarşi çiqadi',
+    heldByGroups: 'Uşbu mafkuraga ega manfaat guruhlari',
+    navParliament: 'Parlament',
+    parliamentEyebrow: 'Qonun çiqaruvçi organ',
+    parliamentHeading: 'Parlament tarkibi',
+    parliamentSubtitle: 'Har bir uyezd öz ovozlarini özi hududida yetakçilik qilayotgan partiyaga beradi.',
     totalSeats: 'Jami örinlar: {count}',
     majorityNeeded: 'Köpçilik uçun: {count}',
     seatsShare: '{seats} örin ({pct}%)',
-    regionsWonCount: '{count} ölka',
-    partiesEyebrow: 'Kuraşuvçilar',
+    regionsWonCount: '{count} ta uyezd',
+    partiesEyebrow: 'Da’vogarlar',
     partiesHeading: 'Siyosiy partiyalar',
-    partiesSubtitle: 'Ular kimlar, yetakçilari kim va qayerda eng kuçli.',
-    representedHeading: 'Qurultoyda örni borlar',
-    unrepresentedHeading: 'Qurultoyga kirmaganlar',
-    representedPartiesHeading: 'Qurultoyda örni borlar',
-    unrepresentedPartiesHeading: 'Qurultoyga kirmaganlar',
+    partiesSubtitle: 'Ular kimlar, ularga kim rahbarlik qiladi va qayerda eng kuçli.',
+    representedHeading: 'Parlamentda vakillikka ega',
+    unrepresentedHeading: 'Vakillikka ega emas',
+    representedPartiesHeading: 'Parlamentda vakillikka ega',
+    unrepresentedPartiesHeading: 'Vakillikka ega emas',
     datelineEdition: 'Siyosat · Saylovlar · Tahlil',
     navMap: 'Xarita',
     navParties: 'Partiyalar',
-    navNews: 'Xabarlar',
-    navComments: 'Fikrlar',
-    mapEyebrow: 'Jonli xarita',
-    mapHeading: 'Qayerda kim yetakçi',
-    mapSubtitle: 'Har bir ölka eng köp ovoz olgan partiya rangiga böyalgan. Qisqa köriş uçun ustiga olib boring, töliq ma’lumot uçun ölkani tanlang.',
-    stateProfileEyebrow: 'Ölka körsatkiçi',
-    selectStateTitle: 'Ölkani tanlang',
-    selectStateBody: 'Boşkent, aholi soni, partiyalar natijasi va asosiy ma’lumotlarni köriş uçun xaritadagi ölkani bosing yoki yuqoridan tanlang.',
-    capital: 'Boşkent',
-    population: 'Aholi soni',
+    navNews: 'Yangiliklar',
+    navComments: 'İzohlar',
+    mapEyebrow: 'İnteraktiv xarita',
+    mapHeading: 'Kim qayerda yetakçi',
+    mapSubtitle: 'Har bir uyezd eng köp ovoz olgan partiya rangiga böyalgan. Qisqaça ma’lumot uçun ustiga keling, töliq tahlil uçun esa uyezdni tanlang.',
+    stateProfileEyebrow: 'Uyezd profili',
+    selectStateTitle: 'Uyezdni tanlang',
+    selectStateBody: 'Poytaxti, aholisi, partiya natijalari va asosiy faktlarni köriş uçun xaritadagi uyezdni bosing yoki yuqoridan tanlang.',
+    capital: 'Markazi',
+    population: 'Aholisi',
     voteShare: 'Ovoz uluşi',
-    partyPopularity: 'Partiyalar nufuzi',
-    keyFacts: 'Asosiy ma’lumotlar',
+    partyPopularity: 'Partiyalar maşhurligi',
+    keyFacts: 'Asosiy faktlar',
     clickForDetails: 'Tafsilotlar uçun bosing',
-    clickForProfile: 'Körsatkiçni oçiş uçun bosing',
-    ofStates: '{total} ölkadan {count} tasi',
-    nonVotingTerritory: 'Ovoz bermaydigan yer',
-    occupiedByWhites: 'Oqlar egallagan yer',
-    occupiedByReds: 'Qizillar egallagan yer',
-    occupiedByAlash: '«Alaş» egallagan yer',
-    nonVotingReasonPrefix: 'Ölka quyidagi sababga köra ovoz bermayapti:',
-    noReasonSpecified: 'Sababi körsatilmagan.',
-    leadsBy: '{party} {margin} foiz band farq bilan oldinda',
-    leadsWith: '{party} {pct}% ovoz bilan yetakçi',
+    clickForProfile: 'Profilni köriş uçun bosing',
+    ofStates: '{total} uyezddan {count} tasi',
+    nonVotingTerritory: 'Ovoz bermaydigan hudud',
+    occupiedByWhites: 'Oqlar tomonidan egallangan',
+    occupiedByReds: 'Qizillar tomonidan egallangan',
+    occupiedByAlash: 'Alaş nazorati ostida',
+    nonVotingReasonPrefix: 'Uyezd quyidagi sababga köra ovoz bermayapti:',
+    noReasonSpecified: 'Sabab körsatilmagan.',
+    leadsBy: '{party} {margin} foiz band farq bilan yetakçilik qilmoqda',
+    leadsWith: '{party} {pct}% bilan yetakçilik qilmoqda',
     leader: 'Yetakçi',
-    ideology: 'Ğoya',
-    strongholds: 'Tayanç ölkalar',
-    leadsIn: 'Yetakçi ölkalari:',
-    noStatePlurality: 'Heç bir ölkada ustunlik yöq',
-    newsEyebrow: 'Bugungi öqiş',
+    ideology: 'Mafkura',
+    strongholds: 'Tayanç hududlar',
+    leadsIn: 'Yetakçilik qilayotgan uyezdlar',
+    noStatePlurality: 'Heç bir uyezdda yetakçi emas',
+    newsEyebrow: 'Bugungi mutolaa',
     newsHeading: 'Asosiy xabarlar',
-    newsSubtitle: 'Tahririyat xazinasidan tasodifiy tanlangan tört yozuv.',
-    shuffleNews: 'Xabarlarni yangilaş',
-    readDispatch: 'Yozuvni öqiş →',
-    dispatch: 'Bildiriş',
-    newsLoadedStatus: 'Törtta yangi xabar yuklandi.',
-    liveFeed: 'Jonli oqim',
-    commentsHeading: 'Öquvçilar ovozi',
-    recentMessages: 'Telegram’dagi sönggi {count} ta yozişma',
+    newsSubtitle: 'Tahririyat arxividan tasodifiy tanlangan tört ta xabar.',
+    shuffleNews: 'Yangiliklarni yangilaş',
+    readDispatch: 'Xabarnomani öqiş →',
+    dispatch: 'Xabarnoma',
+    newsLoadedStatus: 'Tört ta yangi xabar yuklandi.',
+    liveFeed: 'Jonli lenta körinişi',
+    commentsHeading: 'Öquvçilar fikri',
+    recentMessages: 'Telegram’dagi sönggi {count} ta xabar',
     readerFallback: 'Öquvçi',
-    joinTelegram: 'Telegram’ga qöşiling va fikr bildiring',
-    commentsFoot: 'Saytda faqat öqiş mumkin. Fikrlar Telegram kanalimizda yoziladi.',
-    footerNote: 'Uşbu saytdagi barça partiyalar, ölkalar, natijalar va xabarlar tarixiy qayta tiklaş asosida tuzilgan.',
+    joinTelegram: 'Telegram’da qöşiliş va izoh qoldiriş',
+    commentsFoot: 'Saytda faqat öqiş mumkin. Javoblar Telegram kanalimizda e’lon qilinadi.',
+    footerNote: 'Uşbu saytdagi barça partiyalar, hududlar, natijalar va xabarlar badiiy töqima hisoblanadi.',
     followTelegram: 'Telegram’da kuzatiş',
     discussTelegram: 'Telegram’da muhokama qiliş',
     close: 'Yopiş'
@@ -746,11 +746,6 @@ function renderPopulationAlignmentCharts(focusPartyId = null) {
     cursor = end;
     return `${s.meta.color} ${start.toFixed(2)}% ${end.toFixed(2)}%`;
   });
-
-  pieEl.style.background = gradientStops.length
-    ? `conic-gradient(${gradientStops.join(', ')})`
-    : '#ECE8E0';
-
   // Render clickable pie legend
   legendEl.innerHTML = slices
     .map((s) => {
@@ -1139,27 +1134,27 @@ function renderRadicalsChart(focusStatus = null) {
         </div>`;
     })
     .join('');
-    const controversialBox = $('mostControversialLawBox');
-if (controversialBox) {
-  const topLaw = getMostControversialLaw(scope);
-  if (!topLaw || topLaw.radicalPct <= 0) {
-    controversialBox.innerHTML = `
+  const controversialBox = $('mostControversialLawBox');
+  if (controversialBox) {
+    const topLaw = getMostControversialLaw(scope);
+    if (!topLaw || topLaw.radicalPct <= 0) {
+      controversialBox.innerHTML = `
       <div class="controversial-law-kicker">${escapeHtml(t('mostControversialLaw'))}</div>
       <p class="controversial-law-empty">${escapeHtml(t('noControversialLaws'))}</p>
     `;
-  } else {
-    const icon = topLaw.option.icon || topLaw.cat.icon || '⚖';
-    const chipsHtml = topLaw.opposedGroups
-      .map(
-        (g) => `
+    } else {
+      const icon = topLaw.option.icon || topLaw.cat.icon || '⚖';
+      const chipsHtml = topLaw.opposedGroups
+        .map(
+          (g) => `
           <span class="law-reaction-chip ${g.strong ? 'is-strong' : ''}">
             <span class="swatch" style="background:${escapeHtml(g.color)}"></span>
             <span>${escapeHtml(g.name)}</span>
           </span>`
-      )
-      .join('');
+        )
+        .join('');
 
-    controversialBox.innerHTML = `
+      controversialBox.innerHTML = `
       <div class="controversial-law-top">
         <span class="controversial-law-kicker">${escapeHtml(t('mostControversialLaw'))}</span>
         <span class="controversial-law-badge">${escapeHtml(t('radicalsCaused', { pct: topLaw.radicalPct }))}</span>
@@ -1178,12 +1173,12 @@ if (controversialBox) {
       </div>
     `;
 
-    const openBtn = controversialBox.querySelector('[data-open-law-cat]');
-    if (openBtn) {
-      openBtn.addEventListener('click', () => openLawCategoryModal(topLaw.catId));
+      const openBtn = controversialBox.querySelector('[data-open-law-cat]');
+      if (openBtn) {
+        openBtn.addEventListener('click', () => openLawCategoryModal(topLaw.catId));
+      }
     }
   }
-}
 }
 
 
@@ -1208,7 +1203,8 @@ function renderSiteMeta() {
     );
   }
 
-  const telegramUrl = site.telegramUrl || 'https://t.me/+vNRX4_hP69xlNjIy';
+  const telegramUrl =
+    site.telegramUrl || state.data?.telegramChannelUrl || 'https://t.me/+vNRX4_hP69xlNjIy';
   document.querySelectorAll('[data-telegram]').forEach((el) => {
     el.href = telegramUrl;
     el.target = '_blank';
@@ -1219,10 +1215,10 @@ function renderSiteMeta() {
 /* ---------------- IDEOLOGY ---------------- */
 
 function getIdeology(id) {
-  const registry = state.data?.ideologies;
-  if (!registry) return null;
-  if (Array.isArray(registry)) return registry.find((item) => item.id === id) || null;
-  return registry[id] || null;
+  const reg = state.data?.ideologies;
+  if (!reg || !id) return null;
+  if (Array.isArray(reg)) return reg.find((i) => i.id === id) || null;
+  return reg[id] ? { id, ...reg[id] } : null;
 }
 
 function getAllIdeologies() {
@@ -1236,16 +1232,6 @@ function getAllIdeologies() {
     .sort((a, b) => pick(a, 'name').localeCompare(pick(b, 'name')));
 }
 
-function getAllIdeologies() {
-  const registry = state.data?.ideologies;
-  if (!registry) return [];
-  const list = Array.isArray(registry)
-    ? registry
-    : Object.entries(registry).map(([id, item]) => ({ id, ...item }));
-  return list
-    .filter((item) => item && item.id)
-    .sort((a, b) => pick(a, 'name').localeCompare(pick(b, 'name')));
-}
 
 function getGroupIdeologyIds(group) {
   if (!group) return [];
@@ -1267,8 +1253,7 @@ function getVotableParties() {
 function setGroupIdeologies(groupId, ideologyIds) {
   state.igIdeologyOverrides[groupId] = [...ideologyIds];
   renderInterestGroups();
-  renderLawsPage();
-  renderRadicalsChart()
+  renderLawsPage()
 }
 
 function addGroupIdeology(groupId, ideologyId) {
@@ -1335,7 +1320,7 @@ function resolveStanceLawItems(st, tierKey) {
     const preset = getLawOption(entry);
     if (preset) {
       const label = escapeHtml(pick(preset, 'name'));
-      return `<span class="v3-law-term" tabindex="0" data-law-id="${escapeHtml(preset.id)}">${label}</span>`;
+      return `<span class="v3-law-term" tabindex="0" data-law-id="${escapeHtml(entry)}">${label}</span>`;
     }
     return escapeHtml(entry);
   });
@@ -1539,7 +1524,9 @@ function closeIdeologyModal() {
   const modal = $('ideologyModal');
   if (!modal || modal.hidden) return;
   modal.hidden = true;
-  document.documentElement.classList.remove('modal-open');
+  if ($('lawInspectorModal')?.hidden !== false) {
+    document.documentElement.classList.remove('modal-open');
+  }
 }
 
 /* ---------------- LAWS & REFORMS PAGE ---------------- */
@@ -1569,6 +1556,7 @@ function setActiveLaw(catId, optionId) {
 
   state.activeLaws[catId] = optionId;
   renderLawsPage();
+  renderRadicalsChart();
 
   if (state.inspectedLawCatId === catId) {
     openLawCategoryModal(catId);
@@ -1594,6 +1582,7 @@ function setActiveLaws(lawsMap = {}) {
     }
   });
   renderLawsPage();
+  renderRadicalsChart();
   if (state.inspectedLawCatId) {
     openLawCategoryModal(state.inspectedLawCatId);
   }
@@ -1602,6 +1591,7 @@ function setActiveLaws(lawsMap = {}) {
 function resetActiveLaws() {
   state.activeLaws = {};
   renderLawsPage();
+  renderRadicalsChart();
   if (state.inspectedLawCatId) {
     openLawCategoryModal(state.inspectedLawCatId);
   }
@@ -1754,7 +1744,6 @@ function renderLawsPage() {
       })
       .join('');
   }
-  renderRadicalsChart()
 }
 
 function openLawCategoryModal(catId) {
@@ -1865,7 +1854,7 @@ function getOverallInterestGroupClout(scope = state.cloutScope || 'controlled') 
   Object.entries(state.data?.states || {}).forEach(([id, region]) => {
     if (!region?.interestGroups) return;
     if (id === 'Aral' || id === 'Aral_Sea' || id === 'AralSea') return;
-    if (scope === 'controlled' && region.nonVoting) return;
+    if (scope === 'controlled' && isNonVotingRegion(region)) return;
 
     regionCount += 1;
     Object.entries(region.interestGroups).forEach(([gid, val]) => {
@@ -2010,71 +1999,28 @@ function renderInterestGroups() {
         </article>`;
     })
     .join('');
-    const allIdeoList = $('allIdeologiesList');
-const allIdeoCount = $('allIdeologiesCount');
-if (allIdeoList) {
-  const allIdeologies = getAllIdeologies();
-  if (allIdeoCount) allIdeoCount.textContent = allIdeologies.length;
-  allIdeoList.innerHTML = allIdeologies
-    .map(
-      (ideo) => `
+  const allIdeoList = $('allIdeologiesList');
+  const allIdeoCount = $('allIdeologiesCount');
+  if (allIdeoList) {
+    const allIdeologies = getAllIdeologies();
+    if (allIdeoCount) allIdeoCount.textContent = allIdeologies.length;
+    allIdeoList.innerHTML = allIdeologies
+      .map(
+        (ideo) => `
         <button type="button" class="ig-ideology-btn" data-ideology-id="${escapeHtml(ideo.id)}">
           <span class="ig-trait-icon" aria-hidden="true">${escapeHtml(ideo.icon || '◆')}</span>
           <span class="ig-trait-title">${escapeHtml(pick(ideo, 'name'))}</span>
         </button>`
-    )
-    .join('');
-}
+      )
+      .join('');
+  }
   renderPopulationAlignmentCharts()
   renderRadicalsChart()
 }
 
 /* ---------------- PARLIAMENT PIE CHART ---------------- */
 
-function getSliceTextColor(hexColor) {
-  const hex = String(hexColor || '').replace('#', '').trim();
-  if (hex.length !== 6) return '#FFFFFF';
-  const r = parseInt(hex.slice(0, 2), 16);
-  const g = parseInt(hex.slice(2, 4), 16);
-  const b = parseInt(hex.slice(4, 6), 16);
-  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return luminance > 0.62 ? '#18181B' : '#FFFFFF';
-}
 
-function getParliamentStandings() {
-  const byParty = {};
-  let totalSeats = 0;
-
-  Object.entries(state.data?.states || {}).forEach(([id, region]) => {
-    if (!isCountedRegion(id, region)) return;
-    const top = getSortedResults(region).find((r) => !isUnvotableParty(r.party || getParty(r.partyId, region)));
-    if (!top) return;
-
-    const seats = Math.max(1, Number(region.seats) || 2);
-    totalSeats += seats;
-
-    if (!byParty[top.partyId]) {
-      byParty[top.partyId] = {
-        partyId: top.partyId,
-        party: top.party || getParty(top.partyId),
-        seats: 0,
-        regions: []
-      };
-    }
-    byParty[top.partyId].seats += seats;
-    byParty[top.partyId].regions.push(pick(region, 'name'));
-  });
-
-  const standings = Object.values(byParty).sort(
-    (a, b) => b.seats - a.seats || b.regions.length - a.regions.length
-  );
-
-  return {
-    totalSeats,
-    majority: totalSeats > 0 ? Math.floor(totalSeats / 2) + 1 : 0,
-    standings
-  };
-}
 /* ---------------- PARLIAMENT (HEMICYCLE + PIE) ---------------- */
 
 function getContrastInk(hex) {
@@ -2423,34 +2369,32 @@ function initMap() {
       }
     };
 
-    path.addEventListener('pointermove', (e) => {
+    path.onpointermove = (e) => {
       if (!tooltip || tooltip.hidden) return;
       const stage = path.closest('.map-stage') || path.closest('.map-card');
       if (!stage) return;
       const rect = stage.getBoundingClientRect();
       tooltip.style.left = `${e.clientX - rect.left + 14}px`;
       tooltip.style.top = `${e.clientY - rect.top + 14}px`;
-    });
+    };
 
-    path.addEventListener('pointerleave', () => {
+    path.onpointerleave = () => {
       if (hoverOutline) {
         hoverOutline.classList.remove('is-visible');
         hoverOutline.setAttribute('d', '');
       }
       if (tooltip) tooltip.hidden = true;
-    });
+    };
 
-    path.addEventListener('click', () => selectState(stateId));
-    path.addEventListener('keydown', (e) => {
+    path.onclick = () => selectState(stateId);
+    path.onkeydown = (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         selectState(stateId);
       }
-    });
+    };
   });
   renderOccupationOutlines();
-  const noDataFill = state.theme === 'dark' ? '#2B211A' : '#DEDBD2';
-  // use noDataFill in place of '#DEDBD2'
 }
 
 function renderOccupationOutlines() {
@@ -2900,7 +2844,7 @@ function renderParties() {
       : '';
 
     return `
-      <article class="party-card" style="--accent:${escapeHtml(p.color)}">
+      <article class="party-card" style="--accent:${escapeHtml(p.color)};--on-accent:${getContrastInk(p.color)}">
         <div class="party-top">
           <span class="party-badge">${escapeHtml(pick(p, 'shortName'))}</span>
           ${ideologyHtml}
@@ -2913,7 +2857,6 @@ function renderParties() {
       </article>`;
   };
 
-  const votableParties = getVotableParties();
   const isUnrepresented = (p) =>
     Boolean(
       isUnvotableParty(p) ||
@@ -3162,10 +3105,14 @@ async function init() {
 
       legendEl.addEventListener('mouseover', (e) => {
         const item = e.target.closest('[data-align-party]');
-        if (item) renderPopulationAlignmentCharts(item.dataset.alignParty);
+        if (item && item.dataset.alignParty !== state._hoverAlign) {
+          state._hoverAlign = item.dataset.alignParty;
+          renderPopulationAlignmentCharts(state._hoverAlign);
+        }
       });
 
       legendEl.addEventListener('mouseleave', () => {
+        state._hoverAlign = null;
         renderPopulationAlignmentCharts();
       });
     }
@@ -3253,8 +3200,6 @@ async function init() {
     bindIdeologyTriggers($('unrepresentedPartyGrid'));
     bindIdeologyTriggers($('allIdeologiesList'));
 
-    window.addEventListener('scroll', hideIdeologyHoverCard, { passive: true });
-
     if ($('ideologyModalClose')) {
       $('ideologyModalClose').addEventListener('click', closeIdeologyModal);
     }
@@ -3299,18 +3244,6 @@ async function init() {
       hideIdeologyHoverCard();
       hideLawHoverCard();
     }, { passive: true });
-
-    if ($('ideologyModalClose')) {
-      $('ideologyModalClose').addEventListener('click', closeIdeologyModal);
-    }
-    if ($('ideologyModal')) {
-      $('ideologyModal').addEventListener('click', (e) => {
-        if (e.target === $('ideologyModal')) closeIdeologyModal();
-      });
-    }
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeIdeologyModal();
-    });
   } catch (err) {
     console.error('Failed to initialize app:', err);
     const errBox = $('loadError');
@@ -3319,43 +3252,47 @@ async function init() {
       errBox.innerHTML = `<strong>Unable to load election data:</strong> ${escapeHtml(err.message)}. Make sure you are serving this folder over HTTP rather than opening <code>index.html</code> directly via <code>file://</code>.`;
     }
   }
-const radicalsLegend = $('radicalsLegend');
-const radicalsPie = $('radicalsPie');
-const clearRadicalsBtn = $('clearRadicalsFilterBtn');
+  const radicalsLegend = $('radicalsLegend');
+  const radicalsPie = $('radicalsPie');
+  const clearRadicalsBtn = $('clearRadicalsFilterBtn');
 
-if (radicalsLegend) {
-  radicalsLegend.addEventListener('click', (e) => {
-    const item = e.target.closest('[data-radical-status]');
-    if (!item) return;
-    const sid = item.dataset.radicalStatus;
-    state.selectedRadicalStatus = state.selectedRadicalStatus === sid ? null : sid;
-    renderRadicalsChart();
-  });
+  if (radicalsLegend) {
+    radicalsLegend.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-radical-status]');
+      if (!item) return;
+      const sid = item.dataset.radicalStatus;
+      state.selectedRadicalStatus = state.selectedRadicalStatus === sid ? null : sid;
+      renderRadicalsChart();
+    });
 
-  radicalsLegend.addEventListener('mouseover', (e) => {
-    const item = e.target.closest('[data-radical-status]');
-    if (item) renderRadicalsChart(item.dataset.radicalStatus);
-  });
+    radicalsLegend.addEventListener('mouseover', (e) => {
+      const item = e.target.closest('[data-radical-status]');
+      if (item && item.dataset.radicalStatus !== state._hoverRad) {
+        state._hoverRad = item.dataset.radicalStatus;
+        renderRadicalsChart(state._hoverRad);
+      }
+    });
 
-  radicalsLegend.addEventListener('mouseleave', () => {
-    renderRadicalsChart();
-  });
-}
+    radicalsLegend.addEventListener('mouseleave', () => {
+      state._hoverRad = null;
+      renderRadicalsChart();
+    });
+  }
 
-if (radicalsPie) {
-  radicalsPie.addEventListener('click', () => {
-    state.selectedRadicalStatus =
-      state.selectedRadicalStatus === 'radicals' ? null : 'radicals';
-    renderRadicalsChart();
-  });
-}
+  if (radicalsPie) {
+    radicalsPie.addEventListener('click', () => {
+      state.selectedRadicalStatus =
+        state.selectedRadicalStatus === 'radicals' ? null : 'radicals';
+      renderRadicalsChart();
+    });
+  }
 
-if (clearRadicalsBtn) {
-  clearRadicalsBtn.addEventListener('click', () => {
-    state.selectedRadicalStatus = null;
-    renderRadicalsChart();
-  });
-}
+  if (clearRadicalsBtn) {
+    clearRadicalsBtn.addEventListener('click', () => {
+      state.selectedRadicalStatus = null;
+      renderRadicalsChart();
+    });
+  }
 }
 
 document.addEventListener('DOMContentLoaded', init);
