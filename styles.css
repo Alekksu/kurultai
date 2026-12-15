@@ -125,6 +125,31 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 .nav-links a:hover { background: rgba(24, 24, 27, 0.07); color: var(--ink); }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+#chooseRoomBtn.btn--room {
+  border-radius: 12px;
+  padding: 0.68rem 1.3rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background-color: #2B1D14;
+  color: #F5E6C8;
+  border: 1.5px solid #D4AF6A;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#chooseRoomBtn.btn--room:hover {
+  background-color: #3B281C;
+  border-color: #E8C784;
+  color: #FFF8EB;
+}
+
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;

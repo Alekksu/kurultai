@@ -13,6 +13,12 @@ const state = {
   displayedNews: [],
   selectedRadicalStatus: null,
 };
+const PB_URL = 'https://api.krltkvlt.dpdns.org';
+state.pb = null;
+state.lobbySlug = new URLSearchParams(window.location.search).get('lobby')?.trim() || null;
+state.lobbyRecord = null;
+state.unsubscribeLobby = null;
+
 
 // 1. Track active language in state (defaults to saved choice or 'en')
 state.lang = localStorage.getItem('siteLang') || 'en';
@@ -91,7 +97,56 @@ function applyStaticTranslations() {
   });
 }
 
+function applyLawAmendmentsToState() {
+  const amendmentsMap = state.data?.lawAmendments || {};
+  state.amendmentRadicalBonus = 0;
+  state.amendmentStanceOverrides = {};
+
+  Object.entries(amendmentsMap).forEach(([catId, list]) => {
+    (list || []).forEach((am) => {
+      state.amendmentRadicalBonus += Number(am.radicalDelta) || 0;
+      if (am.stanceOverrides) {
+        Object.entries(am.stanceOverrides).forEach(([ideoId, stance]) => {
+          state.amendmentStanceOverrides[`${catId}:${ideoId}`] = stance;
+        });
+      }
+    });
+  });
+}
+
+function getEffectiveIdeologyLawScore(ideologyIds, catId, optionId) {
+  const isEnactedOption = optionId === getActiveLawId(catId);
+  const stanceScores = {
+    stronglyEndorse: 2,
+    endorse: 1,
+    neutral: 0,
+    oppose: -1,
+    stronglyOppose: -2
+  };
+
+  let score = 0;
+  for (const id of ideologyIds) {
+    const override = isEnactedOption ? state.amendmentStanceOverrides?.[`${catId}:${id}`] : null;
+    if (override && override in stanceScores) {
+      score += stanceScores[override];
+      continue;
+    }
+    const ideo = getIdeology(id);
+    if (!ideo?.stances) continue;
+    for (const st of ideo.stances) {
+      if (st.category !== catId) continue;
+      if (Array.isArray(st.stronglyEndorse) && st.stronglyEndorse.includes(optionId)) score += 2;
+      else if (Array.isArray(st.endorse) && st.endorse.includes(optionId)) score += 1;
+      if (Array.isArray(st.stronglyOppose) && st.stronglyOppose.includes(optionId)) score -= 2;
+      else if (Array.isArray(st.oppose) && st.oppose.includes(optionId)) score -= 1;
+    }
+  }
+  return score;
+}
+
+
 function applyLanguageUpdates() {
+  applyLawAmendmentsToState();
   applyStaticTranslations();
   renderSiteMeta();
   initMap();
@@ -115,6 +170,17 @@ function applyLanguageUpdates() {
 
 const UI_STRINGS = {
   en: {
+    enactedLawsLabel: 'Enacted Laws',
+    legislativeRecordHeading: 'Enacted Laws by Party',
+    chooseRoom: 'Choose Room',
+    chooseRoomTitle: 'Select a Room Session',
+    defaultRoomTitle: 'Initial Scenario (Default)',
+    defaultRoomDesc: 'Original starting map and parties before any room events.',
+    liveRoomLabel: 'Live Room',
+    loadingRooms: 'Loading active rooms...',
+    noActiveRooms: 'No active rooms are open right now.',
+    roomLoadError: 'Could not connect to the room server. Showing default options.',
+    draftRoomNotice: 'This room has been created, but the host has not started the session yet.',
     mostControversialLaw: 'Most Controversial Law',
     radicalsCaused: '+{pct}% Radicals',
     noControversialLaws: 'No enacted laws are currently generating radicals.',
@@ -252,6 +318,18 @@ const UI_STRINGS = {
     close: 'Close'
   },
   ru: {
+    enactedLawsLabel: 'Принятые законы',
+    legislativeRecordHeading: 'Принятые законы по партиям',
+
+    chooseRoom: 'Выбрать комнату',
+    chooseRoomTitle: 'Выбор игровой комнаты',
+    defaultRoomTitle: 'Исходный сценарий (по умолчанию)',
+    defaultRoomDesc: 'Начальная карта и расклад партий до начала сессии.',
+    liveRoomLabel: 'Комната',
+    loadingRooms: 'Загрузка активных комнат...',
+    noActiveRooms: 'Сейчас нет открытых активных комнат.',
+    roomLoadError: 'Не удалось подключиться к серверу комнат.',
+    draftRoomNotice: 'Комната создана, но ведущий ещё не запустил сценарий.',
     mostControversialLaw: 'Самый спорный закон',
     radicalsCaused: '+{pct}% радикалов',
     noControversialLaws: 'Действующие законы сейчас не порождают радикалов.',
@@ -390,6 +468,17 @@ const UI_STRINGS = {
   },
 
   uz: {
+    enactedLawsLabel: 'Qabul qilingan qonunlar',
+    legislativeRecordHeading: 'Partiyalar qabul qilgan qonunlar',
+    chooseRoom: 'Xonani tanlaş',
+    chooseRoomTitle: 'Öyin xonasini tanlang',
+    defaultRoomTitle: 'Boşlanğiç ssenariy (standart)',
+    defaultRoomDesc: 'Xona voqealaridan oldingi dastlabki xarita va partiyalar holati.',
+    liveRoomLabel: 'Jonli xona',
+    loadingRooms: 'Faol xonalar yuklanmoqda...',
+    noActiveRooms: 'Hozirça oçiq faol xonalar yöq.',
+    roomLoadError: 'Xonalar serveriga ulanib bölmadi.',
+    draftRoomNotice: 'Xona yaratilgan, lekin boşlovçi hali ssenariyni boşlamagan.',
     mostControversialLaw: 'Eng bahsli qonun',
     radicalsCaused: '+{pct}% radikal',
     noControversialLaws: 'Amaldagi qonunlar hozirça radikallarni keltirib çiqarmayapti.',
@@ -822,7 +911,7 @@ function getGroupRadicalismBreakdown(group) {
   const ideologyIds = getGroupIdeologyIds(group);
   const lawEntries = Object.entries(state.data?.laws || {});
 
-  if (!ideologyIds.length || !lawEntries.length || activePool <= 0) {
+  if (!lawEntries.length || activePool <= 0) {
     return {
       radicals: 0,
       loyalists: 0,
@@ -843,17 +932,14 @@ function getGroupRadicalismBreakdown(group) {
     const activeOpt = activeId ? cat?.options?.[activeId] : null;
     if (!activeId || !activeOpt) continue;
 
-    let lawScore = 0;
-    for (const id of ideologyIds) {
-      const ideo = getIdeology(id);
-      if (!ideo?.stances) continue;
-      for (const st of ideo.stances) {
-        if (st.category !== catId) continue;
-        if (Array.isArray(st.stronglyEndorse) && st.stronglyEndorse.includes(activeId)) lawScore += 2;
-        else if (Array.isArray(st.endorse) && st.endorse.includes(activeId)) lawScore += 1;
-        if (Array.isArray(st.stronglyOppose) && st.stronglyOppose.includes(activeId)) lawScore -= 2;
-        else if (Array.isArray(st.oppose) && st.oppose.includes(activeId)) lawScore -= 1;
-      }
+    let lawScore = getEffectiveIdeologyLawScore(ideologyIds, catId, activeId);
+
+    // Enacting party boosts loyalty among interest groups in its voter base
+    const sponsorId = state.data?.lawSponsors?.[catId];
+    if (sponsorId) {
+      const sponsorSupport = Number(group.support?.[sponsorId]) || 0;
+      if (sponsorSupport >= 45) lawScore += 2;
+      else if (sponsorSupport >= 20) lawScore += 1;
     }
 
     if (lawScore < 0) {
@@ -905,8 +991,26 @@ function getPopulationRadicalism(scope = state.cloutScope || 'controlled') {
     totals.neutral = 20;
   }
 
+  const bonus = Number(state.amendmentRadicalBonus) || 0;
+  if (bonus !== 0) {
+    const nextRadicals = Math.max(0, Math.min(100, totals.radicals + bonus));
+    const appliedDelta = nextRadicals - totals.radicals;
+    totals.radicals = Number(nextRadicals.toFixed(1));
+    if (appliedDelta > 0) {
+      const fromNeutral = Math.min(totals.neutral, appliedDelta);
+      totals.neutral = Number((totals.neutral - fromNeutral).toFixed(1));
+      const rem = appliedDelta - fromNeutral;
+      if (rem > 0) {
+        totals.apolitical = Number(Math.max(0, totals.apolitical - rem).toFixed(1));
+      }
+    } else if (appliedDelta < 0) {
+      totals.neutral = Number((totals.neutral - appliedDelta).toFixed(1));
+    }
+  }
+
   return { shares: totals, regionCount };
 }
+
 
 function getMostControversialLaw(scope = state.cloutScope || 'controlled') {
   const { shares: cloutMap } = getOverallInterestGroupClout(scope);
@@ -1210,6 +1314,23 @@ function renderSiteMeta() {
     el.target = '_blank';
     el.rel = 'noopener noreferrer';
   });
+  const banner = $('roomSessionBanner');
+  const roomBtnLabel = $('chooseRoomLabel');
+  if (state.lobbyRecord) {
+    const liveTitle = state.lobbyRecord.title || state.lobbySlug;
+    if (banner) {
+      banner.hidden = false;
+      banner.innerHTML = `${escapeHtml(t('liveRoomLabel'))}: <strong>${escapeHtml(liveTitle)}</strong>`;
+    }
+    if (roomBtnLabel) roomBtnLabel.textContent = liveTitle;
+  } else {
+    if (banner) {
+      banner.hidden = true;
+      banner.textContent = '';
+    }
+    if (roomBtnLabel) roomBtnLabel.textContent = t('chooseRoom');
+  }
+
 }
 
 /* ---------------- IDEOLOGY ---------------- */
@@ -1608,25 +1729,11 @@ function getResolvedActiveLaws() {
 function getLawReactionBreakdown(catId, optionId) {
   const endorse = [];
   const oppose = [];
-
-  const scoreIdeologies = (ideologyIds) => {
-    let score = 0;
-    for (const id of ideologyIds) {
-      const ideo = getIdeology(id);
-      if (!ideo?.stances) continue;
-      for (const st of ideo.stances) {
-        if (st.category !== catId) continue;
-        if (Array.isArray(st.stronglyEndorse) && st.stronglyEndorse.includes(optionId)) score += 2;
-        else if (Array.isArray(st.endorse) && st.endorse.includes(optionId)) score += 1;
-        if (Array.isArray(st.stronglyOppose) && st.stronglyOppose.includes(optionId)) score -= 2;
-        else if (Array.isArray(st.oppose) && st.oppose.includes(optionId)) score -= 1;
-      }
-    }
-    return score;
-  };
+  const isEnactedOption = optionId === getActiveLawId(catId);
+  const sponsorId = isEnactedOption ? state.data?.lawSponsors?.[catId] : null;
 
   (state.data?.interestGroups || []).forEach((g) => {
-    const score = scoreIdeologies(getGroupIdeologyIds(g));
+    const score = getEffectiveIdeologyLawScore(getGroupIdeologyIds(g), catId, optionId);
     if (score > 0) endorse.push({ name: pick(g, 'name'), color: g.color || 'var(--ink)', strong: score >= 2 });
     else if (score < 0) oppose.push({ name: pick(g, 'name'), color: g.color || 'var(--ink)', strong: score <= -2 });
   });
@@ -1634,13 +1741,15 @@ function getLawReactionBreakdown(catId, optionId) {
   (state.data?.parties || [])
     .filter((p) => !isUnvotableParty(p))
     .forEach((p) => {
-      const score = scoreIdeologies(getPartyIdeologyIds(p));
+      let score = getEffectiveIdeologyLawScore(getPartyIdeologyIds(p), catId, optionId);
+      if (sponsorId && p.id === sponsorId && score <= 0) score = 1;
       if (score > 0) endorse.push({ name: pick(p, 'shortName') || pick(p, 'name'), color: p.color || 'var(--ink)', strong: score >= 2 });
       else if (score < 0) oppose.push({ name: pick(p, 'shortName') || pick(p, 'name'), color: p.color || 'var(--ink)', strong: score <= -2 });
     });
 
   return { endorse, oppose };
 }
+
 
 function renderReactionChipsHtml(catId, optionId) {
   const { endorse, oppose } = getLawReactionBreakdown(catId, optionId);
@@ -1684,6 +1793,7 @@ function renderLawsPage() {
       const activeOpt = activeId ? cat.options[activeId] : null;
       const totalOptions = Object.keys(cat.options || {}).length;
       const icon = activeOpt?.icon || cat.icon || '⚖';
+
       const { endorse, oppose } = activeId
         ? getLawReactionBreakdown(catId, activeId)
         : { endorse: [], oppose: [] };
@@ -1692,22 +1802,38 @@ function renderLawsPage() {
         ...endorse.map((i) => `<span class="v3-slot-dot is-endorse" style="background:${escapeHtml(i.color)}" title="${escapeHtml(t('igEndorseLabel'))}: ${escapeHtml(i.name)}"></span>`),
         ...oppose.map((i) => `<span class="v3-slot-dot is-oppose" style="background:${escapeHtml(i.color)}" title="${escapeHtml(t('igOpposeLabel'))}: ${escapeHtml(i.name)}"></span>`)
       ].join('');
-
+      const sponsorId = state.data?.lawSponsors?.[catId];
+      const sponsorParty = sponsorId ? getParty(sponsorId) : null;
+      const sponsorTagHtml = sponsorParty
+        ? `<div style="margin-top:4px;font-size:0.78rem;display:flex;align-items:center;gap:5px;opacity:0.9;">
+         <span class="swatch" style="width:8px;height:8px;background:${escapeHtml(sponsorParty.color)}"></span>
+         <span>Passed by <strong>${escapeHtml(pick(sponsorParty, 'shortName') || pick(sponsorParty, 'name'))}</strong></span>
+       </div>`
+        : '';
+      const catAmendments = state.data?.lawAmendments?.[catId] || [];
+      const amendmentsHtml = catAmendments.length
+        ? `<div class="v3-law-amendments" style="margin-top:6px;font-size:0.8rem;opacity:0.9;">
+       ${catAmendments.map((a) => `<div>+ <strong>${escapeHtml(a.title)}</strong>${a.radicalDelta ? ` (${a.radicalDelta > 0 ? '+' : ''}${a.radicalDelta}% radicals)` : ''}</div>`).join('')}
+     </div>`
+        : '';
       return `
-        <button type="button"
-                class="v3-law-slot"
-                data-open-law-cat="${escapeHtml(catId)}"
-                aria-haspopup="dialog">
-          <div class="v3-law-slot-emblem" aria-hidden="true">${escapeHtml(icon)}</div>
-          <div class="v3-law-slot-body">
-            <div class="v3-law-slot-top">
-              <span class="v3-law-slot-cat">${escapeHtml(pick(cat, 'name'))}</span>
-              <span class="v3-law-slot-badge">${escapeHtml(t('enactedBadge'))}</span>
-            </div>
-            <div class="v3-law-slot-name">
-              ${escapeHtml(activeOpt ? pick(activeOpt, 'name') : '—')}
-            </div>
-            <div class="v3-law-slot-foot">
+    <button type="button"
+            class="v3-law-slot"
+            data-open-law-cat="${escapeHtml(catId)}"
+            aria-haspopup="dialog">
+      <div class="v3-law-slot-emblem" aria-hidden="true">${escapeHtml(icon)}</div>
+      <div class="v3-law-slot-body">
+        <div class="v3-law-slot-top">
+          <span class="v3-law-slot-cat">${escapeHtml(pick(cat, 'name'))}</span>
+          <span class="v3-law-slot-badge">${escapeHtml(t('enactedBadge'))}</span>
+        </div>
+        <div class="v3-law-slot-name">
+          ${escapeHtml(activeOpt ? pick(activeOpt, 'name') : '-')}
+        </div>
+        ${sponsorTagHtml}
+        ${amendmentsHtml}
+        <div class="v3-law-slot-foot">
+
               <span class="v3-law-slot-hint">${escapeHtml(t('viewOptionsHint', { count: totalOptions }))}</span>
               ${dotsHtml ? `<span class="v3-slot-dots">${dotsHtml}</span>` : ''}
             </div>
@@ -1744,6 +1870,68 @@ function renderLawsPage() {
       })
       .join('');
   }
+  let recordBox = $('partyLegislativeRecord');
+  if (!recordBox && lawsGrid.parentElement) {
+    recordBox = document.createElement('div');
+    recordBox.id = 'partyLegislativeRecord';
+    recordBox.style.marginTop = '1.25rem';
+    lawsGrid.insertAdjacentElement('afterend', recordBox);
+  }
+
+  if (recordBox) {
+    const byParty = new Map();
+    Object.entries(state.data?.lawSponsors || {}).forEach(([catId, partyId]) => {
+      const party = partyId ? getParty(partyId) : null;
+      const cat = state.data?.laws?.[catId];
+      const activeId = getActiveLawId(catId);
+      const activeOpt = activeId ? cat?.options?.[activeId] : null;
+      if (!party || !cat || !activeOpt) return;
+
+      if (!byParty.has(partyId)) {
+        byParty.set(partyId, { party, items: [] });
+      }
+      byParty.get(partyId).items.push({
+        catId,
+        catName: pick(cat, 'name'),
+        lawName: pick(activeOpt, 'name'),
+        icon: activeOpt.icon || cat.icon || '⚖'
+      });
+    });
+
+    if (!byParty.size) {
+      recordBox.innerHTML = '';
+      recordBox.hidden = true;
+    } else {
+      recordBox.hidden = false;
+      recordBox.innerHTML = `
+        <h3 class="sub-head" style="margin-bottom:0.65rem;">${escapeHtml(t('legislativeRecordHeading'))}</h3>
+        <div class="party-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.75rem;">
+          ${[...byParty.values()]
+          .map(
+            ({ party, items }) => `
+              <div class="law-alt-item" style="border-left:3px solid ${escapeHtml(party.color || 'var(--ink)')};">
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+                  <span class="swatch" style="background:${escapeHtml(party.color || 'var(--ink)')}"></span>
+                  <strong>${escapeHtml(pick(party, 'name'))}</strong>
+                </div>
+                <ul class="party-vb-list">
+                  ${items
+                .map(
+                  (it) => `
+                      <li class="party-vb-pill" style="cursor:pointer;" data-open-law-cat="${escapeHtml(it.catId)}" title="${escapeHtml(it.catName)}">
+                        <span aria-hidden="true">${escapeHtml(it.icon)}</span>
+                        <span>${escapeHtml(it.lawName)}</span>
+                      </li>`
+                )
+                .join('')}
+                </ul>
+              </div>`
+          )
+          .join('')}
+        </div>`;
+    }
+  }
+
 }
 
 function openLawCategoryModal(catId) {
@@ -1756,6 +1944,8 @@ function openLawCategoryModal(catId) {
   const countEl = $('lawModalCount');
   const bodyEl = $('lawInspectorModalBody');
   const cat = state.data?.laws?.[catId];
+  if (!cat) return;
+
   if (!modal || !bodyEl || !cat) return;
 
   state.inspectedLawCatId = catId;
@@ -1766,6 +1956,7 @@ function openLawCategoryModal(catId) {
   const otherEntries = allEntries.filter(([optId]) => optId !== activeId);
 
   if (titleEl) titleEl.textContent = pick(cat, 'name');
+
   if (iconEl) iconEl.textContent = activeOpt?.icon || cat.icon || '⚖';
   if (countEl) countEl.textContent = t('viewOptionsHint', { count: allEntries.length });
 
@@ -1828,8 +2019,28 @@ function openLawCategoryModal(catId) {
          </div>
        </div>`
     : '';
+  const sponsorId = state.data?.lawSponsors?.[catId];
+  const sponsorParty = sponsorId ? getParty(sponsorId) : null;
+  const modalSponsorHtml = sponsorParty
+    ? `<div style="margin:8px 0;font-size:0.84rem;">
+         <span class="law-status-pill" style="border-left:3px solid ${escapeHtml(sponsorParty.color || '#D4AF6A')};">
+           Passed by <strong>${escapeHtml(pick(sponsorParty, 'name'))}</strong>
+         </span>
+       </div>`
+    : '';
+  const catAmendments = state.data?.lawAmendments?.[catId] || [];
+  const modalAmendmentsHtml = catAmendments.length
+    ? `<div class="v3-law-amendments" style="margin:10px 0;padding:10px 12px;border-left:3px solid #D4AF6A;background:rgba(212,175,106,0.08);">
+         <strong>Active Coalition Amendments</strong>
+         ${catAmendments.map((a) => `
+           <div style="margin-top:6px;">
+             <div><strong>${escapeHtml(a.title)}</strong>${a.radicalDelta ? ` · <span>+${a.radicalDelta}% radicals</span>` : ''}</div>
+             ${a.description ? `<div style="font-size:0.85rem;opacity:0.85;">${escapeHtml(a.description)}</div>` : ''}
+           </div>`).join('')}
+       </div>`
+    : '';
+  bodyEl.innerHTML = `${modalSponsorHtml}${modalAmendmentsHtml}${activeHtml}${alternativesHtml}`;
 
-  bodyEl.innerHTML = `${activeHtml}${alternativesHtml}`;
   modal.hidden = false;
   document.documentElement.classList.add('modal-open');
 }
@@ -2796,6 +3007,23 @@ function renderParties() {
     }
   });
 
+  const enactedLawsByPartyMap = {};
+  Object.entries(state.data?.lawSponsors || {}).forEach(([catId, partyId]) => {
+    if (!partyId) return;
+    const cat = state.data?.laws?.[catId];
+    const activeId = getActiveLawId(catId);
+    const activeOpt = activeId ? cat?.options?.[activeId] : null;
+    if (!cat || !activeOpt) return;
+    enactedLawsByPartyMap[partyId] = enactedLawsByPartyMap[partyId] || [];
+    enactedLawsByPartyMap[partyId].push({
+      catId,
+      catName: pick(cat, 'name'),
+      lawName: pick(activeOpt, 'name'),
+      icon: activeOpt.icon || cat.icon || '⚖'
+    });
+  });
+
+
   const renderCard = (p) => {
     const led = statesLedMap[p.id] || [];
     const ideology = pick(p, 'ideology');
@@ -2826,6 +3054,7 @@ function renderParties() {
 
     const baseGroups = voterBaseMap[p.id] || [];
     const voterBaseHtml = baseGroups.length
+
       ? `<div class="party-voter-base">
            <span class="party-vb-label">${escapeHtml(t('voterBase'))}</span>
            <ul class="party-vb-list">
@@ -2836,6 +3065,25 @@ function renderParties() {
                    <span class="swatch" style="width:9px;height:9px;background:${escapeHtml(group.color || 'var(--ink)')}"></span>
                    <span>${escapeHtml(pick(group, 'name'))}</span>
                    <strong>${pct}%</strong>
+                 </li>`
+        )
+        .join('')}
+        
+          </ul>
+         </div>`
+      : '';
+
+    const partyLaws = enactedLawsByPartyMap[p.id] || [];
+    const enactedLawsHtml = partyLaws.length
+      ? `<div class="party-voter-base" style="margin-top:8px;">
+           <span class="party-vb-label">${escapeHtml(t('enactedLawsLabel'))}</span>
+           <ul class="party-vb-list">
+             ${partyLaws
+        .map(
+          (item) => `
+                 <li class="party-vb-pill" style="cursor:pointer;" data-open-law-cat="${escapeHtml(item.catId)}" title="${escapeHtml(item.catName)}">
+                   <span aria-hidden="true">${escapeHtml(item.icon)}</span>
+                   <span>${escapeHtml(item.lawName)}</span>
                  </li>`
         )
         .join('')}
@@ -2853,6 +3101,7 @@ function renderParties() {
         <p class="party-leader"><span class="label">${escapeHtml(t('leader'))}</span>${escapeHtml(pick(p, 'leader') || '—')}</p>
         <p class="party-desc">${escapeHtml(pick(p, 'description') || '')}</p>
         ${voterBaseHtml}
+        ${enactedLawsHtml}
         <div class="party-foot">${strongholdText}</div>
       </article>`;
   };
@@ -3042,19 +3291,225 @@ function renderComments() {
     img.hidden = true;
   };
 }
+
+
 /* ---------------- BOOTSTRAP ---------------- */
 
-async function init() {
+function getPocketBaseClient() {
+  if (!state.pb && typeof window.PocketBase === 'function') {
+    state.pb = new window.PocketBase(PB_URL);
+    state.pb.autoCancellation(false);
+  }
+  return state.pb;
+}
 
-  try {
+function rerenderLiveGameState() {
+  state.activeLaws = {};
+  state.igIdeologyOverrides = {};
+  state.partyIdeologyOverrides = {};
+  applyLanguageUpdates();
+}
+
+function applyIncomingLobbyRecord(record) {
+  if (!record) return;
+  state.lobbyRecord = record;
+
+  let parsedState = record.game_state;
+  if (typeof parsedState === 'string') {
+    try {
+      parsedState = JSON.parse(parsedState);
+    } catch (e) {
+      console.error('Failed to parse game_state:', e);
+    }
+  }
+
+  if (parsedState && parsedState.states) {
+    const errBox = $('loadError');
+    if (errBox) errBox.hidden = true;
+    state.data = parsedState;
+    rerenderLiveGameState();
+  } else {
+    renderSiteMeta();
+  }
+}
+
+function startLiveRoomSync() {
+  const record = state.lobbyRecord;
+  if (!record?.id) return;
+
+  const pb = getPocketBaseClient();
+  if (pb) {
+    pb.collection('lobbies')
+      .subscribe(record.id, (e) => {
+        if (e.action === 'update' && e.record) {
+          applyIncomingLobbyRecord(e.record);
+        }
+      })
+      .then((unsub) => {
+        state.unsubscribeLobby = unsub;
+      })
+      .catch(() => { });
+  }
+
+  // Backup poll every 5s in case Brave/Cloudflare drops HTTP/3 QUIC on /api/realtime
+  if (state.roomPollTimer) clearInterval(state.roomPollTimer);
+  state.roomPollTimer = setInterval(async () => {
+    if (!state.lobbyRecord?.id || document.hidden) return;
+    try {
+      const checkUrl = `${PB_URL}/api/collections/lobbies/records/${encodeURIComponent(state.lobbyRecord.id)}?fields=id,title,updated`;
+      const res = await fetch(checkUrl);
+      if (!res.ok) return;
+      const meta = await res.json();
+      if (meta.updated !== state.lobbyRecord.updated || meta.title !== state.lobbyRecord.title) {
+        const fullRes = await fetch(`${PB_URL}/api/collections/lobbies/records/${encodeURIComponent(state.lobbyRecord.id)}`);
+        if (fullRes.ok) {
+          applyIncomingLobbyRecord(await fullRes.json());
+        }
+      }
+    } catch (_) { }
+  }, 5000);
+}
+
+async function loadInitialOrRoomData() {
+  if (!state.lobbySlug) {
     const response = await fetch('data.json');
     if (!response.ok) {
       throw new Error(`HTTP ${response.status} while loading data.json`);
     }
     state.data = await response.json();
+    return;
+  }
 
-    initThemeSwitch();
+  const safeSlug = state.lobbySlug.replace(/[^a-z0-9_-]/gi, '');
+  const queryUrl = `${PB_URL}/api/collections/lobbies/records?filter=${encodeURIComponent(`slug="${safeSlug}"`)}&perPage=1`;
+  const res = await fetch(queryUrl);
+  if (!res.ok) {
+    throw new Error(`PocketBase HTTP ${res.status} while loading room "${safeSlug}"`);
+  }
+
+  const payload = await res.json();
+  const record = payload.items?.[0];
+  if (!record) {
+    throw new Error(`Room "${safeSlug}" was not found.`);
+  }
+
+  state.lobbyRecord = record;
+  let parsedState = record.game_state;
+  if (typeof parsedState === 'string') {
+    try {
+      parsedState = JSON.parse(parsedState);
+    } catch (e) {
+      console.error('Failed to parse game_state JSON string:', e);
+    }
+  }
+
+  if (!parsedState || !parsedState.states) {
+    const errBox = $('loadError');
+    if (errBox) {
+      errBox.hidden = false;
+      errBox.textContent = t('draftRoomNotice');
+    }
+    state.data = { site: { siteTitle: "Ulug' Turkiston" }, states: {}, parties: [] };
+  } else {
+    state.data = parsedState;
+  }
+}
+
+
+async function openRoomPickerModal() {
+  const modal = $('roomPickerModal');
+  const body = $('roomPickerBody');
+  if (!modal || !body) return;
+
+  modal.hidden = false;
+  document.documentElement.classList.add('modal-open');
+
+  const isDefault = !state.lobbySlug;
+  const defaultCardHtml = `
+    <a href="./" class="v3-law-slot" style="text-decoration:none;display:flex;margin-bottom:12px;${isDefault ? 'border-color:var(--accent, currentColor);' : ''}">
+      <div class="v3-law-slot-body">
+        <div class="v3-law-slot-top">
+          <span class="v3-law-slot-cat">./data.json</span>
+          ${isDefault ? `<span class="v3-law-slot-badge">${escapeHtml(t('enactedBadge'))}</span>` : ''}
+        </div>
+        <div class="v3-law-slot-name">${escapeHtml(t('defaultRoomTitle'))}</div>
+        <div class="v3-law-slot-foot">
+          <span class="v3-law-slot-hint">${escapeHtml(t('defaultRoomDesc'))}</span>
+        </div>
+      </div>
+      <span class="v3-law-slot-chevron" aria-hidden="true">›</span>
+    </a>`;
+
+  body.innerHTML = `${defaultCardHtml}<p class="section-dek">${escapeHtml(t('loadingRooms'))}</p>`;
+
+  try {
+    const listUrl = `${PB_URL}/api/collections/lobbies/records?filter=${encodeURIComponent('is_active=true')}&sort=created`;
+    const res = await fetch(listUrl);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const payload = await res.json();
+    const rooms = payload.items || [];
+
+    if (!rooms.length) {
+      body.innerHTML = `${defaultCardHtml}<p class="section-dek">${escapeHtml(t('noActiveRooms'))}</p>`;
+      return;
+    }
+
+    const roomsHtml = rooms
+      .map((r) => {
+        const active = state.lobbySlug === r.slug;
+        return `
+          <a href="?lobby=${encodeURIComponent(r.slug)}" class="v3-law-slot" style="text-decoration:none;display:flex;margin-bottom:10px;${active ? 'border-color:var(--accent, currentColor);' : ''}">
+            <div class="v3-law-slot-body">
+              <div class="v3-law-slot-top">
+                <span class="v3-law-slot-cat">${escapeHtml(r.slug)}</span>
+                ${active ? `<span class="v3-law-slot-badge">${escapeHtml(t('enactedBadge'))}</span>` : ''}
+              </div>
+              <div class="v3-law-slot-name">${escapeHtml(r.title)}</div>
+            </div>
+            <span class="v3-law-slot-chevron" aria-hidden="true">›</span>
+          </a>`;
+      })
+      .join('');
+
+    body.innerHTML = `${defaultCardHtml}${roomsHtml}`;
+  } catch (err) {
+    console.error('Failed to list rooms:', err);
+    body.innerHTML = `${defaultCardHtml}<p class="section-dek">${escapeHtml(t('roomLoadError'))}</p>`;
+  }
+}
+
+
+function closeRoomPickerModal() {
+  const modal = $('roomPickerModal');
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  if ($('ideologyModal')?.hidden !== false && $('lawInspectorModal')?.hidden !== false) {
+    document.documentElement.classList.remove('modal-open');
+  }
+}
+
+async function init() {
+  initThemeSwitch();
+  initLanguageSwitch();
+
+  if ($('chooseRoomBtn')) {
+    $('chooseRoomBtn').addEventListener('click', openRoomPickerModal);
+  }
+  if ($('roomPickerClose')) {
+    $('roomPickerClose').addEventListener('click', closeRoomPickerModal);
+  }
+  if ($('roomPickerModal')) {
+    $('roomPickerModal').addEventListener('click', (e) => {
+      if (e.target === $('roomPickerModal')) closeRoomPickerModal();
+    });
+  }
+
+  try {
+    await loadInitialOrRoomData();
+
     initLanguageSwitch();
+    startLiveRoomSync();
+
 
     const pieEl = $('popAlignmentPie');
     const legendEl = $('popAlignmentLegend');
@@ -3068,6 +3523,15 @@ async function init() {
         openLawCategoryModal(slot.dataset.openLawCat);
       });
     }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#lawsGrid')) return;
+      const lawTrigger = e.target.closest('[data-open-law-cat]');
+      if (lawTrigger) {
+        openLawCategoryModal(lawTrigger.dataset.openLawCat);
+      }
+    });
+
 
     const lawModal = $('lawInspectorModal');
     if (lawModal) {
@@ -3212,6 +3676,7 @@ async function init() {
       if (e.key === 'Escape') {
         closeIdeologyModal();
         closeLawCategoryModal();
+        closeRoomPickerModal();
       }
     });
 
@@ -3252,6 +3717,7 @@ async function init() {
       errBox.innerHTML = `<strong>Unable to load election data:</strong> ${escapeHtml(err.message)}. Make sure you are serving this folder over HTTP rather than opening <code>index.html</code> directly via <code>file://</code>.`;
     }
   }
+
   const radicalsLegend = $('radicalsLegend');
   const radicalsPie = $('radicalsPie');
   const clearRadicalsBtn = $('clearRadicalsFilterBtn');
