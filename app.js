@@ -12,12 +12,17 @@ const state = {
   selectedAlignmentPartyId: null,
   displayedNews: [],
   selectedRadicalStatus: null,
+  parliamentViewMode: 'composition',
 };
 const PB_URL = 'https://api.krltkvlt.dpdns.org';
 state.pb = null;
 state.lobbySlug = new URLSearchParams(window.location.search).get('lobby')?.trim() || null;
 state.lobbyRecord = null;
 state.unsubscribeLobby = null;
+state.kurultaiMembers = [];
+state.kurultaiMemberById = new Map();
+state.unsubscribeKurultai = null;
+
 
 
 // 1. Track active language in state (defaults to saved choice or 'en')
@@ -156,6 +161,8 @@ function applyLanguageUpdates() {
   if (state.selectedStateId && state.data?.states?.[state.selectedStateId]) {
     renderStateDetails(state.data.states[state.selectedStateId]);
   }
+  renderKurultai();
+
   renderParliament();
   renderParties();
   renderInterestGroups();
@@ -170,6 +177,29 @@ function applyLanguageUpdates() {
 
 const UI_STRINGS = {
   en: {
+        navKurultai: 'Kurultai',
+    kurultaiEyebrow: 'House of Representatives',
+    kurultaiHeading: 'Kurultai',
+    kurultaiSubtitle: 'Registered room players and their seats in the Kurultai.',
+    kurultaiRoomOnlyNotice: 'Select an active room session to register your seat and view the Kurultai.',
+    kurultaiEmpty: 'No representatives have registered in this room yet.',
+    kurultaiYourSeat: 'Your Seat',
+    kurultaiLogout: 'Log out',
+    kurultaiRegisterTab: 'Register',
+    kurultaiLoginTab: 'Log in',
+    kurultaiNameLabel: 'Name',
+    kurultaiTelegramLabel: 'Telegram Username',
+    kurultaiPasswordLabel: 'Password',
+    kurultaiPartyLabel: 'Party',
+    kurultaiIdeologyLabel: 'Ideology',
+    kurultaiRegisterBtn: 'Take Seat in Kurultai',
+    kurultaiLoginBtn: 'Log in',
+    kurultaiSaveChanges: 'Save Changes',
+    kurultaiResignSeat: 'Resign Seat',
+    kurultaiSavedMsg: 'Seat updated.',
+    kurultaiRegisteredMsg: 'Welcome to the Kurultai.',
+    kurultaiResignConfirm: 'Remove your seat from this room?',
+
     enactedLawsLabel: 'Enacted Laws',
     legislativeRecordHeading: 'Enacted Laws by Party',
     chooseRoom: 'Choose Room',
@@ -318,6 +348,28 @@ const UI_STRINGS = {
     close: 'Close'
   },
   ru: {
+        navKurultai: 'Курултай',
+    kurultaiEyebrow: 'Палата представителей',
+    kurultaiHeading: 'Курултай',
+    kurultaiSubtitle: 'Зарегистрированные игроки комнаты и их места в Курултае.',
+    kurultaiRoomOnlyNotice: 'Выберите активную игровую комнату, чтобы занять своё место и просмотреть Курултай.',
+    kurultaiEmpty: 'В этой комнате пока не зарегистрировался ни один представитель.',
+    kurultaiYourSeat: 'Ваше место',
+    kurultaiLogout: 'Выйти',
+    kurultaiRegisterTab: 'Регистрация',
+    kurultaiLoginTab: 'Вход',
+    kurultaiNameLabel: 'Имя',
+    kurultaiTelegramLabel: 'Имя пользователя Telegram',
+    kurultaiPasswordLabel: 'Пароль',
+    kurultaiPartyLabel: 'Партия',
+    kurultaiIdeologyLabel: 'Идеология',
+    kurultaiRegisterBtn: 'Занять место в Курултае',
+    kurultaiLoginBtn: 'Войти',
+    kurultaiSaveChanges: 'Сохранить изменения',
+    kurultaiResignSeat: 'Освободить место',
+    kurultaiSavedMsg: 'Место обновлено.',
+    kurultaiRegisteredMsg: 'Добро пожаловать в Курултай.',
+    kurultaiResignConfirm: 'Удалить ваше место из этой комнаты?',
     enactedLawsLabel: 'Принятые законы',
     legislativeRecordHeading: 'Принятые законы по партиям',
 
@@ -468,6 +520,28 @@ const UI_STRINGS = {
   },
 
   uz: {
+        navKurultai: 'Qurultoy',
+    kurultaiEyebrow: 'Vakillar palatasi',
+    kurultaiHeading: 'Qurultoy',
+    kurultaiSubtitle: 'Xonada röyxatdan ötgan öyinçilar va ularning Qurultoydagi örinlari.',
+    kurultaiRoomOnlyNotice: 'Öz örningizni röyxatdan ötkaziş va Qurultoyni köriş uçun faol xonani tanlang.',
+    kurultaiEmpty: 'Uşbu xonada hali heç qanday vakil röyxatdan ötmagan.',
+    kurultaiYourSeat: 'Sizning örningiz',
+    kurultaiLogout: 'Çiqiş',
+    kurultaiRegisterTab: 'Röyxatdan ötiş',
+    kurultaiLoginTab: 'Kiriş',
+    kurultaiNameLabel: 'İsm',
+    kurultaiTelegramLabel: 'Telegram foydalanuvçi nomi',
+    kurultaiPasswordLabel: 'Parol',
+    kurultaiPartyLabel: 'Partiya',
+    kurultaiIdeologyLabel: 'Mafkura',
+    kurultaiRegisterBtn: 'Qurultoydan örin oliş',
+    kurultaiLoginBtn: 'Kiriş',
+    kurultaiSaveChanges: 'Özgarişlarni saqlaş',
+    kurultaiResignSeat: 'Örindan voz keçiş',
+    kurultaiSavedMsg: 'Örin yangilandi.',
+    kurultaiRegisteredMsg: 'Qurultoyga xuş kelibsiz.',
+    kurultaiResignConfirm: 'Uşbu xonadagi örningiz olib taşlansinmi?',
     enactedLawsLabel: 'Qabul qilingan qonunlar',
     legislativeRecordHeading: 'Partiyalar qabul qilgan qonunlar',
     chooseRoom: 'Xonani tanlaş',
@@ -1509,7 +1583,13 @@ function hideLawHoverCard() {
 function getPartyIdeologyIds(party) {
   if (!party) return [];
   const override = state.partyIdeologyOverrides?.[party.id];
-  const raw = Array.isArray(override) ? override : party.ideologies || [];
+  let raw = Array.isArray(override) ? override : Array.isArray(party.ideologies) ? party.ideologies : [];
+  if (!raw.length && party.ideology) {
+    const legacyNames = String(party.ideology).split(',').map((name) => name.trim().toLowerCase()).filter(Boolean);
+    raw = legacyNames.map((legacyName) => getAllIdeologies().find((ideo) =>
+      [ideo.id, ideo.name, ideo.nameRu, ideo.nameUz].some((value) => String(value || '').trim().toLowerCase() === legacyName)
+    )?.id).filter(Boolean);
+  }
   return raw.map((item) => (typeof item === 'string' ? item : item?.id)).filter(Boolean);
 }
 
@@ -2290,19 +2370,38 @@ function getParliamentData() {
 }
 
 function buildHemicycleDots(totalSeats) {
-  const rows = Math.max(3, Math.min(8, Math.round(Math.sqrt(totalSeats / 2.6))));
   const cx = 210;
   const cy = 208;
-  const rInner = 78;
-  const rOuter = 178;
-  const step = rows > 1 ? (rOuter - rInner) / (rows - 1) : 0;
 
+  let rows;
+  let rInner;
+  let rOuter;
+  let maxDotR;
+
+  if (totalSeats <= 14) {
+    rows = 1;
+    rInner = 132;
+    rOuter = 132;
+    maxDotR = 13;
+  } else if (totalSeats <= 32) {
+    rows = 2;
+    rInner = 106;
+    rOuter = 160;
+    maxDotR = 10.5;
+  } else {
+    rows = Math.max(3, Math.min(8, Math.round(Math.sqrt(totalSeats / 2.6))));
+    rInner = 78;
+    rOuter = 178;
+    maxDotR = 7.6;
+  }
+
+  const step = rows > 1 ? (rOuter - rInner) / (rows - 1) : 0;
   const radii = Array.from({ length: rows }, (_, i) => rInner + i * step);
   const weightSum = radii.reduce((acc, r) => acc + r, 0);
 
   const exact = radii.map((r) => (totalSeats * r) / weightSum);
   const counts = exact.map(Math.floor);
-  let rem = totalSeats - counts.reduce((a, b) => a + b, 0);
+  const rem = totalSeats - counts.reduce((a, b) => a + b, 0);
 
   exact
     .map((v, i) => ({ i, frac: v - counts[i] }))
@@ -2311,7 +2410,7 @@ function buildHemicycleDots(totalSeats) {
     .forEach(({ i }) => { counts[i] += 1; });
 
   const dots = [];
-  let minGap = step || 22;
+  let minGap = step || 36;
 
   radii.forEach((r, rowIdx) => {
     const n = counts[rowIdx];
@@ -2329,13 +2428,20 @@ function buildHemicycleDots(totalSeats) {
   });
 
   dots.sort((a, b) => b.angle - a.angle || a.r - b.r);
-  const dotR = Math.max(3.5, Math.min(7.6, minGap * 0.37));
+  const dotR = Math.max(3.5, Math.min(maxDotR, minGap * 0.36));
   return { dots, dotR, cx, cy };
 }
 
 function bindParliamentEvents(card) {
   if (!card || card.dataset.bound) return;
   card.dataset.bound = '1';
+
+  card.addEventListener('click', (e) => {
+    const modeButton = e.target.closest('[data-parliament-mode]');
+    if (!modeButton || modeButton.disabled) return;
+    state.parliamentViewMode = modeButton.dataset.parliamentMode === 'vote' ? 'vote' : 'composition';
+    renderParliament();
+  });
 
   const tooltip = $('parliamentTooltip');
   let activeId = null;
@@ -2390,6 +2496,145 @@ function bindParliamentEvents(card) {
   });
 }
 
+
+const PARLIAMENT_VOTE_COLORS = { for: '#279B62', against: '#C94C4C', abstain: '#929292' };
+
+function getPendingLawForParliament() {
+  const pending = state.data?.pendingLaw;
+  if (!pending || !pending.catId || !pending.targetOptId) return null;
+  return pending;
+}
+
+function getLawOptionLabel(catId, optionId) {
+  const cat = state.data?.laws?.[catId];
+  const opt = cat?.options?.[optionId];
+  return opt ? pick(opt, 'name') : optionId;
+}
+
+function normalizeLawOptionId(categoryId, optionId) {
+  // Older ideology records used descriptive IDs that differ from the
+  // canonical IDs in the current law registry.
+  const aliases = {
+    governance_system: {
+      unitary_centralism: 'unitary',
+      federative_autonomy: 'federative'
+    }
+  };
+  return aliases[categoryId]?.[optionId] || optionId;
+}
+
+function getPartyIdeologyVoteInfluences(party, pending) {
+  const ideologyIds = getPartyIdeologyIds(party);
+  const targetOptionId = normalizeLawOptionId(pending.catId, pending.targetOptId);
+  const scores = { stronglyEndorse: 2, endorse: 1, neutral: 0, oppose: -1, stronglyOppose: -2 };
+  const influences = [];
+  let total = 0;
+  const legacyLabels = String(party?.ideology || '').split(',').map((name) => name.trim()).filter(Boolean);
+  if (!ideologyIds.length && legacyLabels.length) {
+    legacyLabels.forEach((name) => influences.push({
+      id: `legacy:${name}`, name, score: 0, stanceLabel: 'No matching ideology stance data'
+    }));
+  }
+
+  ideologyIds.forEach((id) => {
+    const ideology = getIdeology(id);
+    if (!ideology) return;
+    const override = state.data?.lawAmendments
+      ? state.amendmentStanceOverrides?.[`${pending.catId}:${id}`]
+      : null;
+    let score = 0;
+    let stanceLabel = 'Neutral';
+    if (override && Object.prototype.hasOwnProperty.call(scores, override)) {
+      score = scores[override];
+      stanceLabel = override;
+    } else {
+      const stance = (ideology.stances || []).find((item) => item.category === pending.catId);
+      if (stance) {
+        const hasOption = (list) => Array.isArray(list) &&
+          list.some((optionId) => normalizeLawOptionId(pending.catId, optionId) === targetOptionId);
+        if (hasOption(stance.stronglyEndorse)) score = 2;
+        else if (hasOption(stance.endorse)) score = 1;
+        else if (hasOption(stance.stronglyOppose)) score = -2;
+        else if (hasOption(stance.oppose)) score = -1;
+      }
+      stanceLabel = score === 2 ? 'Strongly supports' : score === 1 ? 'Supports' : score === -1 ? 'Opposes' : score === -2 ? 'Strongly opposes' : 'Neutral';
+    }
+    total += score;
+    influences.push({ id, name: pick(ideology, 'name'), score, stanceLabel });
+  });
+  return { total, influences };
+}
+
+function getKurultaiPartyBallots(pending) {
+  const counts = { for: 0, against: 0, abstain: 0 };
+  const votes = pending?.kurultaiVotes || {};
+  const members = state.kurultaiMembers || [];
+  const voteEntries = Object.entries(votes);
+  voteEntries.forEach(([memberId, raw]) => {
+    const member = members.find((m) => m.id === memberId);
+    if (!member) return;
+    const choice = typeof raw === 'string' ? raw : raw?.vote || raw?.choice;
+    const normalized = String(choice || '').toLowerCase();
+    if (['for', 'yes', 'support'].includes(normalized)) counts.for += 1;
+    else if (['against', 'no', 'oppose'].includes(normalized)) counts.against += 1;
+    else if (['abstain', 'abstained'].includes(normalized)) counts.abstain += 1;
+  });
+  const byParty = {};
+  members.forEach((member) => {
+    const raw = votes[member.id];
+    if (raw == null) return;
+    const choice = typeof raw === 'string' ? raw : raw?.vote || raw?.choice;
+    const normalized = String(choice || '').toLowerCase();
+    const bucket = ['for', 'yes', 'support'].includes(normalized) ? 'for'
+      : ['against', 'no', 'oppose'].includes(normalized) ? 'against'
+      : ['abstain', 'abstained'].includes(normalized) ? 'abstain' : null;
+    if (!bucket || !member.party_id) return;
+    byParty[member.party_id] ||= { for: 0, against: 0, abstain: 0, total: 0 };
+    byParty[member.party_id][bucket] += 1;
+    byParty[member.party_id].total += 1;
+  });
+  return { counts, byParty };
+}
+
+function allocateWholeSeats(seats, shares) {
+  const keys = ['for', 'against', 'abstain'];
+  const total = keys.reduce((sum, key) => sum + (Number(shares[key]) || 0), 0);
+  if (!total) return { for: 0, against: 0, abstain: 0 };
+  const exact = keys.map((key) => seats * (Number(shares[key]) || 0) / total);
+  const result = exact.map(Math.floor);
+  let remainder = seats - result.reduce((a, b) => a + b, 0);
+  exact.map((value, index) => ({ index, fraction: value - result[index] }))
+    .sort((a, b) => b.fraction - a.fraction)
+    .slice(0, remainder)
+    .forEach(({ index }) => { result[index] += 1; });
+  return { for: result[0], against: result[1], abstain: result[2] };
+}
+
+function calculateAnticipatoryKengash(standings, pending) {
+  const { byParty } = getKurultaiPartyBallots(pending);
+  let totalVotes = { for: 0, against: 0, abstain: 0 };
+  const parties = standings.map((party) => {
+    const ideology = getPartyIdeologyVoteInfluences(getParty(party.partyId), pending);
+    const ideologyPosition = ideology.total > 0 ? 'for' : ideology.total < 0 ? 'against' : 'neutral';
+    const kurultai = byParty[party.partyId] || { for: 0, against: 0, abstain: 0, total: 0 };
+    let seats;
+    if (ideologyPosition === 'for') seats = { for: party.seats, against: 0, abstain: 0 };
+    else if (ideologyPosition === 'against') seats = { for: 0, against: party.seats, abstain: 0 };
+    else seats = kurultai.total > 0
+      ? allocateWholeSeats(party.seats, kurultai)
+      : { for: 0, against: 0, abstain: party.seats };
+    Object.keys(totalVotes).forEach((key) => { totalVotes[key] += seats[key]; });
+    const cast = seats.for + seats.against + seats.abstain;
+    return {
+      ...party, voteSeats: seats,
+      votePcts: Object.fromEntries(Object.keys(seats).map((key) => [key, cast ? (seats[key] / cast * 100) : 0])),
+      ideologyPosition, ideologyInfluences: ideology.influences,
+      ideologyScore: ideology.total, kurultai
+    };
+  });
+  return { parties, totalVotes };
+}
+
 function renderParliament() {
   const card = $('parliamentCard');
   const hemiSvg = $('parliamentHemicycle');
@@ -2399,9 +2644,390 @@ function renderParliament() {
   if (!card || !pieSvg || !list || !state.data?.parties) return;
 
   bindParliamentEvents(card);
-
   const { totalSeats, majority, standings } = getParliamentData();
-  state.parliamentById = new Map(standings.map((s) => [s.partyId, s]));
+  const pending = getPendingLawForParliament();
+  const voteMode = state.parliamentViewMode === 'vote' && !!pending;
+  const projection = voteMode ? calculateAnticipatoryKengash(standings, pending) : null;
+  const displayedStandings = voteMode ? projection.parties : standings;
+  state.parliamentById = new Map(displayedStandings.map((s) => [s.partyId, s]));
+
+  const modeToggle = $('parliamentModeToggle');
+  if (modeToggle) {
+    modeToggle.querySelectorAll('[data-parliament-mode]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.parliamentMode === (voteMode ? 'vote' : 'composition'));
+      btn.disabled = btn.dataset.parliamentMode === 'vote' && !pending;
+    });
+  }
+  const voteSummary = $('parliamentVoteSummary');
+  if (voteSummary) {
+    voteSummary.hidden = !voteMode;
+    if (voteMode) {
+      const projected = projection.totalVotes;
+      voteSummary.innerHTML = `<strong>${escapeHtml(getLawOptionLabel(pending.catId, pending.targetOptId))}</strong><span>Anticipatory Kengash · ${projected.for} For · ${projected.against} Against · ${projected.abstain} Abstain</span>`;
+    }
+  }
+
+  if (stats) {
+    stats.innerHTML = totalSeats
+      ? `<span class="parliament-stat-pill">${escapeHtml(t('totalSeats', { count: totalSeats }))}</span>
+         <span class="parliament-stat-pill parliament-stat-pill--outline">${escapeHtml(t('majorityNeeded', { count: majority }))}</span>`
+      : '';
+  }
+  if (!totalSeats || !standings.length) {
+    if (hemiSvg) hemiSvg.innerHTML = '';
+    pieSvg.innerHTML = '';
+    list.innerHTML = '';
+    return;
+  }
+
+  if (hemiSvg) {
+    const { dots, dotR, cx, cy } = buildHemicycleDots(totalSeats);
+    const expanded = displayedStandings.flatMap((s) => Array(s.seats).fill(s));
+    const circles = dots.map((pt, idx) => {
+      const party = expanded[idx];
+      if (!party) return '';
+      let fill = party.color;
+      let vote = '';
+      if (voteMode) {
+        const localIndex = expanded.slice(0, idx + 1).filter((item) => item.partyId === party.partyId).length;
+        const allocation = party.voteSeats;
+        const key = localIndex <= allocation.for ? 'for'
+          : localIndex <= allocation.for + allocation.against ? 'against' : 'abstain';
+        fill = PARLIAMENT_VOTE_COLORS[key];
+        vote = ` data-vote="${key}"`;
+      }
+      return `<circle class="hemicycle-seat" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${dotR.toFixed(1)}" fill="${escapeHtml(fill)}" data-party-id="${escapeHtml(party.partyId)}" data-has-tip="1"${vote} />`;
+    }).join('');
+    hemiSvg.innerHTML = `${circles}<text class="hemicycle-total" x="${cx}" y="${cy - 2}">${totalSeats}</text>`;
+  }
+
+  const pieData = voteMode
+    ? [
+        { key: 'for', label: 'For', value: projection.totalVotes.for, color: PARLIAMENT_VOTE_COLORS.for },
+        { key: 'against', label: 'Against', value: projection.totalVotes.against, color: PARLIAMENT_VOTE_COLORS.against },
+        { key: 'abstain', label: 'Abstain', value: projection.totalVotes.abstain, color: PARLIAMENT_VOTE_COLORS.abstain }
+      ]
+    : standings.map((s) => ({ key: s.partyId, label: s.name, value: s.seats, color: s.color }));
+  const pieTotal = pieData.reduce((sum, item) => sum + item.value, 0);
+  const cx = 160, cy = 160, r = 142, pop = 9;
+  let angle = -Math.PI / 2;
+  pieSvg.innerHTML = pieData.filter((item) => item.value > 0).map((item) => {
+    const frac = pieTotal ? item.value / pieTotal : 0;
+    const sweep = frac * Math.PI * 2, end = angle + sweep, mid = angle + sweep / 2;
+    let shapeHtml, styleAttr = '';
+    if (frac >= 0.9999) shapeHtml = `<circle class="pie-slice-shape" cx="${cx}" cy="${cy}" r="${r}" fill="${item.color}" />`;
+    else {
+      const dx = (Math.cos(mid) * pop).toFixed(2), dy = (Math.sin(mid) * pop).toFixed(2);
+      styleAttr = ` style="--dx:${dx}px;--dy:${dy}px"`;
+      const x1 = (cx + r * Math.cos(angle)).toFixed(2), y1 = (cy + r * Math.sin(angle)).toFixed(2);
+      const x2 = (cx + r * Math.cos(end)).toFixed(2), y2 = (cy + r * Math.sin(end)).toFixed(2);
+      shapeHtml = `<path class="pie-slice-shape" d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${sweep > Math.PI ? 1 : 0} 1 ${x2} ${y2} Z" fill="${item.color}" />`;
+    }
+    const textHtml = frac >= 0.06 ? `<text class="pie-slice-label" x="${(cx + (frac >= .9999 ? 0 : r * .64) * Math.cos(mid)).toFixed(1)}" y="${(cy + (frac >= .9999 ? 0 : r * .64) * Math.sin(mid)).toFixed(1)}" fill="${getContrastInk(item.color)}">${Math.round(frac * 100)}%</text>` : '';
+    angle = end;
+    return `<g class="pie-slice" tabindex="0" role="img" aria-label="${escapeHtml(item.label)}: ${item.value} seats"${styleAttr}>${shapeHtml}${textHtml}</g>`;
+  }).join('');
+
+  list.innerHTML = displayedStandings.map((s) => {
+    if (!voteMode) {
+      return `<li class="parliament-row" tabindex="0" data-party-id="${escapeHtml(s.partyId)}">
+        <div class="parliament-row-head"><span class="bar-name"><span class="swatch" style="background:${escapeHtml(s.color)}"></span><span>${escapeHtml(s.name)}</span>${s.shortName ? `<span class="bar-short">${escapeHtml(s.shortName)}</span>` : ''}</span>
+        <span class="parliament-row-seats">${s.seats} <small>(${s.pct}% · ${escapeHtml(t('regionsWonCount', { count: s.regions.length }))})</small></span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${s.pct}%;background:${escapeHtml(s.color)}"></div></div>
+        <p class="parliament-row-regions">${escapeHtml(s.regions.join(', '))}</p>
+      </li>`;
+    }
+    const total = s.seats || 1;
+    const pct = (key) => (s.voteSeats[key] / total * 100).toFixed(1);
+    const ideologyText = s.ideologyInfluences.length
+      ? s.ideologyInfluences.map((ideo) => `${ideo.name}: ${ideo.stanceLabel}`).join(' · ')
+      : 'No assigned party ideologies; neutral projection';
+    return `<li class="parliament-row parliament-row--vote" tabindex="0" data-party-id="${escapeHtml(s.partyId)}">
+      <div class="parliament-row-head"><span class="bar-name"><span class="swatch" style="background:${escapeHtml(s.color)}"></span><span>${escapeHtml(s.name)}</span>${s.shortName ? `<span class="bar-short">${escapeHtml(s.shortName)}</span>` : ''}</span>
+      <span class="parliament-row-seats">${s.seats} seats</span></div>
+      <div class="vote-split-track">
+        <span class="vote-split-for" style="width:${pct('for')}%"></span>
+        <span class="vote-split-against" style="width:${pct('against')}%"></span>
+        <span class="vote-split-abstain" style="width:${pct('abstain')}%"></span>
+      </div>
+      <div class="vote-split-labels"><span>For ${pct('for')}% (${s.voteSeats.for})</span><span>Against ${pct('against')}% (${s.voteSeats.against})</span><span>Abstain ${pct('abstain')}% (${s.voteSeats.abstain})</span></div>
+      <p class="parliament-row-regions"><strong>Ideological influence:</strong> ${escapeHtml(ideologyText)}</p>
+      <p class="parliament-row-regions">Party ideological position: <strong>${s.ideologyPosition === 'for' ? 'For' : s.ideologyPosition === 'against' ? 'Against' : 'Neutral / Kurultai-proportional'}</strong>${s.ideologyPosition === 'neutral' ? ` · Kurultai ballots: ${s.kurultai.for} For, ${s.kurultai.against} Against, ${s.kurultai.abstain} Abstain` : ''}</p>
+    </li>`;
+  }).join('');
+}
+
+/* ---------------- KURULTAI (HOUSE OF REPRESENTATIVES) ---------------- */
+
+function normalizeTelegram(raw) {
+  return String(raw || '').trim().replace(/^@+/, '').replace(/\s+/g, '');
+}
+
+function buildKurultaiUsername(slug, name) {
+  const safeSlug = String(slug || 'default').toLowerCase().replace(/[^a-z0-9]/g, '_');
+  const safeName = String(name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  return `${safeSlug}__${safeName || 'rep'}`.slice(0, 120);
+}
+
+function showKurultaiFeedback(msg, isError = false) {
+  const el = $('kurultaiFeedback');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.toggle('is-error', isError);
+  el.hidden = !msg;
+}
+
+function getCurrentKurultaiMember() {
+  const pb = getPocketBaseClient();
+  if (!pb?.authStore?.isValid) return null;
+  const model = pb.authStore.model;
+  if (model?.collectionName !== 'kurultai_members') return null;
+  if (state.lobbyRecord?.id && model.lobby !== state.lobbyRecord.id) return null;
+  return model;
+}
+
+function populateKurultaiSelects() {
+  const parties = getVotableParties();
+  const ideologies = getAllIdeologies();
+
+  const partyOpts = parties
+    .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(pick(p, 'name'))}</option>`)
+    .join('');
+  const ideoOpts = ideologies
+    .map((i) => `<option value="${escapeHtml(i.id)}">${escapeHtml(i.icon || '◆')} ${escapeHtml(pick(i, 'name'))}</option>`)
+    .join('');
+
+  ['kurultaiRegParty', 'kurultaiUpdateParty'].forEach((id) => {
+    const sel = $(id);
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = partyOpts;
+    if (prev && parties.some((p) => p.id === prev)) sel.value = prev;
+  });
+
+  ['kurultaiRegIdeology', 'kurultaiUpdateIdeology'].forEach((id) => {
+    const sel = $(id);
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = ideoOpts;
+    if (prev && ideologies.some((i) => i.id === prev)) sel.value = prev;
+  });
+}
+
+function syncKurultaiAuthUI() {
+  const notice = $('kurultaiRoomRequired');
+  const content = $('kurultaiContent');
+  const hasRoom = Boolean(state.lobbyRecord?.id);
+
+  if (notice) notice.hidden = hasRoom;
+  if (content) content.hidden = !hasRoom;
+  if (!hasRoom) return;
+
+  populateKurultaiSelects();
+
+  const member = getCurrentKurultaiMember();
+  const guestPanel = $('kurultaiGuestPanel');
+  const memberPanel = $('kurultaiMemberPanel');
+
+  if (member) {
+    if (guestPanel) guestPanel.hidden = true;
+    if (memberPanel) memberPanel.hidden = false;
+    if ($('kurultaiMemberName')) $('kurultaiMemberName').textContent = member.name || '';
+    if ($('kurultaiMemberTg')) {
+      $('kurultaiMemberTg').textContent = member.telegram ? `@${normalizeTelegram(member.telegram)}` : '';
+    }
+    if ($('kurultaiUpdateParty')) $('kurultaiUpdateParty').value = member.party_id || '';
+    if ($('kurultaiUpdateIdeology')) $('kurultaiUpdateIdeology').value = member.ideology_id || '';
+    if ($('kurultaiUpdateTelegram')) $('kurultaiUpdateTelegram').value = member.telegram ? `@${normalizeTelegram(member.telegram)}` : '';
+    renderKurultaiVoting();
+  } else {
+    if (guestPanel) guestPanel.hidden = false;
+    if (memberPanel) memberPanel.hidden = true;
+  }
+}
+
+function setKurultaiMemberView(view) {
+  const isVoting = view === 'voting';
+  const seat = $('kurultaiSeatView');
+  const voting = $('kurultaiVotingView');
+  if (seat) seat.hidden = isVoting;
+  if (voting) voting.hidden = !isVoting;
+  document.querySelectorAll('[data-member-view]').forEach((btn) => {
+    const active = btn.dataset.memberView === view;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  if (isVoting) renderKurultaiVoting();
+}
+
+function renderKurultaiVoting() {
+  const pending = state.data?.pendingLaw;
+  const active = Boolean(pending && pending.catId && pending.targetOptId);
+  const inactive = $('kurultaiVoteInactive');
+  const activeBox = $('kurultaiVoteActive');
+  if (inactive) inactive.hidden = active;
+  if (activeBox) activeBox.hidden = !active;
+  if (!active) return;
+
+  const category = state.data?.laws?.[pending.catId];
+  const categoryName = category ? pick(category, 'name') : pending.catId;
+  const option = category?.options?.[pending.targetOptId];
+  const optionName = getLawOptionLabel(pending.catId, pending.targetOptId);
+  const stage = pending.stage === 'kengash' ? 'Kengash stage' : 'Kurultai stage';
+  const statusMap = {
+    kurultai_open: 'Voting open',
+    kurultai_voting: 'Voting open',
+    kengash_open: 'Kengash voting open',
+    passed: 'Passed',
+    declined: 'Declined'
+  };
+  const isOpen = pending.status === 'kurultai_open' && pending.stage !== 'kengash';
+  const member = getCurrentKurultaiMember();
+  const myVote = member ? pending.kurultaiVotes?.[member.id] : null;
+
+  if ($('kurultaiVoteTitle')) $('kurultaiVoteTitle').textContent = `${categoryName}: ${optionName}`;
+  if ($('kurultaiVoteDescription')) {
+    const desc = option ? pick(option, 'desc') : '';
+    $('kurultaiVoteDescription').textContent = typeof desc === 'string' && desc ? desc : 'Review the proposal and cast your ballot.';
+  }
+  if ($('kurultaiVoteStage')) $('kurultaiVoteStage').textContent = stage;
+  if ($('kurultaiVoteStatus')) $('kurultaiVoteStatus').textContent = statusMap[pending.status] || (pending.status || 'Pending');
+  const choices = $('kurultaiVoteChoices');
+  if (choices) choices.hidden = !isOpen;
+  document.querySelectorAll('[data-kurultai-vote]').forEach((btn) => {
+    btn.disabled = !isOpen;
+    btn.classList.toggle('is-selected', btn.dataset.kurultaiVote === myVote);
+  });
+  const ballot = $('kurultaiCurrentBallot');
+  if (ballot) ballot.textContent = myVote
+    ? `Your current ballot: ${myVote.charAt(0).toUpperCase()}${myVote.slice(1)}${isOpen ? ' · You may change it while voting remains open.' : ''}`
+    : (isOpen ? 'You have not voted yet.' : 'No ballot was recorded from your account.');
+}
+
+async function submitKurultaiVote(vote) {
+  const member = getCurrentKurultaiMember();
+  const pb = getPocketBaseClient();
+  const feedback = $('kurultaiVoteFeedback');
+  const setFeedback = (message, error = false) => {
+    if (!feedback) return;
+    feedback.textContent = message;
+    feedback.hidden = !message;
+    feedback.classList.toggle('is-error', error);
+  };
+  if (!member || !pb || !state.lobbyRecord?.id) {
+    setFeedback('Please log in to vote.', true);
+    return;
+  }
+  if (!['for', 'against', 'abstain'].includes(vote)) return;
+  const buttons = [...document.querySelectorAll('[data-kurultai-vote]')];
+  buttons.forEach((button) => { button.disabled = true; });
+  setFeedback('Submitting your ballot…');
+  try {
+    const response = await fetch(`${PB_URL}/api/kurultai/vote`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': pb.authStore.token
+      },
+      body: JSON.stringify({ lobbyId: state.lobbyRecord.id, vote })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.message || `Vote failed (${response.status}).`);
+    const pending = state.data?.pendingLaw;
+    if (pending) {
+      pending.kurultaiVotes = pending.kurultaiVotes || {};
+      pending.kurultaiVotes[member.id] = vote;
+    }
+    setFeedback('Your vote has been submitted.');
+    renderKurultaiVoting();
+  } catch (error) {
+    setFeedback(error?.message || 'Could not submit your vote.', true);
+    renderKurultaiVoting();
+  } finally {
+    buttons.forEach((button) => { button.disabled = false; });
+    renderKurultaiVoting();
+  }
+}
+
+function bindKurultaiChartEvents(card) {
+  if (!card || card.dataset.bound) return;
+  card.dataset.bound = '1';
+
+  const tooltip = $('kurultaiTooltip');
+  const highlight = (partyId) => {
+    card.classList.toggle('has-highlight', Boolean(partyId));
+    card.querySelectorAll('[data-party-id]').forEach((el) => {
+      el.classList.toggle('is-active', el.dataset.partyId === partyId);
+    });
+  };
+
+  card.addEventListener('pointerover', (e) => {
+    const seat = e.target.closest('[data-member-id]');
+    const partyEl = e.target.closest('[data-party-id]');
+    highlight(partyEl?.dataset.partyId || null);
+
+    if (!tooltip) return;
+    if (seat) {
+      const m = state.kurultaiMemberById.get(seat.dataset.memberId);
+      if (!m) return;
+      const party = getParty(m.party_id);
+      const ideo = getIdeology(m.ideology_id);
+      const tg = m.telegram ? `@${normalizeTelegram(m.telegram)}` : '';
+      const pending = state.data?.pendingLaw;
+      const rawVote = pending?.kurultaiVotes?.[m.id];
+      const voteValue = typeof rawVote === 'string' ? rawVote : rawVote?.vote || rawVote?.choice;
+      const voteLabels = { for: 'For', against: 'Against', abstain: 'Abstained' };
+      const currentVote = voteLabels[String(voteValue || '').toLowerCase()] || 'Not voted';
+      tooltip.hidden = false;
+      tooltip.innerHTML = `
+        <span class="tip-name">${escapeHtml(m.name)}</span>
+        <span class="tip-lead"><span class="swatch" style="background:${escapeHtml(party?.color || '#737373')}"></span>${escapeHtml(party ? pick(party, 'name') : m.party_id)}</span>
+        ${ideo ? `<span class="tip-hint">${escapeHtml(ideo.icon || '◆')} ${escapeHtml(pick(ideo, 'name'))}</span>` : ''}
+        <span class="tip-hint vote-indicator vote-${String(voteValue || 'none').toLowerCase()}">
+  Current vote: ${escapeHtml(currentVote)}
+</span>
+        ${tg ? `<span class="tip-hint">${escapeHtml(tg)}</span>` : ''}
+      `;
+    } else {
+      tooltip.hidden = true;
+    }
+  });
+
+  card.addEventListener('pointermove', (e) => {
+    if (!tooltip || tooltip.hidden) return;
+    const rect = card.getBoundingClientRect();
+    const x = Math.min(rect.width - tooltip.offsetWidth - 10, e.clientX - rect.left + 14);
+    tooltip.style.left = `${Math.max(10, x)}px`;
+    tooltip.style.top = `${e.clientY - rect.top + 14}px`;
+  });
+
+  card.addEventListener('pointerleave', () => {
+    highlight(null);
+    if (tooltip) tooltip.hidden = true;
+  });
+}
+
+function renderKurultai() {
+  syncKurultaiAuthUI();
+  const card = $('kurultaiCard');
+  const hemiSvg = $('kurultaiHemicycle');
+  const list = $('kurultaiList');
+  const stats = $('kurultaiStats');
+  const emptyMsg = $('kurultaiEmptyMsg');
+  if (!card || !hemiSvg || !list || !state.lobbyRecord?.id) return;
+
+  bindKurultaiChartEvents(card);
+
+  // Cluster seats by party, then ideology, then name
+  const members = [...(state.kurultaiMembers || [])].sort((a, b) =>
+    String(a.party_id).localeCompare(String(b.party_id)) ||
+    String(a.ideology_id).localeCompare(String(b.ideology_id)) ||
+    String(a.name).localeCompare(String(b.name))
+  );
+  state.kurultaiMemberById = new Map(members.map((m) => [m.id, m]));
+
+  const totalSeats = members.length;
+  const majority = totalSeats > 0 ? Math.floor(totalSeats / 2) + 1 : 0;
 
   if (stats) {
     stats.innerHTML = totalSeats
@@ -2410,96 +3036,239 @@ function renderParliament() {
       : '';
   }
 
-  if (!totalSeats || !standings.length) {
-    if (hemiSvg) hemiSvg.innerHTML = '';
-    pieSvg.innerHTML = '';
+  if (!totalSeats) {
+    hemiSvg.innerHTML = '';
     list.innerHTML = '';
+    if (emptyMsg) emptyMsg.hidden = false;
     return;
   }
+  if (emptyMsg) emptyMsg.hidden = true;
 
-  // 1. Hemicycle SVG (single string pass)
-  if (hemiSvg) {
-    const { dots, dotR, cx, cy } = buildHemicycleDots(totalSeats);
-    const expanded = standings.flatMap((s) => Array(s.seats).fill(s));
-    const circles = dots
-      .map((pt, idx) => {
-        const s = expanded[idx];
-        if (!s) return '';
-        return `<circle class="hemicycle-seat" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${dotR.toFixed(1)}" fill="${escapeHtml(s.color)}" data-party-id="${escapeHtml(s.partyId)}" data-has-tip="1" />`;
-      })
-      .join('');
-
-    hemiSvg.innerHTML = `${circles}<text class="hemicycle-total" x="${cx}" y="${cy - 2}">${totalSeats}</text>`;
-  }
-
-  // 2. Pie Chart SVG (single string pass)
-  const cx = 160;
-  const cy = 160;
-  const r = 142;
-  const pop = 9;
-  let angle = -Math.PI / 2;
-
-  pieSvg.innerHTML = standings
-    .map((s) => {
-      const frac = s.seats / totalSeats;
-      const sweep = frac * Math.PI * 2;
-      const end = angle + sweep;
-      const mid = angle + sweep / 2;
-      const pid = escapeHtml(s.partyId);
-      const color = escapeHtml(s.color);
-      const label = `${escapeHtml(s.name)}: ${escapeHtml(t('seatsShare', { seats: s.seats, pct: s.pct }))}`;
-
-      let shapeHtml;
-      let styleAttr = '';
-      if (frac >= 0.9999) {
-        shapeHtml = `<circle class="pie-slice-shape" cx="${cx}" cy="${cy}" r="${r}" fill="${color}" />`;
-      } else {
-        const dx = (Math.cos(mid) * pop).toFixed(2);
-        const dy = (Math.sin(mid) * pop).toFixed(2);
-        styleAttr = ` style="--dx:${dx}px;--dy:${dy}px"`;
-        const x1 = (cx + r * Math.cos(angle)).toFixed(2);
-        const y1 = (cy + r * Math.sin(angle)).toFixed(2);
-        const x2 = (cx + r * Math.cos(end)).toFixed(2);
-        const y2 = (cy + r * Math.sin(end)).toFixed(2);
-        const large = sweep > Math.PI ? 1 : 0;
-        shapeHtml = `<path class="pie-slice-shape" d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${color}" />`;
-      }
-
-      let textHtml = '';
-      if (frac >= 0.06) {
-        const lr = frac >= 0.9999 ? 0 : r * 0.64;
-        const lx = (cx + lr * Math.cos(mid)).toFixed(1);
-        const ly = (cy + lr * Math.sin(mid)).toFixed(1);
-        textHtml = `<text class="pie-slice-label" x="${lx}" y="${ly}" fill="${getContrastInk(s.color)}">${Math.round(frac * 100)}%</text>`;
-      }
-
-      angle = end;
-      return `<g class="pie-slice" tabindex="0" role="button" aria-label="${label}" data-party-id="${pid}" data-has-tip="1"${styleAttr}>${shapeHtml}${textHtml}</g>`;
+  // Reuse Kengash hemicycle generator
+  const { dots, dotR, cx, cy } = buildHemicycleDots(totalSeats);
+  const circles = dots
+    .map((pt, idx) => {
+      const m = members[idx];
+      if (!m) return '';
+      const party = getParty(m.party_id);
+      return `<circle class="hemicycle-seat" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${dotR.toFixed(1)}" fill="${escapeHtml(party?.color || '#737373')}" data-party-id="${escapeHtml(m.party_id)}" data-member-id="${escapeHtml(m.id)}" />`;
     })
     .join('');
 
-  // 3. Party Breakdown List
+  hemiSvg.innerHTML = `${circles}<text class="hemicycle-total" x="${cx}" y="${cy - 2}">${totalSeats}</text>`;
+
+  // Party breakdown with player names + @telegram
+  const byParty = new Map();
+  members.forEach((m) => {
+    const party = getParty(m.party_id);
+    if (!byParty.has(m.party_id)) {
+      byParty.set(m.party_id, {
+        partyId: m.party_id,
+        name: party ? pick(party, 'name') : m.party_id,
+        shortName: party ? pick(party, 'shortName') : '',
+        color: party?.color || '#737373',
+        members: []
+      });
+    }
+    byParty.get(m.party_id).members.push(m);
+  });
+
+  const standings = [...byParty.values()].sort((a, b) => b.members.length - a.members.length);
   list.innerHTML = standings
-    .map(
-      (s) => `
-      <li class="parliament-row" tabindex="0" data-party-id="${escapeHtml(s.partyId)}">
-        <div class="parliament-row-head">
-          <span class="bar-name">
-            <span class="swatch" style="background:${escapeHtml(s.color)}"></span>
-            <span>${escapeHtml(s.name)}</span>
-            ${s.shortName ? `<span class="bar-short">${escapeHtml(s.shortName)}</span>` : ''}
-          </span>
-          <span class="parliament-row-seats">${s.seats} <small>(${s.pct}% · ${escapeHtml(t('regionsWonCount', { count: s.regions.length }))})</small></span>
-        </div>
-        <div class="bar-track">
-          <div class="bar-fill" style="width:${s.pct}%;background:${escapeHtml(s.color)}"></div>
-        </div>
-        <p class="parliament-row-regions">${escapeHtml(s.regions.join(', '))}</p>
-      </li>`
-    )
+    .map((s) => {
+      const pct = ((s.members.length / totalSeats) * 100).toFixed(1);
+      const roster = s.members
+        .map((m) => (m.telegram ? `${m.name} (@${normalizeTelegram(m.telegram)})` : m.name))
+        .join(', ');
+      return `
+        <li class="parliament-row" tabindex="0" data-party-id="${escapeHtml(s.partyId)}">
+          <div class="parliament-row-head">
+            <span class="bar-name">
+              <span class="swatch" style="background:${escapeHtml(s.color)}"></span>
+              <span>${escapeHtml(s.name)}</span>
+              ${s.shortName ? `<span class="bar-short">${escapeHtml(s.shortName)}</span>` : ''}
+            </span>
+            <span class="parliament-row-seats">${s.members.length} <small>(${pct}%)</small></span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${pct}%;background:${escapeHtml(s.color)}"></div>
+          </div>
+          <p class="parliament-row-regions">${escapeHtml(roster)}</p>
+        </li>`;
+    })
     .join('');
 }
 
+async function fetchKurultaiMembers() {
+  if (!state.lobbyRecord?.id) {
+    state.kurultaiMembers = [];
+    renderKurultai();
+    return;
+  }
+
+  const url = `${PB_URL}/api/kurultai/roster?lobbyId=${encodeURIComponent(state.lobbyRecord.id)}`;
+
+  try {
+    const res = await fetch(url);
+
+    if (!res.ok) {
+      console.error("Failed to load Kurultai roster:", res.status);
+      return;
+    }
+
+    const data = await res.json();
+
+    state.kurultaiMembers = data.members || [];
+
+    console.log("Kurultai members loaded:", state.kurultaiMembers.length);
+
+    renderKurultai();
+  } catch (error) {
+    console.error("Kurultai roster error:", error);
+  }
+}
+
+function startKurultaiSync() {
+  if (!state.lobbyRecord?.id) return;
+  const pb = getPocketBaseClient();
+  if (pb) {
+    pb.collection('kurultai_members')
+      .subscribe('*', (e) => {
+        if (e.record?.lobby === state.lobbyRecord?.id) {
+          fetchKurultaiMembers();
+        }
+      })
+      .then((unsub) => {
+        state.unsubscribeKurultai = unsub;
+      })
+      .catch(() => {});
+  }
+}
+
+function bindKurultaiAuthEvents() {
+  document.querySelectorAll('[data-member-view]').forEach((btn) => {
+    btn.addEventListener('click', () => setKurultaiMemberView(btn.dataset.memberView));
+  });
+  document.querySelectorAll('[data-kurultai-vote]').forEach((btn) => {
+    btn.addEventListener('click', () => submitKurultaiVote(btn.dataset.kurultaiVote));
+  });
+  if ($('kurultaiChooseRoomBtn')) {
+    $('kurultaiChooseRoomBtn').addEventListener('click', openRoomPickerModal);
+  }
+
+  document.querySelectorAll('[data-kurultai-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.kurultaiTab;
+      document.querySelectorAll('[data-kurultai-tab]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.kurultaiTab === tab);
+      });
+      if ($('kurultaiRegisterForm')) $('kurultaiRegisterForm').hidden = tab !== 'register';
+      if ($('kurultaiLoginForm')) $('kurultaiLoginForm').hidden = tab !== 'login';
+      showKurultaiFeedback('');
+    });
+  });
+
+  if ($('kurultaiRegisterForm')) {
+    $('kurultaiRegisterForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.lobbyRecord?.id) return;
+      const pb = getPocketBaseClient();
+      if (!pb) return;
+
+      const name = $('kurultaiRegName').value.trim();
+      const telegram = normalizeTelegram($('kurultaiRegTelegram').value);
+      const password = $('kurultaiRegPassword').value;
+      const party_id = $('kurultaiRegParty').value;
+      const ideology_id = $('kurultaiRegIdeology').value;
+      const username = buildKurultaiUsername(state.lobbySlug, name);
+
+      try {
+        await pb.collection('kurultai_members').create({
+          username,
+          password,
+          passwordConfirm: password,
+          name,
+          telegram,
+          party_id,
+          ideology_id,
+          lobby: state.lobbyRecord.id
+        });
+        await pb.collection('kurultai_members').authWithPassword(username, password);
+        showKurultaiFeedback(t('kurultaiRegisteredMsg'));
+        await fetchKurultaiMembers();
+      } catch (err) {
+        showKurultaiFeedback(err?.message || 'Registration failed.', true);
+      }
+    });
+  }
+
+  if ($('kurultaiLoginForm')) {
+    $('kurultaiLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.lobbyRecord?.id) return;
+      const pb = getPocketBaseClient();
+      if (!pb) return;
+
+      const name = $('kurultaiLoginName').value.trim();
+      const password = $('kurultaiLoginPassword').value;
+      const username = buildKurultaiUsername(state.lobbySlug, name);
+
+      try {
+        await pb.collection('kurultai_members').authWithPassword(username, password);
+        showKurultaiFeedback('');
+        syncKurultaiAuthUI();
+      } catch (err) {
+        showKurultaiFeedback(err?.message || 'Invalid name or password.', true);
+      }
+    });
+  }
+
+  if ($('kurultaiUpdateForm')) {
+    $('kurultaiUpdateForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const member = getCurrentKurultaiMember();
+      const pb = getPocketBaseClient();
+      if (!member || !pb) return;
+
+      try {
+        await pb.collection('kurultai_members').update(member.id, {
+          party_id: $('kurultaiUpdateParty').value,
+          ideology_id: $('kurultaiUpdateIdeology').value,
+          telegram: normalizeTelegram($('kurultaiUpdateTelegram').value)
+        });
+        showKurultaiFeedback(t('kurultaiSavedMsg'));
+        await fetchKurultaiMembers();
+      } catch (err) {
+        showKurultaiFeedback(err?.message || 'Update failed.', true);
+      }
+    });
+  }
+
+  if ($('kurultaiLogoutBtn')) {
+    $('kurultaiLogoutBtn').addEventListener('click', () => {
+      getPocketBaseClient()?.authStore.clear();
+      showKurultaiFeedback('');
+      syncKurultaiAuthUI();
+    });
+  }
+
+  if ($('kurultaiDeleteSeatBtn')) {
+    $('kurultaiDeleteSeatBtn').addEventListener('click', async () => {
+      const member = getCurrentKurultaiMember();
+      const pb = getPocketBaseClient();
+      if (!member || !pb || !window.confirm(t('kurultaiResignConfirm'))) return;
+
+      try {
+        await pb.collection('kurultai_members').delete(member.id);
+        pb.authStore.clear();
+        showKurultaiFeedback('');
+        await fetchKurultaiMembers();
+      } catch (err) {
+        showKurultaiFeedback(err?.message || 'Could not remove seat.', true);
+      }
+    });
+  }
+}
 
 
 /* ---------------- INTERACTIVE MAP ---------------- */
@@ -3031,7 +3800,13 @@ function renderParties() {
       .map((id) => getIdeology(id))
       .filter(Boolean);
 
-    const ideologyHtml = ideologyObjs.length
+    // Static party label: always stays beside the party abbreviation.
+    const ideologyHtml = ideology
+      ? `<span class="ideology-tag">${escapeHtml(ideology)}</span>`
+      : '';
+
+    // Dynamic individual ideologies: shown separately above the voter-base section.
+    const individualIdeologiesHtml = ideologyObjs.length
       ? `<div class="ig-ideology-pills">
            ${ideologyObjs
         .map(
@@ -3043,9 +3818,7 @@ function renderParties() {
         )
         .join('')}
          </div>`
-      : ideology
-        ? `<span class="ideology-tag">${escapeHtml(ideology)}</span>`
-        : '';
+      : '';
     const stronghold = pick(p, 'stronghold');
     const strongholdText =
       led.length > 0
@@ -3100,6 +3873,7 @@ function renderParties() {
         <h3 class="party-name">${escapeHtml(pick(p, 'name'))}</h3>
         <p class="party-leader"><span class="label">${escapeHtml(t('leader'))}</span>${escapeHtml(pick(p, 'leader') || '—')}</p>
         <p class="party-desc">${escapeHtml(pick(p, 'description') || '')}</p>
+        ${individualIdeologiesHtml}
         ${voterBaseHtml}
         ${enactedLawsHtml}
         <div class="party-foot">${strongholdText}</div>
@@ -3367,7 +4141,7 @@ function startLiveRoomSync() {
         }
       }
     } catch (_) { }
-  }, 5000);
+  }, 1000);
 }
 
 async function loadInitialOrRoomData() {
@@ -3509,6 +4283,10 @@ async function init() {
 
     initLanguageSwitch();
     startLiveRoomSync();
+    bindKurultaiAuthEvents();
+await fetchKurultaiMembers();
+startKurultaiSync();
+
 
 
     const pieEl = $('popAlignmentPie');

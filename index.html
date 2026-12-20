@@ -64,6 +64,7 @@
   <nav class="site-nav" aria-label="Sections">
     <div class="container nav-inner">
       <ul class="nav-links">
+        <li><a href="#kurultai" data-i18n="navKurultai">Kurultai</a></li>
         <li><a href="#parliament" data-i18n="navParliament">Parliament</a></li>
         <li><a href="#parties" data-i18n="navParties">Parties</a></li>
         <li><a href="#populationTab" data-i18n="navPopulation">Population</a></li>
@@ -100,6 +101,183 @@
   </noscript>
 
   <main>
+        <!-- ============ KURULTAI (HOUSE OF REPRESENTATIVES) ============ -->
+    <section class="section container" id="kurultai" aria-labelledby="kurultaiHeading">
+      <header class="section-head">
+        <div>
+          <p class="kicker" data-i18n="kurultaiEyebrow">House of Representatives</p>
+          <h2 class="section-title" id="kurultaiHeading" data-i18n="kurultaiHeading">Kurultai</h2>
+          <p class="section-dek" data-i18n="kurultaiSubtitle">
+            Registered room players and their seats in the Kurultai.
+          </p>
+        </div>
+        <div class="parliament-stats" id="kurultaiStats"></div>
+      </header>
+
+      <!-- Shown only when viewing default data.json (no ?lobby= room) -->
+      <div id="kurultaiRoomRequired" class="kurultai-notice" hidden>
+        <p data-i18n="kurultaiRoomOnlyNotice">
+          Select an active room session to register your seat and view the Kurultai.
+        </p>
+        <button type="button" class="btn btn--ink btn--sm" id="kurultaiChooseRoomBtn" data-i18n="chooseRoom">
+          Choose Room
+        </button>
+      </div>
+
+      <div id="kurultaiContent" class="kurultai-layout">
+        <!-- Left/Top: Kengash-style Seat Semicircle + Party Breakdown -->
+        <div class="parliament-card" id="kurultaiCard">
+          <div class="parliament-grid kurultai-chamber-grid">
+            <div class="hemicycle-stage kurultai-hemicycle-stage">
+              <svg id="kurultaiHemicycle" class="parliament-hemicycle" viewBox="0 0 420 226" role="img"
+                aria-label="Kurultai hemicycle seat diagram"></svg>
+              <p id="kurultaiEmptyMsg" class="kurultai-empty" data-i18n="kurultaiEmpty" hidden>
+                No representatives have registered in this room yet.
+              </p>
+            </div>
+
+            <ul class="parliament-list" id="kurultaiList"></ul>
+          </div>
+
+          <div class="map-tooltip" id="kurultaiTooltip" role="tooltip" hidden></div>
+        </div>
+
+        <!-- Right/Bottom: Registration / Login / My Seat Panel -->
+        <aside class="kurultai-auth-card" id="kurultaiAuthCard">
+          <!-- Logged-in view -->
+          <div id="kurultaiMemberPanel" hidden>
+            <div class="kurultai-member-head">
+              <div>
+                <p class="eyebrow" data-i18n="kurultaiYourSeat">Your Seat</p>
+                <h3 class="kurultai-member-name" id="kurultaiMemberName"></h3>
+                <p class="kurultai-member-tg" id="kurultaiMemberTg"></p>
+              </div>
+              <button type="button" id="kurultaiLogoutBtn" class="btn-secondary" data-i18n="kurultaiLogout">
+                Log out
+              </button>
+            </div>
+
+            <div class="kurultai-member-tabs" role="tablist" aria-label="Member panel">
+              <button type="button" class="kurultai-member-tab is-active" data-member-view="seat" aria-selected="true">My Seat</button>
+              <button type="button" class="kurultai-member-tab" data-member-view="voting" aria-selected="false">Voting</button>
+            </div>
+
+            <div id="kurultaiSeatView">
+            <form id="kurultaiUpdateForm" class="kurultai-form">
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiPartyLabel">Party</span>
+                <select id="kurultaiUpdateParty" required></select>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiIdeologyLabel">Ideology</span>
+                <select id="kurultaiUpdateIdeology" required></select>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiTelegramLabel">Telegram Username</span>
+                <input type="text" id="kurultaiUpdateTelegram" placeholder="@username" autocomplete="off" required>
+              </label>
+
+              <div class="kurultai-form-actions">
+                <button type="submit" class="btn btn--ink btn--sm" data-i18n="kurultaiSaveChanges">
+                  Save Changes
+                </button>
+                <button type="button" id="kurultaiDeleteSeatBtn" class="btn-secondary kurultai-danger-btn"
+                  data-i18n="kurultaiResignSeat">
+                  Resign Seat
+                </button>
+              </div>
+            </form>
+            </div>
+
+            <section id="kurultaiVotingView" class="kurultai-voting-view" hidden aria-live="polite">
+              <div id="kurultaiVoteInactive" class="kurultai-vote-inactive">
+                <p class="eyebrow">Kurultai ballot</p>
+                <h3>No active vote</h3>
+                <p>There is no proposal currently open for voting.</p>
+              </div>
+              <div id="kurultaiVoteActive" hidden>
+                <p class="eyebrow">Active proposal</p>
+                <h3 id="kurultaiVoteTitle" class="kurultai-vote-title"></h3>
+                <p id="kurultaiVoteDescription" class="kurultai-vote-description"></p>
+                <div class="kurultai-vote-meta">
+                  <span id="kurultaiVoteStage">Kurultai stage</span>
+                  <span id="kurultaiVoteStatus">Voting open</span>
+                </div>
+                <div id="kurultaiVoteChoices" class="kurultai-vote-choices">
+                  <button type="button" class="kurultai-vote-choice" data-kurultai-vote="for">For</button>
+                  <button type="button" class="kurultai-vote-choice" data-kurultai-vote="against">Against</button>
+                  <button type="button" class="kurultai-vote-choice" data-kurultai-vote="abstain">Abstain</button>
+                </div>
+                <p id="kurultaiCurrentBallot" class="kurultai-current-ballot">You have not voted yet.</p>
+                <p id="kurultaiVoteFeedback" class="kurultai-feedback" role="status" hidden></p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Logged-out view (Register / Login tabs) -->
+          <div id="kurultaiGuestPanel">
+            <div class="clout-scope-switch kurultai-auth-tabs" role="tablist">
+              <button type="button" class="clout-scope-btn is-active" data-kurultai-tab="register"
+                data-i18n="kurultaiRegisterTab">Register</button>
+              <button type="button" class="clout-scope-btn" data-kurultai-tab="login"
+                data-i18n="kurultaiLoginTab">Log in</button>
+            </div>
+
+            <form id="kurultaiRegisterForm" class="kurultai-form">
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiNameLabel">Name</span>
+                <input type="text" id="kurultaiRegName" maxlength="60" required>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiTelegramLabel">Telegram Username</span>
+                <input type="text" id="kurultaiRegTelegram" placeholder="@username" maxlength="33" autocomplete="off" required>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiPasswordLabel">Password</span>
+                <input type="password" id="kurultaiRegPassword" minlength="8" autocomplete="new-password" required>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiPartyLabel">Party</span>
+                <select id="kurultaiRegParty" required></select>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiIdeologyLabel">Ideology</span>
+                <select id="kurultaiRegIdeology" required></select>
+              </label>
+
+              <button type="submit" class="btn btn--ink btn--block" data-i18n="kurultaiRegisterBtn">
+                Take Seat in Kurultai
+              </button>
+            </form>
+
+            <form id="kurultaiLoginForm" class="kurultai-form" hidden>
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiNameLabel">Name</span>
+                <input type="text" id="kurultaiLoginName" required>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiPasswordLabel">Password</span>
+                <input type="password" id="kurultaiLoginPassword" autocomplete="current-password" required>
+              </label>
+
+              <button type="submit" class="btn btn--ink btn--block" data-i18n="kurultaiLoginBtn">
+                Log in
+              </button>
+            </form>
+          </div>
+
+          <p id="kurultaiFeedback" class="kurultai-feedback" role="status" hidden></p>
+        </aside>
+      </div>
+    </section>
+
     <!-- ============ PARLIAMENT ============ -->
     <section class="section container" id="parliament" aria-labelledby="parliamentHeading">
       <header class="section-head">
@@ -113,6 +291,13 @@
       </header>
 
       <div class="parliament-card" id="parliamentCard">
+        <div class="parliament-mode-bar">
+          <div class="parliament-mode-toggle" id="parliamentModeToggle" role="group" aria-label="Parliament display mode">
+            <button type="button" class="is-active" data-parliament-mode="composition">Party composition</button>
+            <button type="button" data-parliament-mode="vote" disabled>Anticipatory Kengash</button>
+          </div>
+          <div class="parliament-vote-summary" id="parliamentVoteSummary" hidden></div>
+        </div>
         <div class="parliament-grid">
           <div class="parliament-charts">
             <div class="hemicycle-stage">
@@ -303,17 +488,7 @@
 
         <div id="lawsGrid" class="v3-laws-slots-grid"></div>
 
-        <header class="section-head laws-sub-head">
-          <div>
-            <p class="kicker" data-i18n="popularStancesEyebrow">Grassroots Attitudes</p>
-            <h3 class="section-title" data-i18n="popularStancesHeading">Popular Stances</h3>
-            <p class="section-dek" data-i18n="popularStancesSubtitle">
-              Prevailing public and factional attitudes that cannot be enacted manually by decree.
-            </p>
-          </div>
-        </header>
 
-        <div id="popularStancesGrid" class="laws-grid"></div>
       </div>
     </section>
 
