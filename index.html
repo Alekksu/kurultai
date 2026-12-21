@@ -25,17 +25,17 @@
 
   <!-- Relative paths only, so the site works inside a GitHub Pages subfolder. -->
   <script>
-    if (localStorage.getItem('siteTheme') === 'dark') {
-      document.documentElement.dataset.theme = 'dark';
-    }
+    // Dark mode is the default on first visit; an explicit saved choice is respected.
+    const savedTheme = localStorage.getItem('siteTheme');
+    document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
   </script>
   <link rel="stylesheet" href="./styles.css">
   <script src="https://cdn.jsdelivr.net/npm/pocketbase@0.21.5/dist/pocketbase.umd.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 
-<body>
-  <a class="skip-link" href="#map">Skip to content</a>
+<body data-page="parliament-voting">
+  <a class="skip-link" href="#kurultai">Skip to content</a>
 
 
   <!-- ============ MASTHEAD ============ -->
@@ -63,15 +63,9 @@
 
   <nav class="site-nav" aria-label="Sections">
     <div class="container nav-inner">
-      <ul class="nav-links">
-        <li><a href="#kurultai" data-i18n="navKurultai">Kurultai</a></li>
-        <li><a href="#parliament" data-i18n="navParliament">Parliament</a></li>
-        <li><a href="#parties" data-i18n="navParties">Parties</a></li>
-        <li><a href="#populationTab" data-i18n="navPopulation">Population</a></li>
-        <li><a href="#lawsTab" data-i18n="navLaws">Laws</a></li>
-        <li><a href="#map" data-i18n="navMap">Map</a></li>
-        <li><a href="#news" data-i18n="navNews">News</a></li>
-        <li><a href="#comments" data-i18n="navComments">Comments</a></li>
+      <ul class="nav-links" aria-label="Website pages">
+        <li><a href="./index.html" data-page-link="parliament-voting" data-i18n="navParliamentVoting">Parliament and Voting</a></li>
+        <li><a href="./general.html" data-page-link="general-information" data-i18n="navGeneralInformation">General Information</a></li>
       </ul>
       <div class="nav-actions">
         <button type="button" id="chooseRoomBtn" class="btn btn--ink btn--room" title="Choose a room session">
@@ -86,6 +80,15 @@
           Telegram
         </a>
       </div>
+    </div>
+  </nav>
+  <nav class="section-nav" aria-label="Quick section navigation">
+    <div class="container section-nav-inner">
+      <ul class="section-nav-links">
+        <li><a href="#kurultai">Kurultai</a></li>
+        <li><a href="#parliament">Kengash</a></li>
+        <li><a href="#lawsTab">Current Laws</a></li>
+      </ul>
     </div>
   </nav>
 
@@ -124,6 +127,78 @@
         </button>
       </div>
 
+      <section id="kurultaiLegislativePanel" class="kurultai-legislative-panel" aria-label="Current legislative proposal">
+            <section id="kurultaiVotingView" class="kurultai-voting-view" aria-live="polite">
+              <div id="kurultaiVoteInactive" class="kurultai-vote-inactive">
+                <div>
+                  <p class="kurultai-vote-eyebrow">Legislative agenda</p>
+                  <h3>No active proposal</h3>
+                  <p>There is no law currently submitted for a vote.</p>
+                </div>
+                <span class="kurultai-vote-status is-closed">No active vote</span>
+              </div>
+              <div id="kurultaiVoteActive" class="kurultai-vote-active" hidden>
+                <div class="kurultai-dossier-top">
+                  <div class="kurultai-dossier-proposal">
+                    <div class="kurultai-dossier-icon" aria-hidden="true">⚖</div>
+                    <div class="kurultai-dossier-main">
+                      <span class="kurultai-dossier-kicker">ACTIVE PROPOSAL</span>
+                      <p id="kurultaiVoteCategory" class="kurultai-dossier-category"></p>
+                      <h3 id="kurultaiVoteTitle" class="kurultai-dossier-title"></h3>
+                      <div class="kurultai-dossier-proposer">
+                        <span>PROPOSED BY</span>
+                        <strong id="kurultaiVoteProposer">—</strong>
+                        <em id="kurultaiVoteProposingParty" hidden></em>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="kurultai-dossier-current">
+                    <span class="kurultai-dossier-label">CURRENT LAW</span>
+                    <strong id="kurultaiCurrentLawName">—</strong>
+                    <p id="kurultaiCurrentLawDescription"></p>
+                  </div>
+                  <span id="kurultaiVoteStatus" class="kurultai-vote-status">VOTING OPEN</span>
+                </div>
+
+                <p id="kurultaiVoteDescription" class="kurultai-dossier-description"></p>
+
+                <div class="kurultai-dossier-ideologies">
+                  <section class="kurultai-dossier-ideology-group is-against">
+                    <h4>POWERFUL IDEOLOGIES OPPOSING</h4>
+                    <div id="kurultaiForecastOpposeIdeologies" class="kurultai-dossier-ideology-list"></div>
+                  </section>
+                  <section class="kurultai-dossier-ideology-group is-for">
+                    <h4>POWERFUL IDEOLOGIES SUPPORTING</h4>
+                    <div id="kurultaiForecastSupportIdeologies" class="kurultai-dossier-ideology-list"></div>
+                  </section>
+                </div>
+
+                <div id="kurultaiKengashForecast" class="kurultai-dossier-prediction" aria-live="polite">
+                  <span class="kurultai-prediction-label">PREDICTED KENGASH RESULT</span>
+                  <strong id="kurultaiForecastVerdict">CALCULATING…</strong>
+                  <span id="kurultaiForecastDetail" class="kurultai-prediction-detail"></span>
+                </div>
+                <p id="kurultaiForecastWarning" class="kurultai-forecast-warning" hidden></p>
+
+                <div id="kurultaiVoteReactions" class="kurultai-dossier-reactions"></div>
+
+                <div class="kurultai-dossier-voting">
+                  <div class="kurultai-dossier-stage">
+                    <span>LEGISLATIVE STAGE</span>
+                    <strong id="kurultaiVoteStage">KURULTAI STAGE</strong>
+                  </div>
+                  <div id="kurultaiVoteChoices" class="kurultai-vote-choices">
+                    <button type="button" class="kurultai-vote-choice" data-kurultai-vote="for">FOR</button>
+                    <button type="button" class="kurultai-vote-choice" data-kurultai-vote="against">AGAINST</button>
+                    <button type="button" class="kurultai-vote-choice" data-kurultai-vote="abstain">ABSTAIN</button>
+                  </div>
+                </div>
+                <p id="kurultaiCurrentBallot" class="kurultai-current-ballot">You have not voted yet.</p>
+                <p id="kurultaiVoteFeedback" class="kurultai-feedback" role="status" hidden></p>
+              </div>
+            </section>
+      </section>
+
       <div id="kurultaiContent" class="kurultai-layout">
         <!-- Left/Top: Kengash-style Seat Semicircle + Party Breakdown -->
         <div class="parliament-card" id="kurultaiCard">
@@ -157,11 +232,6 @@
               </button>
             </div>
 
-            <div class="kurultai-member-tabs" role="tablist" aria-label="Member panel">
-              <button type="button" class="kurultai-member-tab is-active" data-member-view="seat" aria-selected="true">My Seat</button>
-              <button type="button" class="kurultai-member-tab" data-member-view="voting" aria-selected="false">Voting</button>
-            </div>
-
             <div id="kurultaiSeatView">
             <form id="kurultaiUpdateForm" class="kurultai-form">
               <label class="kurultai-field">
@@ -191,29 +261,7 @@
             </form>
             </div>
 
-            <section id="kurultaiVotingView" class="kurultai-voting-view" hidden aria-live="polite">
-              <div id="kurultaiVoteInactive" class="kurultai-vote-inactive">
-                <p class="eyebrow">Kurultai ballot</p>
-                <h3>No active vote</h3>
-                <p>There is no proposal currently open for voting.</p>
-              </div>
-              <div id="kurultaiVoteActive" hidden>
-                <p class="eyebrow">Active proposal</p>
-                <h3 id="kurultaiVoteTitle" class="kurultai-vote-title"></h3>
-                <p id="kurultaiVoteDescription" class="kurultai-vote-description"></p>
-                <div class="kurultai-vote-meta">
-                  <span id="kurultaiVoteStage">Kurultai stage</span>
-                  <span id="kurultaiVoteStatus">Voting open</span>
-                </div>
-                <div id="kurultaiVoteChoices" class="kurultai-vote-choices">
-                  <button type="button" class="kurultai-vote-choice" data-kurultai-vote="for">For</button>
-                  <button type="button" class="kurultai-vote-choice" data-kurultai-vote="against">Against</button>
-                  <button type="button" class="kurultai-vote-choice" data-kurultai-vote="abstain">Abstain</button>
-                </div>
-                <p id="kurultaiCurrentBallot" class="kurultai-current-ballot">You have not voted yet.</p>
-                <p id="kurultaiVoteFeedback" class="kurultai-feedback" role="status" hidden></p>
-              </div>
-            </section>
+
           </div>
 
           <!-- Logged-out view (Register / Login tabs) -->
@@ -276,6 +324,26 @@
           <p id="kurultaiFeedback" class="kurultai-feedback" role="status" hidden></p>
         </aside>
       </div>
+
+      <section class="kurultai-ratings-card" id="kurultaiRatingsSection" aria-labelledby="kurultaiRatingsHeading">
+        <header class="kurultai-ratings-head">
+          <div>
+            <p class="kicker">Player assessments</p>
+            <h3 class="kurultai-ratings-title" id="kurultaiRatingsHeading">Player Ratings</h3>
+            <p class="section-dek">Independent assessments submitted by room administrators.</p>
+          </div>
+          <div class="kurultai-ratings-controls">
+            <label for="kurultaiRatingsMode">Display</label>
+            <select id="kurultaiRatingsMode">
+              <option value="average">Average rating</option>
+              <option value="all">All administrators</option>
+            </select>
+          </div>
+        </header>
+        <div id="kurultaiRatingsList" class="kurultai-ratings-list">
+          <p class="muted">Ratings will appear when administrators submit them.</p>
+        </div>
+      </section>
     </section>
 
     <!-- ============ PARLIAMENT ============ -->

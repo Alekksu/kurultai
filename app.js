@@ -21,7 +21,31 @@ state.lobbyRecord = null;
 state.unsubscribeLobby = null;
 state.kurultaiMembers = [];
 state.kurultaiMemberById = new Map();
+state.kurultaiRatings = [];
+state.kurultaiRatingsAdminFilter = '';
 state.unsubscribeKurultai = null;
+
+function initPageNavigation() {
+  const currentPage = document.body?.dataset.page || 'parliament-voting';
+  const pageLinks = document.querySelectorAll('[data-page-link]');
+
+  pageLinks.forEach((link) => {
+    const targetPage = link.dataset.pageLink;
+    const targetFile = targetPage === 'general-information' ? './general.html' : './index.html';
+    const targetUrl = new URL(targetFile, window.location.href);
+
+    // Keep the current room/session and any other URL parameters when switching pages.
+    targetUrl.search = window.location.search;
+    link.href = `${targetUrl.pathname}${targetUrl.search}`;
+    link.classList.toggle('is-active', targetPage === currentPage);
+
+    if (targetPage === currentPage) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
 
 
 
@@ -54,7 +78,7 @@ function initLanguageSwitch() {
   syncButtons();
 }
 
-state.theme = localStorage.getItem('siteTheme') || 'light';
+state.theme = localStorage.getItem('siteTheme') || 'dark';
 
 function applyTheme(theme) {
   state.theme = theme === 'dark' ? 'dark' : 'light';
@@ -283,6 +307,8 @@ const UI_STRINGS = {
     stronglyOppose: 'Strongly Oppose',
     heldByGroups: 'Held by Interest Groups',
     navParliament: 'Parliament',
+    navParliamentVoting: 'Parliament and Voting',
+    navGeneralInformation: 'General Information',
     parliamentEyebrow: 'Legislature',
     parliamentHeading: 'Parliament composition',
     parliamentSubtitle: 'Each region awards its voting power to its leading party.',
@@ -454,6 +480,8 @@ const UI_STRINGS = {
     stronglyOppose: 'Решительно против',
     heldByGroups: 'Придерживаются группы интересов',
     navParliament: 'Парламент',
+    navParliamentVoting: 'Парламент и голосование',
+    navGeneralInformation: 'Общая информация',
     parliamentEyebrow: 'Законодательный орган',
     parliamentHeading: 'Состав парламента',
     parliamentSubtitle: 'Каждый уезд отдаёт свои голоса лидирующей в нём партии.',
@@ -625,6 +653,8 @@ const UI_STRINGS = {
     stronglyOppose: 'Qat’iy qarşi çiqadi',
     heldByGroups: 'Uşbu mafkuraga ega manfaat guruhlari',
     navParliament: 'Parlament',
+    navParliamentVoting: 'Parlament va ovoz berish',
+    navGeneralInformation: 'Umumiy ma’lumot',
     parliamentEyebrow: 'Qonun çiqaruvçi organ',
     parliamentHeading: 'Parlament tarkibi',
     parliamentSubtitle: 'Har bir uyezd öz ovozlarini özi hududida yetakçilik qilayotgan partiyaga beradi.',
@@ -2839,27 +2869,114 @@ function syncKurultaiAuthUI() {
     if ($('kurultaiUpdateParty')) $('kurultaiUpdateParty').value = member.party_id || '';
     if ($('kurultaiUpdateIdeology')) $('kurultaiUpdateIdeology').value = member.ideology_id || '';
     if ($('kurultaiUpdateTelegram')) $('kurultaiUpdateTelegram').value = member.telegram ? `@${normalizeTelegram(member.telegram)}` : '';
-    renderKurultaiVoting();
   } else {
     if (guestPanel) guestPanel.hidden = false;
     if (memberPanel) memberPanel.hidden = true;
   }
 }
 
-function setKurultaiMemberView(view) {
-  const isVoting = view === 'voting';
-  const seat = $('kurultaiSeatView');
-  const voting = $('kurultaiVotingView');
-  if (seat) seat.hidden = isVoting;
-  if (voting) voting.hidden = !isVoting;
-  document.querySelectorAll('[data-member-view]').forEach((btn) => {
-    const active = btn.dataset.memberView === view;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-selected', String(active));
-  });
-  if (isVoting) renderKurultaiVoting();
+function getKurultaiVoteValue(rawVote) {
+  const value = typeof rawVote === 'string' ? rawVote : rawVote?.vote || rawVote?.choice;
+  const normalized = String(value || '').toLowerCase();
+  return ['for', 'against', 'abstain'].includes(normalized) ? normalized : '';
 }
 
+function renderKurultaiKengashForecast(pending) {
+  const { totalSeats, majority, standings } = getParliamentData();
+  const supportEl = $('kurultaiForecastSupportIdeologies');
+  const opposeEl = $('kurultaiForecastOpposeIdeologies');
+  const verdictEl = $('kurultaiForecastVerdict');
+  const detailEl = $('kurultaiForecastDetail');
+  const warningEl = $('kurultaiForecastWarning');
+
+  if (!totalSeats || !standings.length) {
+    if (verdictEl) verdictEl.textContent = 'PROJECTION UNAVAILABLE';
+    if (detailEl) detailEl.textContent = 'Kengash seat distribution is unavailable.';
+    if (warningEl) {
+      warningEl.hidden = false;
+      warningEl.textContent = 'The current scenario does not contain enough parliamentary seat data to estimate the result.';
+    }
+    if (supportEl) supportEl.innerHTML = '<span class="kurultai-dossier-ideology-empty">No Kengash ideology data.</span>';
+    if (opposeEl) opposeEl.innerHTML = '<span class="kurultai-dossier-ideology-empty">No Kengash ideology data.</span>';
+    return;
+  }
+
+  const projection = calculateAnticipatoryKengash(standings, pending);
+  const totals = projection.totalVotes;
+  const pct = (value) => totalSeats ? (value / totalSeats * 100) : 0;
+  const forPct = pct(totals.for);
+  const againstPct = pct(totals.against);
+  const abstainPct = pct(totals.abstain);
+  const likelyToPass = totals.for >= majority;
+  const leadingSide = forPct >= againstPct ? 'FOR' : 'AGAINST';
+  const leadingPct = Math.max(forPct, againstPct);
+
+  if (verdictEl) {
+    verdictEl.textContent = `${leadingPct.toFixed(1)}% ${leadingSide} · ${likelyToPass ? 'LIKELY TO PASS' : 'LIKELY TO FAIL'}`;
+    verdictEl.className = `kurultai-dossier-prediction-result ${likelyToPass ? 'is-pass' : 'is-fail'}`;
+  }
+  if (detailEl) {
+    detailEl.textContent = `${totals.for} FOR · ${totals.against} AGAINST · ${totals.abstain} ABSTAIN  |  ${majority} votes required`;
+  }
+  if (warningEl) {
+    warningEl.hidden = likelyToPass;
+    warningEl.textContent = `WARNING: This proposal is currently projected to receive ${totals.for} votes in favour. It needs ${majority} votes to pass Kengash. The forecast may change as Kurultai members vote.`;
+  }
+
+  // Show ideology names, their stance on the proposed option, and the share
+  // of Kengash seats represented by parties carrying that ideology.
+  const ideologyReach = new Map();
+  projection.parties.forEach((party) => {
+    (party.ideologyInfluences || []).forEach((influence) => {
+      if (!influence || !influence.id || !influence.name || !influence.score) return;
+      if (!ideologyReach.has(influence.id)) {
+        ideologyReach.set(influence.id, {
+          id: influence.id,
+          name: influence.name,
+          score: influence.score,
+          seats: 0
+        });
+      }
+      const item = ideologyReach.get(influence.id);
+      // Each ideology is counted once per party, weighted by that party's seats.
+      if (item._countedParties?.has(party.partyId)) return;
+      item._countedParties ||= new Set();
+      item._countedParties.add(party.partyId);
+      item.seats += Number(party.seats) || 0;
+      if (Math.abs(influence.score) > Math.abs(item.score)) item.score = influence.score;
+    });
+  });
+
+  const supportItems = [...ideologyReach.values()]
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.seats - a.seats || b.score - a.score || a.name.localeCompare(b.name))
+    .slice(0, 4);
+  const opposeItems = [...ideologyReach.values()]
+    .filter((item) => item.score < 0)
+    .sort((a, b) => b.seats - a.seats || a.score - b.score || a.name.localeCompare(b.name))
+    .slice(0, 4);
+
+  const stanceText = (score) => Math.abs(score) >= 2
+    ? (score > 0 ? 'Strongly Endorses' : 'Strongly Opposes')
+    : (score > 0 ? 'Endorses' : 'Opposes');
+
+  const renderItems = (items) => items.length
+    ? items.map((item) => {
+        const share = (item.seats / totalSeats * 100).toFixed(1);
+        const fullIdeologyName = escapeHtml(item.name);
+        return `<button type="button" class="kurultai-dossier-ideology-item"
+          data-ideology-id="${escapeHtml(item.id)}"
+          aria-label="${fullIdeologyName}: ${stanceText(item.score)}, represented in ${share}% of Kengash">
+          <span class="kurultai-dossier-ideology-name">${fullIdeologyName}</span>
+          <span class="kurultai-dossier-ideology-stance">${stanceText(item.score)}</span>
+          <strong class="kurultai-dossier-ideology-share">${share}% <small>OF KENGASH</small></strong>
+        </button>`;
+      }).join('')
+    : '<span class="kurultai-dossier-ideology-empty">No strong ideological position recorded.</span>';
+
+  if (supportEl) supportEl.innerHTML = renderItems(supportItems);
+  if (opposeEl) opposeEl.innerHTML = renderItems(opposeItems);
+}
 function renderKurultaiVoting() {
   const pending = state.data?.pendingLaw;
   const active = Boolean(pending && pending.catId && pending.targetOptId);
@@ -2881,17 +2998,53 @@ function renderKurultaiVoting() {
     passed: 'Passed',
     declined: 'Declined'
   };
-  const isOpen = pending.status === 'kurultai_open' && pending.stage !== 'kengash';
+  const isOpen = ['kurultai_open', 'kurultai_voting'].includes(pending.status) && pending.stage !== 'kengash';
   const member = getCurrentKurultaiMember();
   const myVote = member ? pending.kurultaiVotes?.[member.id] : null;
 
-  if ($('kurultaiVoteTitle')) $('kurultaiVoteTitle').textContent = `${categoryName}: ${optionName}`;
+  if ($('kurultaiVoteCategory')) $('kurultaiVoteCategory').textContent = categoryName;
+  if ($('kurultaiVoteTitle')) $('kurultaiVoteTitle').textContent = optionName;
+  if ($('kurultaiVoteIcon')) $('kurultaiVoteIcon').textContent = option?.icon || category?.icon || '⚖';
+  const proposerParty = (state.data?.parties || []).find((party) => party.id === pending.proposingPartyId);
+  if ($('kurultaiVoteProposer')) $('kurultaiVoteProposer').textContent = pending.proposedBy || 'Not specified';
+  if ($('kurultaiVoteProposingParty')) {
+    const partyNode = $('kurultaiVoteProposingParty');
+    partyNode.hidden = !proposerParty;
+    const fullPartyName = proposerParty ? (pick(proposerParty, 'name') || pick(proposerParty, 'shortName')) : '';
+    partyNode.textContent = proposerParty ? (pick(proposerParty, 'shortName') || fullPartyName) : '';
+    partyNode.title = fullPartyName;
+    partyNode.setAttribute('aria-label', fullPartyName ? `Proposing party: ${fullPartyName}` : 'No proposing party');
+    partyNode.dataset.tooltip = fullPartyName;
+    partyNode.tabIndex = proposerParty ? 0 : -1;
+    partyNode.style.setProperty('--proposer-party-color', proposerParty?.color || '#D4AF6A');
+  }
   if ($('kurultaiVoteDescription')) {
     const desc = option ? pick(option, 'desc') : '';
     $('kurultaiVoteDescription').textContent = typeof desc === 'string' && desc ? desc : 'Review the proposal and cast your ballot.';
   }
+  const currentLawId = getActiveLawId(pending.catId);
+  const currentLawOption = category?.options?.[currentLawId];
+  if ($('kurultaiCurrentLawName')) {
+    $('kurultaiCurrentLawName').textContent = currentLawId
+      ? getLawOptionLabel(pending.catId, currentLawId)
+      : 'No current law recorded';
+  }
+  if ($('kurultaiCurrentLawDescription')) {
+    const currentDescription = currentLawOption ? pick(currentLawOption, 'desc') : '';
+    $('kurultaiCurrentLawDescription').textContent = typeof currentDescription === 'string' && currentDescription
+      ? currentDescription
+      : 'The currently enacted option in this law category.';
+  }
+  renderKurultaiKengashForecast(pending);
+  if ($('kurultaiVoteReactions')) {
+    $('kurultaiVoteReactions').innerHTML = renderReactionChipsHtml(pending.catId, pending.targetOptId);
+  }
   if ($('kurultaiVoteStage')) $('kurultaiVoteStage').textContent = stage;
-  if ($('kurultaiVoteStatus')) $('kurultaiVoteStatus').textContent = statusMap[pending.status] || (pending.status || 'Pending');
+  if ($('kurultaiVoteStatus')) {
+    const statusEl = $('kurultaiVoteStatus');
+    statusEl.textContent = statusMap[pending.status] || (pending.status || 'Pending');
+    statusEl.className = `kurultai-vote-status kurultai-dossier-status ${isOpen ? 'is-open' : pending.status === 'passed' ? 'is-passed' : pending.status === 'declined' ? 'is-declined' : 'is-closed'}`;
+  }
   const choices = $('kurultaiVoteChoices');
   if (choices) choices.hidden = !isOpen;
   document.querySelectorAll('[data-kurultai-vote]').forEach((btn) => {
@@ -2940,12 +3093,14 @@ async function submitKurultaiVote(vote) {
     }
     setFeedback('Your vote has been submitted.');
     renderKurultaiVoting();
+    renderKurultai();
   } catch (error) {
     setFeedback(error?.message || 'Could not submit your vote.', true);
     renderKurultaiVoting();
   } finally {
     buttons.forEach((button) => { button.disabled = false; });
     renderKurultaiVoting();
+    renderKurultai();
   }
 }
 
@@ -2975,9 +3130,9 @@ function bindKurultaiChartEvents(card) {
       const tg = m.telegram ? `@${normalizeTelegram(m.telegram)}` : '';
       const pending = state.data?.pendingLaw;
       const rawVote = pending?.kurultaiVotes?.[m.id];
-      const voteValue = typeof rawVote === 'string' ? rawVote : rawVote?.vote || rawVote?.choice;
+      const voteValue = getKurultaiVoteValue(rawVote);
       const voteLabels = { for: 'For', against: 'Against', abstain: 'Abstained' };
-      const currentVote = voteLabels[String(voteValue || '').toLowerCase()] || 'Not voted';
+      const currentVote = voteLabels[voteValue] || 'Not voted';
       tooltip.hidden = false;
       tooltip.innerHTML = `
         <span class="tip-name">${escapeHtml(m.name)}</span>
@@ -3008,6 +3163,7 @@ function bindKurultaiChartEvents(card) {
 }
 
 function renderKurultai() {
+  renderKurultaiVoting();
   syncKurultaiAuthUI();
   const card = $('kurultaiCard');
   const hemiSvg = $('kurultaiHemicycle');
@@ -3044,6 +3200,11 @@ function renderKurultai() {
   }
   if (emptyMsg) emptyMsg.hidden = true;
 
+  // In Voting view, replace party colours with each member's submitted ballot colour.
+  const pendingVote = state.data?.pendingLaw;
+  const hasActiveBallot = Boolean(pendingVote?.catId && pendingVote?.targetOptId);
+  const voteColors = { for: '#299B68', against: '#D64B4B', abstain: '#D5A33B', none: '#777777' };
+
   // Reuse Kengash hemicycle generator
   const { dots, dotR, cx, cy } = buildHemicycleDots(totalSeats);
   const circles = dots
@@ -3051,7 +3212,11 @@ function renderKurultai() {
       const m = members[idx];
       if (!m) return '';
       const party = getParty(m.party_id);
-      return `<circle class="hemicycle-seat" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${dotR.toFixed(1)}" fill="${escapeHtml(party?.color || '#737373')}" data-party-id="${escapeHtml(m.party_id)}" data-member-id="${escapeHtml(m.id)}" />`;
+      const vote = getKurultaiVoteValue(pendingVote?.kurultaiVotes?.[m.id]);
+      const showVoteColor = hasActiveBallot;
+      const seatColor = showVoteColor ? voteColors[vote || 'none'] : (party?.color || '#737373');
+      const voteClass = showVoteColor ? ` is-vote-seat vote-${vote || 'none'}` : '';
+      return `<circle class="hemicycle-seat${voteClass}" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${dotR.toFixed(1)}" fill="${escapeHtml(seatColor)}" data-vote="${escapeHtml(vote || 'none')}" data-party-id="${escapeHtml(m.party_id)}" data-member-id="${escapeHtml(m.id)}" />`;
     })
     .join('');
 
@@ -3099,6 +3264,82 @@ function renderKurultai() {
     .join('');
 }
 
+function renderKurultaiRatings() {
+  const root = $('kurultaiRatingsList');
+  const modeSelect = $('kurultaiRatingsMode');
+  if (!root || !modeSelect) return;
+
+  // Public display deliberately never renders administrator names, IDs, or comments.
+  const mode = modeSelect.value || 'average';
+  const ratings = state.kurultaiRatings || [];
+  const members = state.kurultaiMembers || [];
+
+  if (!members.length) {
+    root.innerHTML = '<p class="kurultai-rating-empty">No registered players in this room yet.</p>';
+    return;
+  }
+
+  const byMember = new Map();
+  ratings.forEach((rating) => {
+    if (!byMember.has(rating.member)) byMember.set(rating.member, []);
+    byMember.get(rating.member).push(rating);
+  });
+
+  const html = members.map((member) => {
+    const playerRatings = byMember.get(member.id) || [];
+    const scores = playerRatings
+      .map((rating) => Number(rating.score))
+      .filter((score) => Number.isFinite(score) && score >= 0 && score <= 10);
+
+    let body;
+    if (!scores.length) {
+      body = '<div class="kurultai-rating-sub">No ratings submitted yet</div>';
+    } else if (mode === 'average') {
+      const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
+      body = `<div class="kurultai-rating-player-head">
+        <span class="kurultai-rating-sub">${scores.length} anonymous rating${scores.length === 1 ? '' : 's'}</span>
+        <span class="kurultai-rating-value">${average.toFixed(1)} / 10</span>
+      </div>`;
+    } else {
+      const scoreList = scores.map((score) => score.toFixed(1)).join(' <span aria-hidden="true">·</span> ');
+      body = `<div class="kurultai-rating-all-scores">
+        <span class="kurultai-rating-sub">${scores.length} anonymous rating${scores.length === 1 ? '' : 's'}</span>
+        <strong class="kurultai-rating-value">${scoreList} <span class="kurultai-rating-out-of">/ 10</span></strong>
+      </div>`;
+    }
+
+    return `<article class="kurultai-rating-player">
+      <div class="kurultai-rating-player-head">
+        <span class="kurultai-rating-player-name">${escapeHtml(member.name || 'Unnamed player')}</span>
+      </div>
+      ${body}
+    </article>`;
+  }).join('');
+
+  root.innerHTML = html || '<p class="kurultai-rating-empty">No ratings available.</p>';
+}
+
+async function fetchKurultaiRatings() {
+  if (!state.lobbyRecord?.id) {
+    state.kurultaiRatings = [];
+    renderKurultaiRatings();
+    return;
+  }
+  try {
+    const filter = `lobby="${state.lobbyRecord.id}"`;
+    const url = `${PB_URL}/api/collections/kurultai_ratings/records?filter=${encodeURIComponent(filter)}&sort=-updated&perPage=500`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`PocketBase HTTP ${res.status}`);
+    const data = await res.json();
+    state.kurultaiRatings = data.items || [];
+    renderKurultaiRatings();
+  } catch (error) {
+    console.error('Could not load Kurultai player ratings:', error);
+    const root = $('kurultaiRatingsList');
+    if (root) root.innerHTML = '<p class="kurultai-rating-empty">Player ratings are temporarily unavailable.</p>';
+  }
+}
+
 async function fetchKurultaiMembers() {
   if (!state.lobbyRecord?.id) {
     state.kurultaiMembers = [];
@@ -3123,6 +3364,7 @@ async function fetchKurultaiMembers() {
     console.log("Kurultai members loaded:", state.kurultaiMembers.length);
 
     renderKurultai();
+    await fetchKurultaiRatings();
   } catch (error) {
     console.error("Kurultai roster error:", error);
   }
@@ -3143,12 +3385,20 @@ function startKurultaiSync() {
       })
       .catch(() => {});
   }
+  if (pb) {
+    pb.collection('kurultai_ratings')
+      .subscribe('*', (e) => {
+        if (e.record?.lobby === state.lobbyRecord?.id) fetchKurultaiRatings();
+      })
+      .catch(() => {});
+  }
 }
 
 function bindKurultaiAuthEvents() {
-  document.querySelectorAll('[data-member-view]').forEach((btn) => {
-    btn.addEventListener('click', () => setKurultaiMemberView(btn.dataset.memberView));
-  });
+  if ($('kurultaiRatingsMode') && !$('kurultaiRatingsMode').dataset.bound) {
+    $('kurultaiRatingsMode').dataset.bound = '1';
+    $('kurultaiRatingsMode').addEventListener('change', renderKurultaiRatings);
+  }
   document.querySelectorAll('[data-kurultai-vote]').forEach((btn) => {
     btn.addEventListener('click', () => submitKurultaiVote(btn.dataset.kurultaiVote));
   });
@@ -4263,6 +4513,7 @@ function closeRoomPickerModal() {
 }
 
 async function init() {
+  initPageNavigation();
   initThemeSwitch();
   initLanguageSwitch();
 
@@ -4441,6 +4692,8 @@ startKurultaiSync();
     bindIdeologyTriggers($('representedPartyGrid'));
     bindIdeologyTriggers($('unrepresentedPartyGrid'));
     bindIdeologyTriggers($('allIdeologiesList'));
+    bindIdeologyTriggers($('kurultaiForecastSupportIdeologies'));
+    bindIdeologyTriggers($('kurultaiForecastOpposeIdeologies'));
 
     if ($('ideologyModalClose')) {
       $('ideologyModalClose').addEventListener('click', closeIdeologyModal);

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ulug' Turkiston</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./favicon.png">
+  <meta property="og:title" content="Ulug' Turkiston">
+  <meta property="og:description"
+    content="Interactive election map, political parties, and regional analysis for Ulug' Turkiston.">
+  <meta property="og:image" content="https://alekksu.github.io/kurultai/preview.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description"
+    content="Interactive election map, political parties, and regional analysis for Ulug' Turkiston.">
+  <meta name="theme-color" content="#F8F7F4">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Relative paths only, so the site works inside a GitHub Pages subfolder. -->
+  <script>
+    // Dark mode is the default on first visit; an explicit saved choice is respected.
+    const savedTheme = localStorage.getItem('siteTheme');
+    document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/pocketbase@0.21.5/dist/pocketbase.umd.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+
+<body data-page="general-information">
+  <a class="skip-link" href="#parties">Skip to content</a>
+
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="masthead">
+    <div class="container dateline">
+      <span id="todayDate">&nbsp;</span>
+      <span class="dateline-edition" data-i18n="datelineEdition">Politics &middot; Elections &middot; Analysis</span>
+      <div class="dateline-controls">
+        <button type="button" id="themeToggle" class="theme-toggle-btn" aria-pressed="false" title="Toggle dark mode">
+          <span id="themeToggleIcon" aria-hidden="true">☾</span>
+          <span id="themeToggleLabel">Dark</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+        </div>
+      </div>
+    </div>
+    <div class="container masthead-main">
+      <h1 class="site-title" id="siteTitle">Ulug' Turkiston</h1>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Sections">
+    <div class="container nav-inner">
+      <ul class="nav-links" aria-label="Website pages">
+        <li><a href="./index.html" data-page-link="parliament-voting" data-i18n="navParliamentVoting">Parliament and Voting</a></li>
+        <li><a href="./general.html" data-page-link="general-information" data-i18n="navGeneralInformation">General Information</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" id="chooseRoomBtn" class="btn btn--ink btn--room" title="Choose a room session">
+          <span aria-hidden="true">⚑</span>
+          <span id="chooseRoomLabel" data-i18n="chooseRoom">Choose Room</span>
+        </button>
+        <a class="btn btn--telegram btn--sm" data-telegram href="#comments">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+          Telegram
+        </a>
+      </div>
+    </div>
+  </nav>
+  <nav class="section-nav" aria-label="Quick section navigation">
+    <div class="container section-nav-inner">
+      <ul class="section-nav-links">
+        <li><a href="#parties">Parties</a></li>
+        <li><a href="#populationTab">Population</a></li>
+        <li><a href="#map">Map</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#comments">Comments</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <div class="container">
+    <div class="load-error" id="loadError" role="alert" hidden></div>
+  </div>
+
+  <noscript>
+    <div class="container">
+      <p class="load-error">This site needs JavaScript enabled to load its map and stories.</p>
+    </div>
+  </noscript>
+
+  <main>
+        <!-- ============ KURULTAI (HOUSE OF REPRESENTATIVES) ============ -->
+    <section class="section container" id="kurultai" aria-labelledby="kurultaiHeading">
+      <header class="section-head">
+        <div>
+          <p class="kicker" data-i18n="kurultaiEyebrow">House of Representatives</p>
+          <h2 class="section-title" id="kurultaiHeading" data-i18n="kurultaiHeading">Kurultai</h2>
+          <p class="section-dek" data-i18n="kurultaiSubtitle">
+            Registered room players and their seats in the Kurultai.
+          </p>
+        </div>
+        <div class="parliament-stats" id="kurultaiStats"></div>
+      </header>
+
+      <!-- Shown only when viewing default data.json (no ?lobby= room) -->
+      <div id="kurultaiRoomRequired" class="kurultai-notice" hidden>
+        <p data-i18n="kurultaiRoomOnlyNotice">
+          Select an active room session to register your seat and view the Kurultai.
+        </p>
+        <button type="button" class="btn btn--ink btn--sm" id="kurultaiChooseRoomBtn" data-i18n="chooseRoom">
+          Choose Room
+        </button>
+      </div>
+
+      <section id="kurultaiLegislativePanel" class="kurultai-legislative-panel" aria-label="Current legislative proposal">
+            <section id="kurultaiVotingView" class="kurultai-voting-view" aria-live="polite">
+              <div id="kurultaiVoteInactive" class="kurultai-vote-inactive">
+                <div>
+                  <p class="kurultai-vote-eyebrow">Legislative agenda</p>
+                  <h3>No active proposal</h3>
+                  <p>There is no law currently submitted for a vote.</p>
+                </div>
+                <span class="kurultai-vote-status is-closed">No active vote</span>
+              </div>
+              <div id="kurultaiVoteActive" class="kurultai-vote-active" hidden>
+                <div class="kurultai-dossier-top">
+                  <div class="kurultai-dossier-proposal">
+                    <div class="kurultai-dossier-icon" aria-hidden="true">⚖</div>
+                    <div class="kurultai-dossier-main">
+                      <span class="kurultai-dossier-kicker">ACTIVE PROPOSAL</span>
+                      <p id="kurultaiVoteCategory" class="kurultai-dossier-category"></p>
+                      <h3 id="kurultaiVoteTitle" class="kurultai-dossier-title"></h3>
+                      <div class="kurultai-dossier-proposer">
+                        <span>PROPOSED BY</span>
+                        <strong id="kurultaiVoteProposer">—</strong>
+                        <em id="kurultaiVoteProposingParty" hidden></em>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="kurultai-dossier-current">
+                    <span class="kurultai-dossier-label">CURRENT LAW</span>
+                    <strong id="kurultaiCurrentLawName">—</strong>
+                    <p id="kurultaiCurrentLawDescription"></p>
+                  </div>
+                  <span id="kurultaiVoteStatus" class="kurultai-vote-status">VOTING OPEN</span>
+                </div>
+
+                <p id="kurultaiVoteDescription" class="kurultai-dossier-description"></p>
+
+                <div class="kurultai-dossier-ideologies">
+                  <section class="kurultai-dossier-ideology-group is-against">
+                    <h4>POWERFUL IDEOLOGIES OPPOSING</h4>
+                    <div id="kurultaiForecastOpposeIdeologies" class="kurultai-dossier-ideology-list"></div>
+                  </section>
+                  <section class="kurultai-dossier-ideology-group is-for">
+                    <h4>POWERFUL IDEOLOGIES SUPPORTING</h4>
+                    <div id="kurultaiForecastSupportIdeologies" class="kurultai-dossier-ideology-list"></div>
+                  </section>
+                </div>
+
+                <div id="kurultaiKengashForecast" class="kurultai-dossier-prediction" aria-live="polite">
+                  <span class="kurultai-prediction-label">PREDICTED KENGASH RESULT</span>
+                  <strong id="kurultaiForecastVerdict">CALCULATING…</strong>
+                  <span id="kurultaiForecastDetail" class="kurultai-prediction-detail"></span>
+                </div>
+                <p id="kurultaiForecastWarning" class="kurultai-forecast-warning" hidden></p>
+
+                <div id="kurultaiVoteReactions" class="kurultai-dossier-reactions"></div>
+
+                <div class="kurultai-dossier-voting">
+                  <div class="kurultai-dossier-stage">
+                    <span>LEGISLATIVE STAGE</span>
+                    <strong id="kurultaiVoteStage">KURULTAI STAGE</strong>
+                  </div>
+                  <div id="kurultaiVoteChoices" class="kurultai-vote-choices">
+                    <button type="button" class="kurultai-vote-choice" data-kurultai-vote="for">FOR</button>
+                    <button type="button" class="kurultai-vote-choice" data-kurultai-vote="against">AGAINST</button>
+                    <button type="button" class="kurultai-vote-choice" data-kurultai-vote="abstain">ABSTAIN</button>
+                  </div>
+                </div>
+                <p id="kurultaiCurrentBallot" class="kurultai-current-ballot">You have not voted yet.</p>
+                <p id="kurultaiVoteFeedback" class="kurultai-feedback" role="status" hidden></p>
+              </div>
+            </section>
+      </section>
+
+      <div id="kurultaiContent" class="kurultai-layout">
+        <!-- Left/Top: Kengash-style Seat Semicircle + Party Breakdown -->
+        <div class="parliament-card" id="kurultaiCard">
+          <div class="parliament-grid kurultai-chamber-grid">
+            <div class="hemicycle-stage kurultai-hemicycle-stage">
+              <svg id="kurultaiHemicycle" class="parliament-hemicycle" viewBox="0 0 420 226" role="img"
+                aria-label="Kurultai hemicycle seat diagram"></svg>
+              <p id="kurultaiEmptyMsg" class="kurultai-empty" data-i18n="kurultaiEmpty" hidden>
+                No representatives have registered in this room yet.
+              </p>
+            </div>
+
+            <ul class="parliament-list" id="kurultaiList"></ul>
+          </div>
+
+          <div class="map-tooltip" id="kurultaiTooltip" role="tooltip" hidden></div>
+        </div>
+
+        <!-- Right/Bottom: Registration / Login / My Seat Panel -->
+        <aside class="kurultai-auth-card" id="kurultaiAuthCard">
+          <!-- Logged-in view -->
+          <div id="kurultaiMemberPanel" hidden>
+            <div class="kurultai-member-head">
+              <div>
+                <p class="eyebrow" data-i18n="kurultaiYourSeat">Your Seat</p>
+                <h3 class="kurultai-member-name" id="kurultaiMemberName"></h3>
+                <p class="kurultai-member-tg" id="kurultaiMemberTg"></p>
+              </div>
+              <button type="button" id="kurultaiLogoutBtn" class="btn-secondary" data-i18n="kurultaiLogout">
+                Log out
+              </button>
+            </div>
+
+            <div id="kurultaiSeatView">
+            <form id="kurultaiUpdateForm" class="kurultai-form">
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiPartyLabel">Party</span>
+                <select id="kurultaiUpdateParty" required></select>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiIdeologyLabel">Ideology</span>
+                <select id="kurultaiUpdateIdeology" required></select>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiTelegramLabel">Telegram Username</span>
+                <input type="text" id="kurultaiUpdateTelegram" placeholder="@username" autocomplete="off" required>
+              </label>
+
+              <div class="kurultai-form-actions">
+                <button type="submit" class="btn btn--ink btn--sm" data-i18n="kurultaiSaveChanges">
+                  Save Changes
+                </button>
+                <button type="button" id="kurultaiDeleteSeatBtn" class="btn-secondary kurultai-danger-btn"
+                  data-i18n="kurultaiResignSeat">
+                  Resign Seat
+                </button>
+              </div>
+            </form>
+            </div>
+
+
+          </div>
+
+          <!-- Logged-out view (Register / Login tabs) -->
+          <div id="kurultaiGuestPanel">
+            <div class="clout-scope-switch kurultai-auth-tabs" role="tablist">
+              <button type="button" class="clout-scope-btn is-active" data-kurultai-tab="register"
+                data-i18n="kurultaiRegisterTab">Register</button>
+              <button type="button" class="clout-scope-btn" data-kurultai-tab="login"
+                data-i18n="kurultaiLoginTab">Log in</button>
+            </div>
+
+            <form id="kurultaiRegisterForm" class="kurultai-form">
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiNameLabel">Name</span>
+                <input type="text" id="kurultaiRegName" maxlength="60" required>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiTelegramLabel">Telegram Username</span>
+                <input type="text" id="kurultaiRegTelegram" placeholder="@username" maxlength="33" autocomplete="off" required>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiPasswordLabel">Password</span>
+                <input type="password" id="kurultaiRegPassword" minlength="8" autocomplete="new-password" required>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiPartyLabel">Party</span>
+                <select id="kurultaiRegParty" required></select>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiIdeologyLabel">Ideology</span>
+                <select id="kurultaiRegIdeology" required></select>
+              </label>
+
+              <button type="submit" class="btn btn--ink btn--block" data-i18n="kurultaiRegisterBtn">
+                Take Seat in Kurultai
+              </button>
+            </form>
+
+            <form id="kurultaiLoginForm" class="kurultai-form" hidden>
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiNameLabel">Name</span>
+                <input type="text" id="kurultaiLoginName" required>
+              </label>
+
+              <label class="kurultai-field">
+                <span data-i18n="kurultaiPasswordLabel">Password</span>
+                <input type="password" id="kurultaiLoginPassword" autocomplete="current-password" required>
+              </label>
+
+              <button type="submit" class="btn btn--ink btn--block" data-i18n="kurultaiLoginBtn">
+                Log in
+              </button>
+            </form>
+          </div>
+
+          <p id="kurultaiFeedback" class="kurultai-feedback" role="status" hidden></p>
+        </aside>
+      </div>
+
+      <section class="kurultai-ratings-card" id="kurultaiRatingsSection" aria-labelledby="kurultaiRatingsHeading">
+        <header class="kurultai-ratings-head">
+          <div>
+            <p class="kicker">Player assessments</p>
+            <h3 class="kurultai-ratings-title" id="kurultaiRatingsHeading">Player Ratings</h3>
+            <p class="section-dek">Independent assessments submitted by room administrators.</p>
+          </div>
+          <div class="kurultai-ratings-controls">
+            <label for="kurultaiRatingsMode">Display</label>
+            <select id="kurultaiRatingsMode">
+              <option value="average">Average rating</option>
+              <option value="all">All administrators</option>
+            </select>
+          </div>
+        </header>
+        <div id="kurultaiRatingsList" class="kurultai-ratings-list">
+          <p class="muted">Ratings will appear when administrators submit them.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ PARLIAMENT ============ -->
+    <section class="section container" id="parliament" aria-labelledby="parliamentHeading">
+      <header class="section-head">
+        <div>
+          <p class="kicker" data-i18n="parliamentEyebrow">Legislature</p>
+          <h2 class="section-title" id="parliamentHeading" data-i18n="parliamentHeading">Parliament composition</h2>
+          <p class="section-dek" data-i18n="parliamentSubtitle">Each region awards its voting power to its leading
+            party.</p>
+        </div>
+        <div class="parliament-stats" id="parliamentStats"></div>
+      </header>
+
+      <div class="parliament-card" id="parliamentCard">
+        <div class="parliament-mode-bar">
+          <div class="parliament-mode-toggle" id="parliamentModeToggle" role="group" aria-label="Parliament display mode">
+            <button type="button" class="is-active" data-parliament-mode="composition">Party composition</button>
+            <button type="button" data-parliament-mode="vote" disabled>Anticipatory Kengash</button>
+          </div>
+          <div class="parliament-vote-summary" id="parliamentVoteSummary" hidden></div>
+        </div>
+        <div class="parliament-grid">
+          <div class="parliament-charts">
+            <div class="hemicycle-stage">
+              <svg id="parliamentHemicycle" class="parliament-hemicycle" viewBox="0 0 420 226" role="img"
+                aria-label="Parliament hemicycle seat diagram"></svg>
+            </div>
+
+            <div class="pie-stage">
+              <svg id="parliamentPie" class="parliament-pie" viewBox="0 0 320 320" role="img"
+                aria-label="Parliament seat distribution pie chart"></svg>
+            </div>
+          </div>
+
+          <ul class="parliament-list" id="parliamentList"></ul>
+        </div>
+
+        <div class="map-tooltip" id="parliamentTooltip" role="tooltip" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============ POLITICAL PARTIES ============ -->
+    <section class="section container" id="parties" aria-labelledby="partiesHeading">
+      <header class="section-head">
+        <div>
+          <p class="kicker" data-i18n="partiesEyebrow">The contenders</p>
+          <h2 class="section-title" id="partiesHeading" data-i18n="partiesHeading">Political parties</h2>
+          <p class="section-dek" data-i18n="partiesSubtitle">Who they are, who leads them and where they are
+            strongest.
+          </p>
+        </div>
+      </header>
+      <div class="party-group">
+        <h3 class="party-group-title" data-i18n="representedHeading">Represented in parliament</h3>
+        <div class="party-grid" id="representedPartyGrid"></div>
+      </div>
+
+      <div class="party-group">
+        <h3 class="party-group-title" data-i18n="unrepresentedHeading">Unrepresented</h3>
+        <div class="party-grid" id="unrepresentedPartyGrid"></div>
+      </div>
+
+
+      <!-- Population & Interest Groups -->
+      <div id="populationTab" class="population-panel">
+        <div class="population-panel-head">
+          <div>
+            <p class="eyebrow" data-i18n="interestGroupsEyebrow">Population &amp; Social Strata</p>
+            <h3 class="population-panel-title" data-i18n="interestGroupsHeading">Population &amp; Interest Groups</h3>
+          </div>
+          <p class="population-panel-sub" data-i18n="interestGroupsSubtitle">
+            Distribution of political clout across Turkestan and the ideologies defining each social stratum.
+          </p>
+        </div>
+
+        <div class="overall-ig-box">
+          <div class="overall-ig-top">
+            <div class="overall-ig-heading-group">
+              <span id="overallIgLabel" class="overall-ig-label" data-i18n="overallCloutLabelControlled">Controlled
+                Territories Clout</span>
+              <span id="overallIgRegionCount" class="overall-ig-count"></span>
+            </div>
+            <div class="overall-ig-controls">
+              <div id="cloutScopeSwitch" class="clout-scope-switch" role="group" aria-label="Clout calculation scope">
+                <button type="button" class="clout-scope-btn is-active" data-clout-scope="controlled"
+                  data-i18n="scopeControlled">Controlled</button>
+                <button type="button" class="clout-scope-btn" data-clout-scope="global"
+                  data-i18n="scopeGlobal">Global</button>
+              </div>
+              <span class="overall-ig-total">100%</span>
+            </div>
+          </div>
+          <div id="overallIgBar" class="overall-ig-bar" role="img" aria-label="Political clout breakdown"></div>
+          <ul id="overallIgLegend" class="overall-ig-legend"></ul>
+        </div>
+
+        <div class="pop-alignment-grid">
+          <!-- Left: Population Party Alignment Pie Chart (incl. 80% Apolitical) -->
+          <div class="pop-chart-card">
+            <div class="pop-chart-head">
+              <div>
+                <span class="eyebrow" data-i18n="popAlignmentEyebrow">Demographics & Alignment</span>
+                <h3 class="pop-chart-title" data-i18n="popAlignmentHeading">Population Party Alignment</h3>
+              </div>
+              <span id="popAlignmentScopeTag" class="overall-ig-count"></span>
+            </div>
+
+            <div class="pop-pie-layout">
+              <div class="pop-pie-wrap">
+                <div id="popAlignmentPie" class="pop-pie-chart" role="img"
+                  aria-label="Population party alignment pie chart"></div>
+                <div class="pop-pie-center">
+                  <span id="popApoliticalPct" class="pop-pie-center-val">80%</span>
+                  <span class="pop-pie-center-lbl" data-i18n="apoliticalLabel">Apolitical</span>
+                </div>
+              </div>
+              <ul id="popAlignmentLegend" class="pop-pie-legend"></ul>
+            </div>
+          </div>
+
+          <!-- Right: Interest Group Alignment & Apolitical Breakdown -->
+          <div class="pop-chart-card">
+            <div class="pop-chart-head">
+              <div>
+                <span class="eyebrow" data-i18n="igAlignmentEyebrow">Social Strata Breakdown</span>
+                <h3 class="pop-chart-title" id="igAlignmentTitle" data-i18n="igAlignmentHeading">Interest Groups by
+                  Party & Apolitical Share</h3>
+              </div>
+              <button type="button" id="clearAlignmentFilterBtn" class="btn-secondary pop-clear-btn" hidden
+                data-i18n="showAllGroups">Show all</button>
+            </div>
+
+            <p class="pop-chart-hint" data-i18n="igAlignmentHint">Click or hover a slice on the party pie chart to see
+              which interest groups are apolitical or back that party.</p>
+            <div id="igAlignmentBars" class="ig-alignment-list"></div>
+          </div>
+        </div>
+        <div class="pop-alignment-grid radicals-grid">
+          <!-- Left Card: Donut + Legend + Most Controversial Law -->
+          <div class="pop-chart-card">
+            <div class="pop-chart-head">
+              <div>
+                <span class="eyebrow" data-i18n="radicalsEyebrow">Political Stability</span>
+                <h3 class="pop-chart-title" data-i18n="radicalsHeading">Radicals &amp; Loyalists</h3>
+              </div>
+              <span id="radicalsScopeTag" class="overall-ig-count"></span>
+            </div>
+
+            <div class="pop-pie-layout">
+              <div class="pop-pie-wrap">
+                <div id="radicalsPie" class="pop-pie-chart" role="img" aria-label="Radicals and loyalists chart">
+                </div>
+                <div class="pop-pie-center">
+                  <span id="radicalsCenterVal" class="pop-pie-center-val">0%</span>
+                  <span id="radicalsCenterLbl" class="pop-pie-center-lbl" data-i18n="radicalsLabel">Radicals</span>
+                </div>
+              </div>
+              <ul id="radicalsLegend" class="pop-pie-legend"></ul>
+            </div>
+
+            <div id="mostControversialLawBox" class="controversial-law-box"></div>
+          </div>
+
+          <!-- Right Card: Interest Group Radicalism Bars -->
+          <div class="pop-chart-card">
+            <div class="pop-chart-head">
+              <div>
+                <span class="eyebrow" data-i18n="igRadicalsEyebrow">Law Alignment by Stratum</span>
+                <h3 class="pop-chart-title" id="igRadicalsTitle" data-i18n="igRadicalsHeading">Interest Group
+                  Radicalism &amp; Loyalty</h3>
+              </div>
+              <button type="button" id="clearRadicalsFilterBtn" class="btn-secondary pop-clear-btn" hidden
+                data-i18n="showAllGroups">Show all</button>
+            </div>
+
+            <p class="pop-chart-hint" data-i18n="igRadicalsHint">
+              Apolitical pops remain neutral. Ideological groups radicalize when active laws oppose their beliefs.
+            </p>
+            <div id="igRadicalsBars" class="ig-alignment-list"></div>
+          </div>
+        </div>
+        <div id="interestGroupsGrid" class="ig-grid"></div>
+
+        <div class="all-ideologies-box">
+          <div class="all-ideologies-head">
+            <span class="ig-section-label" data-i18n="allIdeologiesHeading">All Possible Ideologies</span>
+            <span id="allIdeologiesCount" class="overall-ig-count"></span>
+          </div>
+          <div id="allIdeologiesList" class="ig-ideology-pills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LAWS & REFORMS ============ -->
+    <section id="lawsTab" class="section">
+      <div class="container">
+        <header class="section-head laws-page-head">
+          <div>
+            <p class="kicker" data-i18n="lawsEyebrow">Governance &amp; Institutions</p>
+            <h2 class="section-title" data-i18n="lawsHeading">Active Laws &amp; Reforms</h2>
+            <p class="section-dek" data-i18n="lawsSubtitle">
+              Click any enacted law to inspect its effects and compare alternative reforms in that category.
+            </p>
+          </div>
+          <button type="button" id="resetLawsBtn" class="btn-secondary" data-i18n="resetLawsBtn" hidden>
+            Reset to Default Laws
+          </button>
+        </header>
+
+        <div id="lawsGrid" class="v3-laws-slots-grid"></div>
+
+
+      </div>
+    </section>
+
+    <!-- ============ INTERACTIVE MAP ============ -->
+    <section class="section container" id="map" aria-labelledby="mapHeading">
+      <header class="section-head">
+        <div>
+          <p class="kicker" data-i18n="mapEyebrow">Interactive Map</p>
+          <h2 class="section-title" id="mapHeading" data-i18n="mapHeading">Who leads where</h2>
+          <p class="section-dek" data-i18n="mapSubtitle">Each region is colored by the party with the highest vote
+            share. Hover for a quick
+            look, then select a region for the full breakdown.</p>
+        </div>
+      </header>
+
+      <div class="map-layout">
+        <figure class="map-card">
+          <div class="map-stage" id="mapStage">
+            <svg id="countryMap" class="country-map" viewBox="0 0 9643 6697" role="group"
+              aria-label="Interactive map of the country. Each region is a button.">
+              <defs>
+                <!-- Subtle background grid -->
+                <pattern id="gridPattern" width="200" height="200" patternUnits="userSpaceOnUse">
+                  <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#000000" stroke-opacity="0.04" stroke-width="4" />
+                </pattern>
+
+                <!-- Independent (grey bars + soft neutral veil) -->
+                <pattern id="nonVotingHatch-independent" width="140" height="140" patternTransform="rotate(45)"
+                  patternUnits="userSpaceOnUse">
+                  <rect width="140" height="140" fill="#ECEAE3" fill-opacity="0.15" />
+                  <line x1="0" y1="0" x2="0" y2="140" stroke="#737373" stroke-width="110" />
+                </pattern>
+
+                <!-- Occupation by Whites (light green bars + soft neutral veil) -->
+                <pattern id="nonVotingHatch-whites" width="140" height="140" patternTransform="rotate(45)"
+                  patternUnits="userSpaceOnUse">
+                  <rect width="140" height="140" fill="#a8b8a7" fill-opacity="0.55" />
+                  <line x1="0" y1="0" x2="0" y2="140" stroke="#458c41" stroke-width="110" />
+                </pattern>
+
+                <!-- Occupation by Reds (light red bars + soft neutral veil) -->
+                <pattern id="nonVotingHatch-reds" width="140" height="140" patternTransform="rotate(45)"
+                  patternUnits="userSpaceOnUse">
+                  <rect width="140" height="140" fill="#ECEAE3" fill-opacity="0.35" />
+                  <line x1="0" y1="0" x2="0" y2="140" stroke="#853131" stroke-width="110" />
+                </pattern>
+
+                <!-- Occupation by Alash (light orange bars + soft neutral veil) -->
+                <pattern id="nonVotingHatch-alash" width="140" height="140" patternTransform="rotate(45)"
+                  patternUnits="userSpaceOnUse">
+                  <rect width="140" height="140" fill="#ECEAE3" fill-opacity="0.15" />
+                  <line x1="0" y1="0" x2="0" y2="140" stroke="#cf8723" stroke-width="110" />
+                </pattern>
+              </defs>
+
+              <rect width="9643" height="6697" fill="url(#gridPattern)" />
+
+              <g id="stateShapes">
+                ## MAP IS HERE IGNORE
+              <g id="stateShapes"></g>
+
+              <g id="occupationOutlines" style="pointer-events: none;"></g>
+
+              <!-- Labels are generated by app.js -->
+              <g id="mapLabels" aria-hidden="true"></g>
+
+              <!-- Hover + selection outlines are drawn on top so borders never get clipped by neighbours -->
+              <g id="mapOverlay" aria-hidden="true">
+                <path id="outlineSelected" class="outline outline-selected" d="" />
+                <path id="outlineHover" class="outline outline-hover" d="" />
+              </g>
+            </svg>
+
+            <div class="map-tooltip" id="mapTooltip" role="tooltip" hidden></div>
+          </div>
+
+          <figcaption class="map-caption">
+            <ul class="legend" id="mapLegend" aria-label="Party colour legend"></ul>
+          </figcaption>
+          <ul class="chips" id="stateChips" aria-label="Choose a state"></ul>
+        </figure>
+
+        <aside class="state-panel" id="statePanel" aria-label="State details" aria-live="polite">
+          <p class="kicker" data-i18n="stateProfileEyebrow">State profile</p>
+
+          <div class="state-details" id="stateDetails">
+            <div class="panel-empty">
+              <svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <p><strong data-i18n="selectStateTitle">Select a state</strong></p>
+              <p data-i18n="selectStateBody">Tap or click a region on the map, or pick one above, to see its capital,
+                population, party results and key facts.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ NEWS + COMMENTS ============ -->
+    <section class="section container" id="news" aria-labelledby="newsHeading">
+      <div class="news-layout">
+        <div class="news-area">
+          <header class="section-head">
+            <div>
+              <p class="kicker" data-i18n="newsEyebrow">Today's reading</p>
+              <h2 class="section-title" id="newsHeading" data-i18n="newsHeading">Top stories</h2>
+              <p class="section-dek" data-i18n="newsSubtitle">Four stories picked at random from the newsroom archive.
+              </p>
+            </div>
+            <button class="btn btn--ink" id="shuffleNews" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8" />
+                <line x1="4" y1="20" x2="21" y2="3" />
+                <polyline points="21 16 21 21 16 21" />
+                <line x1="15" y1="15" x2="21" y2="21" />
+                <line x1="4" y1="4" x2="9" y2="9" />
+              </svg>
+              <span data-i18n="shuffleNews">Shuffle News</span>
+            </button>
+          </header>
+          <div class="news-grid" id="newsGrid"></div>
+          <p class="sr-only" id="newsStatus" aria-live="polite"></p>
+        </div>
+
+        <aside class="comments-panel" id="comments" aria-label="Live feed preview">
+          <div class="comments-head">
+            <p class="live-pill"><span class="live-dot" aria-hidden="true"></span><span data-i18n="liveFeed">Live feed
+                preview</span></p>
+          </div>
+          <div class="live-photo-stage">
+            <img id="liveFeedPhoto" class="live-photo" src="" alt="" hidden>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title" id="footerTitle">&nbsp;</p>
+        <p class="footer-note" data-i18n="footerNote">All parties, regions, results and stories on this site are
+          fictional sample data, served from <code>data.json</code>.</p>
+      </div>
+      <a class="btn btn--ghost-light" data-telegram href="#comments" data-i18n="followTelegram">Follow on Telegram</a>
+    </div>
+  </footer>
+
+
+  <!-- ============ ARTICLE MODAL ============ -->
+  <dialog class="modal" id="articleModal" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close article">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+    <article class="modal-inner">
+      <p class="kicker" id="modalMeta"></p>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-dek" id="modalDek"></p>
+      <div class="modal-body" id="modalBody"></div>
+      <footer class="modal-foot">
+        <a class="btn btn--telegram" data-telegram href="#comments" data-i18n="discussTelegram">Discuss on
+          Telegram</a>
+        <button class="btn btn--ghost" id="modalDone" type="button" data-i18n="close">Close</button>
+      </footer>
+    </article>
+  </dialog>
+  <!-- Victoria 3 Style Ideology Inspector Modal -->
+  <div id="ideologyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ideologyModalTitle"
+    hidden>
+    <div class="modal-dialog v3-ideology-dialog">
+      <div class="v3-ideology-header">
+        <div class="v3-ideology-title-group">
+          <span id="ideologyModalIcon" class="v3-ideology-emblem" aria-hidden="true"></span>
+          <h3 id="ideologyModalTitle" class="v3-ideology-title"></h3>
+        </div>
+        <div class="v3-ideology-header-right">
+          <span class="v3-ideology-tag" data-i18n="ideologyTag">Ideology</span>
+          <button type="button" id="ideologyModalClose" class="modal-close" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div id="ideologyModalBody" class="v3-ideology-body"></div>
+    </div>
+  </div>
+  <!-- Victoria 3 Style Law Category Inspector Modal -->
+  <div id="lawInspectorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lawModalTitle"
+    hidden>
+    <div class="modal-dialog v3-ideology-dialog v3-law-dialog">
+      <div class="v3-ideology-header">
+        <div class="v3-ideology-title-group">
+          <span id="lawModalIcon" class="v3-ideology-emblem" aria-hidden="true">⚖</span>
+          <div>
+            <span class="v3-law-modal-kicker" data-i18n="lawGroupTag">Law Category</span>
+            <h3 id="lawModalTitle" class="v3-ideology-title"></h3>
+          </div>
+        </div>
+        <div class="v3-ideology-header-right">
+          <span id="lawModalCount" class="v3-ideology-tag"></span>
+          <button type="button" id="lawInspectorModalClose" class="modal-close" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div id="lawInspectorModalBody" class="v3-ideology-body"></div>
+    </div>
+  </div>
+  <div id="lawHoverCard" class="v3-ideology-hover" role="tooltip" hidden>
+    <div class="v3-ideology-hover-head">
+      <span id="lawHoverTitle" class="v3-ideology-hover-title"></span>
+      <span id="lawHoverCat" class="v3-ideology-tag"></span>
+    </div>
+    <div id="lawHoverDesc" class="v3-ideology-hover-foot"></div>
+    <div id="lawHoverReq" class="v3-ideology-hover-foot" hidden></div>
+  </div>
+
+    <!-- Room Session Picker Modal -->
+    <div id="roomPickerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="roomPickerTitle" hidden>
+      <div class="modal-dialog v3-ideology-dialog">
+        <div class="v3-ideology-header">
+          <div class="v3-ideology-title-group">
+            <span class="v3-ideology-emblem" aria-hidden="true">⚑</span>
+            <h3 id="roomPickerTitle" class="v3-ideology-title" data-i18n="chooseRoomTitle">Select a Room Session</h3>
+          </div>
+          <div class="v3-ideology-header-right">
+            <button type="button" id="roomPickerClose" class="modal-close" aria-label="Close">✕</button>
+          </div>
+        </div>
+        <div id="roomPickerBody" class="v3-ideology-body"></div>
+      </div>
+    </div>
+
+  
+  <!-- Victoria 3 Ideology Hover Preview Card -->
+  <div id="ideologyHoverCard" class="v3-ideology-hover" role="tooltip" hidden>
+    <div class="v3-ideology-hover-head">
+      <div class="v3-ideology-hover-title-group">
+        <span id="ideologyHoverIcon" class="v3-ideology-emblem v3-ideology-emblem--sm" aria-hidden="true"></span>
+        <span id="ideologyHoverTitle" class="v3-ideology-hover-title"></span>
+      </div>
+      <span class="v3-ideology-tag" data-i18n="ideologyTag">Ideology</span>
+    </div>
+    <div class="v3-ideology-hover-foot" id="ideologyHoverHint">Click for more info</div>
+  </div>
+</body>
+
+</html>
