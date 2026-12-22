@@ -3945,3 +3945,43 @@ body[data-page="general-information"] #lawsTab {
 .section-nav-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--muted,#b9b0a2); text-decoration:none; font-size:.78rem; font-weight:600; transition:color .18s ease; }
 .section-nav-links a:hover,.section-nav-links a:focus-visible { color:var(--gold,#d7b66b); }
 @media(max-width:760px){.section-nav-links{gap:18px}.section-nav-links a{font-size:.75rem}}
+
+
+/* ---------- Scrollable law-variant inspector ---------- */
+/* Keep the modal header fixed while the list of law variants scrolls inside it. */
+#lawInspectorModal {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#lawInspectorModal .v3-law-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  min-height: 0;
+}
+
+#lawInspectorModal .v3-ideology-header {
+  flex: 0 0 auto;
+}
+
+#lawInspectorModal .v3-ideology-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 600px) {
+  #lawInspectorModal {
+    padding: 8px;
+  }
+  #lawInspectorModal .v3-law-dialog {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    width: 100%;
+  }
+}
